@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f24">
+<meta name="description" content="ตัวละครฟื้นฟูกายและใจ บันทึกสุขภาพ อีหม่าน CBT และการเลิกบุหรี่">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reborn">
+<title>Reborn Character</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: การ์ดตัวละครเกม RPG ที่อบอุ่น ให้กำลังใจ
+   IDEA: บัตรแสดงตัวละคร (character showcase card) ที่ตัวละครคือรูปถ่ายจริงของผู้ใช้
+   PICTURE: รูปถ่ายเต็มด้านซ้าย ไล่จางเข้าแผงค่าสถานะ การ์ดรายหมวดเรียงด้านขวา
+   COLOUR and TYPE: เขียวน้ำทะเลเข้ม ตัวเลขขาว ดาวทอง บัฟเขียวอ่อน; Kanit + Sarabun
+   LAYOUT: การ์ด 3 คอลัมน์ รูป | ค่าสถานะ | การ์ดหมวด; ด้านล่างตารางบันทึกและประวัติ */
+:root{color-scheme:dark;--bg:#0b1f24;--card:#12343b;--card2:#18444c;--tile:#1f5660;--line:#2f6d77;--ink:#eef7f6;--mute:#9cc2c4;--gold:#f2c14e;--ok:#9fe3a3;--bad:#ff9a8f;--hp:#ff7d6e;--mp:#74b6ff;--en:#f2c14e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(160deg,#0b1f24,#0d2a30 60%,#0b1f24) fixed;color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Kanit,sans-serif;font-weight:500;margin:0;line-height:1.1}
+h1{font-size:clamp(24px,3.6vw,34px)}h2{font-size:20px}h3{font-size:17px}
+.wrap{max-width:1240px;margin:auto;padding:max(clamp(14px,3vw,28px),env(safe-area-inset-top)) max(3vw,12px,env(safe-area-inset-right)) max(clamp(14px,3vw,28px),env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left))}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.top p{margin:4px 0 0;color:var(--mute)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:var(--ink);text-decoration:none;font:15px Kanit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+button,.btn{font:500 15px Kanit;color:#10272b;background:var(--gold);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:#0006;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible,.portrait:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=file]{display:none}
+select,input[type=text],input[type=number]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+/* ===== status card ===== */
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.3fr);background:linear-gradient(100deg,#0e2b31,#15434b 55%,#1a5059);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0007;margin-bottom:18px}
+.portrait{position:relative;min-height:460px;cursor:grab;touch-action:none}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent);user-select:none;-webkit-user-drag:none}
+.portrait .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
+.portrait .ph svg{width:120px;height:120px;opacity:.35;display:block;margin:0 auto 10px}
+.pinfo{position:absolute;left:14px;top:12px;text-shadow:0 1px 6px #000c;pointer-events:none}
+.pinfo b{font:600 24px Kanit;display:block}.pinfo span{display:block;font:15px Kanit}.pinfo em{font-style:normal;color:var(--gold)}
+.week{position:absolute;left:12px;bottom:58px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.week i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:12px Kanit;font-style:normal;background:#0009;border:1px solid #fff3;color:var(--mute)}
+.week i.on{background:var(--gold);color:#10272b;border-color:var(--gold)}
+.pbtn{position:absolute;left:12px;bottom:10px;display:flex;gap:6px}.pbtn .btn{min-height:38px;padding:6px 12px;font-size:14px}
+.mid{padding:16px 14px}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.emb{width:64px;height:64px;border-radius:10px;background:var(--tile);display:grid;place-items:center;flex:none;border:1px solid #fff2}
+.emb svg{width:36px;height:36px}
+.head b{font:600 19px Kanit;display:block;line-height:1.15}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.chips span{font:14px Kanit;background:#0007;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.stars{color:var(--gold);letter-spacing:1px;font-size:14px}
+.rows div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #ffffff12}
+.rows svg{width:20px;height:20px}
+.rows .v{text-align:right;font:600 18px Kanit;line-height:1.05;white-space:nowrap}
+.rows .v small{display:block;font:12px Sarabun;color:var(--mute)}.rows .v small u{text-decoration:none;color:var(--ok)}.rows .v small u.dn{color:var(--bad)}
+.sets{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.sets .b{color:var(--ok)}.sets .d{color:var(--bad)}
+.right{padding:14px 14px 14px 4px;display:flex;flex-direction:column;gap:8px}
+.art{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;background:#0a2a3055;border:1px solid #ffffff14;border-radius:10px;padding:8px}
+.art .t{background:linear-gradient(135deg,var(--tile),#2c7a7f);border-radius:8px;padding:8px;position:relative;min-height:74px}
+.art .t svg{width:26px;height:26px;opacity:.9}
+.art .t b{display:block;font:600 22px Kanit;line-height:1}.art .t small{position:absolute;right:8px;top:8px;font:12px Kanit;color:var(--mute)}
+.art h3{font-size:14px;color:var(--mute);margin-bottom:3px}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:14px}
+.sub span{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.sub span b{overflow:hidden;text-overflow:ellipsis;min-width:0}.sub b{font:500 15px Kanit}.sub .off{opacity:.4}.sub .n b{color:var(--bad)}
+.msg{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--gold);background:#f2c14e14;border-radius:0 8px 8px 0}
+td.s .sbtn{width:100%;min-height:44px;justify-content:center;background:#0d2a30;color:var(--mute);border:1px solid var(--line);font-size:15px}
+td.s .sbtn.has{background:var(--gold);color:#10272b;border-color:var(--gold);font:600 19px Kanit}
+tr[data-id]{cursor:pointer}
+.pop{position:fixed;inset:0;background:#0006;z-index:10}
+.popc{position:fixed;width:min(560px,calc(100% - 16px));background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 60px #000a}
+.popb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
+.popb button{min-height:60px;padding:0;justify-content:center;font:600 22px Kanit;color:#fff;background:hsl(var(--h) 55% 34%);border:2px solid transparent;border-radius:12px;touch-action:manipulation}
+.popb button.sel{border-color:#fff;box-shadow:0 0 0 3px var(--gold)}
+.popf{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+tr.cur td{background:#f2c14e30!important;position:relative;z-index:11}
+@media(max-width:560px){.popb{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.popb button{min-height:64px}}
+/* ===== CBT room ===== */
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ctabs button{min-height:42px;padding:6px 14px;font-size:15px;background:#0006;color:var(--ink);border:1px solid var(--line)}
+.ctabs button[aria-selected=true]{background:var(--gold);color:#10272b;border-color:var(--gold)}
+.cp{display:none}.cp.on{display:block}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 18px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.fl>b{font:500 16px Kanit;color:var(--ink)}
+textarea{font:16px/1.5 Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:76px;width:100%;resize:vertical}
+input[type=date]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;color-scheme:dark}
+.nr{margin-top:0}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:6px 12px;font:15px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:20px}
+.chip[aria-pressed=true]{background:#9fe3a326;border-color:var(--ok);color:var(--ok)}
+.chip.bad[aria-pressed=true]{background:#ff9a8f22;border-color:var(--bad);color:var(--bad)}
+.trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}
+.trap .chip{border-radius:10px;text-align:left;display:block;line-height:1.35;padding:8px 12px}
+.trap .chip small{display:block;color:var(--mute);font-size:13px}
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.outc .chip{min-height:56px;border-radius:10px;font:500 16px Kanit}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;background:#0005;border-left:3px solid var(--ok);display:none}
+.result.on{display:block}.result.lapse{border-color:var(--gold)}
+.sos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.breath{position:relative;aspect-ratio:1;display:grid;place-items:center;max-width:300px;width:100%;margin:auto}
+.ring{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#9fe3a355,#2c7a7f33 60%,transparent 70%);border:2px solid #9fe3a388;transform:scale(.8);transition:transform 4s ease-in-out}
+.btxt{position:relative;text-align:center}.btxt b{display:block;font:600 44px Kanit;font-variant-numeric:tabular-nums}.btxt span{color:var(--mute);font:16px Kanit}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.mine div{background:#0005;border:1px solid #ffffff14;border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-line}
+.mine h3{font-size:14px;color:var(--gold);margin-bottom:4px}
+.halt{margin-top:8px;font-size:15px;color:var(--ok);min-height:1.5em}
+.logl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.logl article{background:#0005;border:1px solid #ffffff14;border-radius:10px;padding:10px 12px;font-size:15px;position:relative}
+.logl article header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font:500 15px Kanit;margin-bottom:4px;padding-right:34px}
+.logl .tag{font:13px Sarabun;padding:1px 8px;border-radius:10px;background:#ffffff14}
+.logl .ok{color:var(--ok)}.logl .lp{color:var(--gold)}
+.logl .del{position:absolute;right:6px;top:4px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.ins div{background:#0005;border-radius:10px;padding:10px 12px}.ins b{display:block;font:600 24px Kanit}.ins span{font-size:13px;color:var(--mute)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center;background:#0005;border-radius:10px;padding:8px}
+.step button{min-height:56px;justify-content:center;font:600 26px Kanit;padding:0}
+.step div{text-align:center}.step b{display:block;font:600 30px Kanit;line-height:1}.step span{font-size:13px;color:var(--mute)}
+.bigok{width:100%;min-height:60px;justify-content:center;font-size:18px;background:var(--ok);color:#10272b}
+.tl{display:flex;flex-direction:column;gap:6px}
+.tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.tl b{font:500 14px Kanit}.tl .bar2{height:8px;background:#0007;border-radius:4px;overflow:hidden;grid-column:2}.tl .bar2 i{display:block;height:100%;background:var(--ok)}
+.tl p{margin:0;grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-4px}.tl .pc{text-align:right;font-variant-numeric:tabular-nums}
+.tl div.done b,.tl div.done .pc{color:var(--ok)}
+details.set{margin-top:14px;background:#0004;border-radius:10px;padding:8px 12px}details.set summary{cursor:pointer;min-height:36px;font:500 15px Kanit}
+@media(max-width:700px){.sos{grid-template-columns:minmax(0,1fr)}.breath{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.ring{transition:none}}
+/* ===== panels ===== */
+.win{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+.win>.bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar h2{color:var(--gold)}.bar span{font:13px Kanit;color:var(--mute)}
+.ck{padding:14px}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:500 14px Kanit;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid #ffffff10;vertical-align:middle}
+tr.on td{background:#f2c14e10}
+td.c{width:44px;text-align:center}td.c input{width:22px;height:22px;accent-color:var(--gold);cursor:pointer}
+td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled{opacity:.35}
+.neg{font-size:12px;color:var(--bad);border:1px solid #ff9a8f55;border-radius:10px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.del{background:none;border:0;color:var(--mute);min-height:30px;padding:2px 6px;font-size:16px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:14px;align-items:end}
+.add label,.lbl{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.pill{font:500 15px Kanit;padding:8px 12px;border-radius:8px;background:#0005;border:1px solid var(--line)}
+.err{color:var(--bad);font-size:14px;min-height:1.4em;margin:6px 0 0}
+.hist{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.chart{position:relative;height:160px;margin-top:8px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.days{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}
+.scroll{overflow-x:auto}
+.heat td,.heat th{text-align:center;padding:5px 4px;font-size:13px;white-space:nowrap}
+.heat td:first-child,.heat th:first-child{text-align:left;white-space:normal;min-width:8em}
+.heat td.v{font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-90px);background:var(--gold);color:#10272b;font:500 15px Kanit;padding:10px 18px;border-radius:8px;transition:transform .4s;z-index:5;max-width:90vw}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:1000px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.right{grid-column:1/-1;padding:4px 14px 14px;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.portrait{min-height:360px}.portrait img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.right{grid-template-columns:1fr}.tables,.hist{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:1fr 1fr}.add label:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+<div class="pop" id="pop" hidden><div class="popc" role="dialog" aria-modal="true" aria-labelledby="popT">
+  <h2 id="popT"></h2><p class="note" id="popN" style="margin:4px 0 0;color:var(--bad)">รายการนี้ยิ่งคะแนนมากยิ่งแย่</p>
+  <div class="popb" id="popB"></div>
+  <div class="popf"><span>1 = น้อยมาก</span><span>10 = มากที่สุด</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-right:auto;min-height:44px"><input type="checkbox" id="popAuto" style="width:20px;height:20px;accent-color:var(--gold)">ไปข้อถัดไปอัตโนมัติ</label><button type="button" class="ghost" id="popClr">ล้างคะแนน</button><button type="button" class="ghost" id="popX">ปิด</button></div>
+</div></div>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Reborn · ตัวละครของฉัน</h1><p>รูปถ่ายจริงของคุณคือตัวละคร ค่าสถานะมาจากบันทึกสุขภาพกายและใจในแต่ละวัน</p></div>
+    <nav class="nav"><a href="#cbt">ห้องฝึกฟื้นฟู</a><a href="#checkin">บันทึกประจำวัน</a><a href="#history">ประวัติ</a></nav>
+  </div>
+
+  <section class="sc" aria-label="หน้าต่างสถานะตัวละคร">
+    <div class="portrait" id="portrait" tabindex="0" aria-label="รูปตัวละคร ลากเพื่อจัดตำแหน่ง">
+      <img id="pimg" alt="รูปตัวละครของคุณ" hidden draggable="false">
+      <div class="ph" id="ph"><div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>ยังไม่มีรูปตัวละคร<br>กด "ใส่รูป" หรือลากรูปมาวางที่นี่</div></div>
+      <div class="pinfo"><b id="nm"></b><span>เลเวล <em id="lv"></em></span><span id="xp" style="font-size:13px;color:var(--mute)"></span></div>
+      <div class="week" id="week" aria-label="การบันทึก 7 วันล่าสุด"></div>
+      <div class="pbtn"><label class="btn" for="photo" tabindex="0" id="photoBtn">ใส่รูป</label><input type="file" id="photo" accept="image/*"><button type="button" class="btn ghost" id="rename">เปลี่ยนชื่อ</button></div>
+    </div>
+    <div class="mid">
+      <div class="head"><div class="emb" id="emb"></div><div><b id="cls"></b><div class="chips"><span id="ovr"></span><span id="stk"></span></div><div class="stars" id="stars"></div></div></div>
+      <div class="rows" id="rows"></div>
+      <div class="sets" id="sets"></div>
+    </div>
+    <div class="right" id="arts"></div>
+  </section>
+  <p class="msg" id="msg"></p>
+
+  <section class="win" id="checkin">
+    <div class="bar"><h2>บันทึกประจำวัน</h2><span id="dateLbl"></span></div>
+    <div class="ck">
+      <p style="margin:0 0 12px;color:var(--mute)">แตะรายการที่รู้สึกวันนี้ แล้วเลือกคะแนน 1–10 จากหน้าต่างที่เด้งขึ้นมา (1 = น้อยมาก, 10 = มากที่สุด) รายการที่มีป้าย <span class="neg">ยิ่งมากยิ่งแย่</span> ระบบจะกลับคะแนนให้อัตโนมัติ</p>
+      <div class="tables" id="tables"></div>
+      <div class="add">
+        <label>เพิ่มความรู้สึกอื่น ๆ<input type="text" id="newName" maxlength="30" placeholder="เช่น ตื่นเต้น, ปวดหัว"></label>
+        <label>หมวด<select id="newGroup"><option value="body">ร่างกาย</option><option value="mind">จิตใจ</option><option value="iman">อีหม่าน</option></select></label>
+        <label>ประเภท<select id="newNeg"><option value="0">ดี</option><option value="1">ยิ่งมากยิ่งแย่</option></select></label>
+        <button type="button" class="ghost" id="addBtn">+ เพิ่มแถว</button>
+      </div>
+      <label class="lbl" style="margin-top:14px">บันทึกสั้น ๆ<input type="text" id="note" maxlength="120" placeholder="วันนี้เป็นอย่างไรบ้าง"></label>
+      <p class="err" id="err"></p>
+      <div class="summary"><button type="button" id="saveBtn">บันทึกวันนี้ (+XP)</button><span class="pill" id="live"></span><button type="button" class="ghost" id="clearDay">ล้างตารางวันนี้</button></div>
+    </div>
+  </section>
+
+  <section class="win" id="cbt">
+    <div class="bar"><h2>ห้องฝึกฟื้นฟู (CBT)</h2><span id="cleanLbl"></span></div>
+    <div class="ck">
+      <div class="ctabs" role="tablist">
+        <button type="button" role="tab" data-t="sos" aria-selected="true">อยากตอนนี้</button>
+        <button type="button" role="tab" data-t="crave">บันทึกความอยาก</button>
+        <button type="button" role="tab" data-t="thought">บันทึกความคิด</button>
+        <button type="button" role="tab" data-t="plan">แผนป้องกันการกลับไปใช้</button>
+        <button type="button" role="tab" data-t="smoke">เลิกบุหรี่</button>
+        <button type="button" role="tab" data-t="logs">ประวัติและสิ่งที่เรียนรู้</button>
+      </div>
+
+      <div class="cp on" id="cp-sos">
+        <div class="sos">
+          <div class="breath"><div class="ring" id="ring"></div><div class="btxt"><b id="tmr">15:00</b><span id="bph">พร้อมเมื่อคุณพร้อม</span></div></div>
+          <div>
+            <h3>ความอยากเป็นเหมือนคลื่น</h3>
+            <p style="margin:6px 0 10px">คลื่นความอยากจะขึ้นสูง แล้วค่อย ๆ ลดลงเองภายใน 15–30 นาที ถ้าเราไม่ทำตามมัน ให้หายใจตามวงกลม สังเกตว่าความอยากอยู่ตรงไหนในร่างกาย แค่ดูมันเฉย ๆ โดยไม่ต้องทำตาม</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="sosGo">เริ่มโต้คลื่น 15 นาที</button><button type="button" class="ghost" id="sosStop" hidden>หยุด</button><button type="button" class="ghost" id="sosDone">ผ่านไปได้แล้ว → บันทึก</button></div>
+            <h3 style="margin-top:16px">เช็ก HALT: ตอนนี้ฉัน…</h3>
+            <div class="chips2" id="halt" style="margin-top:8px"></div>
+            <p class="halt" id="haltTip"></p>
+          </div>
+        </div>
+        <div class="mine" id="mine"></div>
+      </div>
+
+      <div class="cp" id="cp-crave">
+        <div class="fgrid">
+          <div class="fl" style="grid-column:1/-1"><b>ความอยากระดับไหน</b><div class="popb nr" data-nr="cr_lv" data-neg="1"></div></div>
+          <div class="fl"><b>อะไรกระตุ้น</b><div class="chips2" data-chips="cr_trig"></div><input type="text" id="cr_other" maxlength="60" placeholder="อื่น ๆ (พิมพ์เอง)"></div>
+          <div class="fl"><b>ฉันทำอะไรเพื่อรับมือ</b><div class="chips2" data-chips="cr_cope"></div></div>
+          <label class="fl"><b>ความคิดที่ผุดขึ้นตอนนั้น</b><textarea id="cr_th" maxlength="200" placeholder="เช่น แค่นิดเดียวไม่เป็นไร / ไม่มีใครรู้หรอก"></textarea></label>
+          <div class="fl"><b>ผลลัพธ์</b><div class="outc" data-single="cr_out"><button type="button" class="chip" data-v="ok" aria-pressed="false">ผ่านไปได้</button><button type="button" class="chip bad" data-v="lapse" aria-pressed="false">พลาดไปใช้</button></div></div>
+        </div>
+        <p class="err" id="crErr"></p>
+        <button type="button" id="crSave">บันทึกความอยาก</button>
+        <div class="result" id="crMsg"></div>
+      </div>
+
+      <div class="cp" id="cp-thought">
+        <p style="margin:0 0 12px;color:var(--mute)">ทบทวนความคิดทีละขั้น เพื่อแยก "ความคิด" ออกจาก "ความจริง" แล้วหาความคิดที่สมดุลกว่า</p>
+        <div class="fgrid">
+          <label class="fl"><b>1. สถานการณ์</b><textarea id="th_sit" maxlength="200" placeholder="เกิดอะไรขึ้น ที่ไหน กับใคร"></textarea></label>
+          <label class="fl"><b>2. ความคิดอัตโนมัติ</b><textarea id="th_auto" maxlength="200" placeholder="ตอนนั้นในหัวคิดว่าอะไร"></textarea></label>
+          <div class="fl"><b>3. อารมณ์ที่เกิดขึ้น</b><div class="chips2" data-chips="th_emo"></div><span>ความเข้มของอารมณ์</span><div class="popb nr" data-nr="th_b4" data-neg="1"></div></div>
+          <div class="fl" style="grid-column:1/-1"><b>4. กับดักความคิดที่พบ</b><div class="trap" data-chips="th_trap"></div></div>
+          <label class="fl"><b>5. หลักฐานที่ว่าความคิดนี้จริง</b><textarea id="th_pro" maxlength="300"></textarea></label>
+          <label class="fl"><b>6. หลักฐานที่ว่าความคิดนี้ไม่จริงทั้งหมด</b><textarea id="th_con" maxlength="300" placeholder="ถ้าเพื่อนคิดแบบนี้ ฉันจะบอกเขาว่าอะไร"></textarea></label>
+          <label class="fl" style="grid-column:1/-1"><b>7. ความคิดใหม่ที่สมดุลกว่า</b><textarea id="th_alt" maxlength="300" placeholder="เช่น ฉันพลาดได้ แต่ฉันเลือกเริ่มใหม่ได้ทันที"></textarea></label>
+          <div class="fl" style="grid-column:1/-1"><b>8. ความเข้มของอารมณ์ตอนนี้</b><div class="popb nr" data-nr="th_af" data-neg="1"></div></div>
+        </div>
+        <p class="err" id="thErr"></p>
+        <button type="button" id="thSave">บันทึกความคิด</button>
+        <div class="result" id="thMsg"></div>
+      </div>
+
+      <div class="cp" id="cp-plan">
+        <div class="fgrid">
+          <label class="fl"><b>วันที่เริ่มเลิก</b><input type="date" id="rc_start"></label>
+          <label class="fl"><b>สิ่งที่ฉันกำลังเลิก</b><input type="text" id="rc_sub" maxlength="60" placeholder="ไม่บังคับ"></label>
+          <label class="fl"><b>เหตุผลที่ฉันเลิก</b><textarea data-p="reasons" maxlength="500" placeholder="บรรทัดละหนึ่งข้อ เช่น อยากกลับไปอยู่กับลูก"></textarea></label>
+          <label class="fl"><b>สัญญาณเตือนของฉัน</b><textarea data-p="warn" maxlength="500" placeholder="เช่น นอนไม่หลับหลายคืน เริ่มเก็บตัว คิดถึงเพื่อนกลุ่มเดิม"></textarea></label>
+          <label class="fl"><b>สถานการณ์เสี่ยง และฉันจะทำอย่างไร</b><textarea data-p="risk" maxlength="500" placeholder="เช่น เจอเพื่อนเก่าชวน → ปฏิเสธทันที แล้วเดินออกมา"></textarea></label>
+          <label class="fl"><b>วิธีรับมือที่ได้ผลกับฉัน</b><textarea data-p="cope" maxlength="500"></textarea></label>
+          <label class="fl"><b>คนที่ฉันติดต่อได้</b><textarea data-p="people" maxlength="300" placeholder="ชื่อ และเบอร์โทร เช่น พี่เลี้ยง ครอบครัว"></textarea></label>
+        </div>
+        <p class="note">บันทึกให้อัตโนมัติขณะพิมพ์ · ถ้ามีอาการถอนรุนแรง เช่น ชัก สับสน ตัวสั่นมาก เห็นภาพหลอน ให้แจ้งเจ้าหน้าที่ทันที</p>
+      </div>
+
+      <div class="cp" id="cp-smoke">
+        <p style="margin:0 0 12px;color:var(--mute)">บุหรี่ซอง บุหรี่ใบจาก และยาเส้นมวนเอง นับรวมเป็นหมวดเดียวกัน เพราะมีนิโคตินและควันพิษเหมือนกัน</p>
+        <div class="ins" id="smIns"></div>
+        <div class="fgrid" style="margin-top:14px">
+          <div class="fl"><b>วันนี้สูบไปแล้ว</b>
+            <div class="step"><button type="button" class="ghost" data-sm="p-">−</button><div><b id="smP">0</b><span>บุหรี่ซอง (มวน)</span></div><button type="button" class="ghost" data-sm="p+">+</button></div>
+            <div class="step"><button type="button" class="ghost" data-sm="l-">−</button><div><b id="smL">0</b><span>บุหรี่ใบจาก / ยาเส้น (มวน)</span></div><button type="button" class="ghost" data-sm="l+">+</button></div>
+          </div>
+          <div class="fl"><b>เมื่ออยากสูบ ใช้ 4D</b>
+            <span>เลื่อนออกไปก่อน (Delay) · หายใจลึก ๆ (Deep breath) · ดื่มน้ำ (Drink water) · ทำอย่างอื่น (Do something)</span>
+            <button type="button" class="ghost" id="smWait" style="justify-content:center">รอ 5 นาที แล้วค่อยตัดสินใจ</button>
+            <button type="button" class="bigok" id="smRes">ทนความอยากได้ +1</button>
+            <span id="smResN"></span>
+          </div>
+          <div class="fl"><b>อาการถอนนิโคตินวันนี้</b><div class="chips2" data-chips="sm_sym"></div><span class="halt" id="smTip"></span></div>
+          <div class="fl"><b>ร่างกายฟื้นตัวหลังเลิกสูบ</b><div class="tl" id="smTl"></div><span>ข้อมูลจากองค์การอนามัยโลก (WHO) และสมาคมโรคปอดอเมริกัน</span></div>
+        </div>
+        <details class="set" id="smSet"><summary>ตั้งค่าการเลิกบุหรี่</summary>
+          <div class="fgrid" style="margin-top:8px">
+            <label class="fl"><b>วันที่เลิก</b><input type="date" id="sm_quit"></label>
+            <label class="fl"><b>ก่อนเลิก สูบบุหรี่ซองวันละ (มวน)</b><input type="number" inputmode="numeric" min="0" max="80" id="sm_bp"></label>
+            <label class="fl"><b>ก่อนเลิก สูบใบจาก / ยาเส้นวันละ (มวน)</b><input type="number" inputmode="numeric" min="0" max="80" id="sm_bl"></label>
+            <label class="fl"><b>ราคาบุหรี่ซอง (บาทต่อมวน)</b><input type="number" inputmode="decimal" min="0" step="0.5" id="sm_pp"></label>
+            <label class="fl"><b>ราคาใบจาก / ยาเส้น (บาทต่อมวน)</b><input type="number" inputmode="decimal" min="0" step="0.5" id="sm_pl"></label>
+          </div>
+          <p class="note">ราคาตั้งต้นเป็นค่าประมาณ ปรับเป็นราคาที่คุณจ่ายจริงเพื่อให้ยอดเงินที่เก็บได้ถูกต้อง</p>
+        </details>
+      </div>
+
+      <div class="cp" id="cp-logs">
+        <div class="ins" id="ins"></div>
+        <div class="logl" id="logl"></div>
+      </div>
+      <p class="note">ใช้ประกอบการบำบัดร่วมกับเจ้าหน้าที่ ไม่ใช่การรักษาแทน · ข้อมูลส่วนนี้อ่อนไหว เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าใช้เครื่องร่วมกับผู้อื่นควรระวัง</p>
+    </div>
+  </section>
+
+  <section class="win" id="history">
+    <div class="bar"><h2>ย้อนหลัง 7 วัน</h2><span id="avg7"></span></div>
+    <div class="hist">
+      <div>
+        <div class="legend"><span><i style="background:var(--hp)"></i>สุขภาพกาย</span><span><i style="background:var(--mp)"></i>พลังใจ</span><span><i style="background:var(--en)"></i>พลังงาน</span><span><i style="background:var(--ok)"></i>อีหม่าน</span></div>
+        <div class="chart"><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none"></svg></div>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+    </div>
+    <div style="padding:0 14px 14px">
+      <p class="note" id="sampleNote">ข้อมูล 6 วันก่อนหน้าเป็นตัวอย่าง จะถูกลบเมื่อคุณบันทึกวันแรก</p>
+      <details class="set" id="bk"><summary>สำรองและย้ายข้อมูล (เช่น ย้ายเข้าแอปในโทรศัพท์)</summary>
+        <p class="note" style="margin-top:4px">ข้อมูลทั้งหมดรวมรูปตัวละครจะถูกแปลงเป็นข้อความชุดเดียว คัดลอกไปวางในอีกเครื่องเพื่อกู้คืน</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" id="bkMake">สร้างข้อมูลสำรอง</button><button type="button" class="ghost" id="bkCopy">คัดลอก</button><button type="button" class="ghost" id="bkFile">ดาวน์โหลดเป็นไฟล์</button><label class="btn ghost" for="bkIn" tabindex="0">เปิดไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json,text/plain"></div>
+        <textarea id="bkTxt" placeholder="กด &quot;สร้างข้อมูลสำรอง&quot; หรือวางข้อมูลสำรองจากเครื่องอื่นที่นี่" style="min-height:110px;font-size:13px"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button type="button" class="ghost" id="bkLoad">กู้คืนจากข้อความนี้</button><span class="note" id="bkMsg" style="margin:0"></span></div>
+      </details>
+      <p class="note">ค่าสถานะคำนวณจากคะแนนที่คุณให้ตัวเอง เพื่อสร้างแรงจูงใจ ไม่ใช่การวินิจฉัยทางการแพทย์ · รูปและข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · <button type="button" class="ghost" id="reset" style="min-height:32px;padding:4px 10px;font-size:13px">ล้างข้อมูลทั้งหมด</button></p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='reborn-char-v2';
+const today=new Date();
+const dayKey=off=>{const d=new Date(today);d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
+const IC={heart:'M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z',bolt:'M13 2L4 14h6l-1 8 9-12h-6z',moon:'M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z',drop:'M12 2c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',smile:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 14a4.5 4.5 0 0 0 8 0M9 9.5v.01M15 9.5v.01',leaf:'M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8',people:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 20c0-3 3-5 6-5s6 2 6 5M15 15c4-.5 7 1.5 7 5',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',flame:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',plus:'M12 5v14M5 12h14'};
+const ico=(k,c='currentColor')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+/* ---------- items ---------- */
+const BASE=[
+ {id:'fresh',g:'body',n:'สดชื่น กระปรี้กระเปร่า',s:'สดชื่น',tip:'ออกไปรับแดดเช้าหรือยืดเส้น 5 นาที'},
+ {id:'sleep',g:'body',n:'นอนหลับเต็มอิ่ม',s:'การนอน',tip:'คืนนี้เข้านอนเร็วขึ้น 30 นาที และงดจอก่อนนอน'},
+ {id:'energy',g:'body',n:'พลังงานในร่างกาย',s:'พลังงาน',tip:'กินมื้อเล็กที่มีโปรตีน และพักสั้น ๆ ระหว่างวัน'},
+ {id:'exercise',g:'body',n:'ได้ขยับ / ออกกำลังกาย',s:'ออกกำลัง',tip:'เดินเร็ว 15–20 นาทีก็ได้บัฟแล้ว'},
+ {id:'water',g:'body',n:'ดื่มน้ำเพียงพอ',s:'ดื่มน้ำ',tip:'ตั้งขวดน้ำไว้ใกล้ตัวแล้วจิบทุกชั่วโมง'},
+ {id:'appetite',g:'body',n:'กินอาหารได้ดี',s:'อาหาร',tip:'ไม่ข้ามมื้อ เพิ่มผักและผลไม้'},
+ {id:'tired',g:'body',n:'อ่อนเพลีย',s:'อ่อนเพลีย',neg:1,tip:'งีบ 15–20 นาที หรือพักสายตาสักครู่'},
+ {id:'pain',g:'body',n:'ปวดเมื่อย / ไม่สบาย',s:'ปวดเมื่อย',neg:1,tip:'ยืดเหยียดเบา ๆ ถ้าเป็นต่อเนื่องควรปรึกษาแพทย์'},
+ {id:'good',g:'mind',n:'รู้สึกดี มีความสุข',s:'รู้สึกดี',tip:'ทำสิ่งเล็ก ๆ ที่ชอบให้ตัวเองสักอย่าง'},
+ {id:'calm',g:'mind',n:'สงบ ผ่อนคลาย',s:'สงบ',tip:'หายใจช้า ๆ 4-7-8 สัก 5 รอบ'},
+ {id:'motiv',g:'mind',n:'มีแรงจูงใจ',s:'แรงจูงใจ',tip:'ตั้งเป้าเล็ก ๆ ที่ทำเสร็จได้ใน 10 นาที'},
+ {id:'proud',g:'mind',n:'ภูมิใจในตัวเอง',s:'ภูมิใจ',tip:'จดสิ่งที่ทำได้ดีวันนี้ 3 อย่าง'},
+ {id:'connect',g:'mind',n:'รู้สึกมีคนอยู่ข้าง ๆ',s:'มีคนข้าง ๆ',tip:'ทักทายเพื่อนหรือครอบครัวสักคน'},
+ {id:'bad',g:'mind',n:'รู้สึกแย่ เศร้า',s:'รู้สึกแย่',neg:1,tip:'ใจดีกับตัวเองหน่อย และเล่าให้คนที่ไว้ใจฟัง'},
+ {id:'stress',g:'mind',n:'เครียด กังวล',s:'เครียด',neg:1,tip:'เขียนสิ่งที่กังวลลงกระดาษ แล้วเลือกจัดการทีละเรื่อง'},
+ {id:'angry',g:'mind',n:'หงุดหงิด',s:'หงุดหงิด',neg:1,tip:'เดินออกไปเปลี่ยนบรรยากาศ 5 นาที'},
+ {id:'lonely',g:'mind',n:'เหงา',s:'เหงา',neg:1,tip:'ส่งข้อความหาใครสักคนที่คิดถึง'},
+ {id:'routine',g:'mind',n:'ทำตามตารางกิจกรรมของศูนย์',s:'ตามตาราง',tip:'เลือกกิจกรรมถัดไปหนึ่งอย่างแล้วเข้าร่วมให้ตรงเวลา'},
+ {id:'control',g:'mind',n:'ควบคุมตนเองได้',s:'คุมตนเอง',tip:'เมื่อรู้สึกวูบวาบ หยุดหายใจลึก ๆ แล้วบอกพี่เลี้ยง'},
+ {id:'salah',g:'iman',n:'ละหมาดครบเวลา',s:'ละหมาด',tip:'เตรียมตัวก่อนเวลาละหมาดถัดไปสัก 5 นาที'},
+ {id:'quran',g:'iman',n:'อ่านอัลกุรอาน',s:'อัลกุรอาน',tip:'อ่านสักหนึ่งหน้าหลังละหมาด'},
+ {id:'zikr',g:'iman',n:'ซิกิร / ดุอาอ์',s:'ซิกิร ดุอาอ์',tip:'ซิกิรสั้น ๆ หลังละหมาดและก่อนนอน'},
+ {id:'sabr',g:'iman',n:'ซอบัร (อดทน)',s:'ซอบัร',tip:'เมื่อเจอเรื่องยาก ให้เวลาตัวเองก่อนตอบโต้'},
+ {id:'shukr',g:'iman',n:'ชุโกร (ขอบคุณ)',s:'ชุโกร',tip:'นึกถึงสิ่งที่ควรขอบคุณวันนี้ 3 อย่าง'}
+];
+const ATTR=[['พละกำลัง','flame',['exercise','energy']],['ความอึด','shield',['sleep','tired']],['ความสดชื่น','drop',['fresh','water']],['สมาธิ','eye',['calm','stress']],['จิตใจ','smile',['good','bad']],['แรงใจ','star',['motiv','proud']]];
+const CATS=[['ร่างกาย','flame',['exercise','water','appetite','pain']],['การพักผ่อน','leaf',['sleep','fresh','energy','tired']],['จิตใจและอารมณ์','smile',['good','calm','bad','stress','angry']],['วินัยและการฟื้นฟู','shield',['routine','control','motiv','proud']],['สังคมและครอบครัว','people',['connect','lonely']],['อีหม่าน','moon',['salah','quran','zikr','sabr','shukr']]];
+const GROUPS=[['body','ร่างกาย','var(--hp)'],['mind','จิตใจ','var(--mp)'],['iman','อีหม่าน','var(--ok)']];
+
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){
+  S={name:'ผู้กลับชาติมาเกิด',xp:0,log:{},sample:true,custom:[]};
+  const sm=[[6,5,5,3,6,6,6,3,5,4,5,5,6,5,6,4,4],[7,7,6,0,7,6,4,2,6,6,6,5,6,3,5,3,3],[4,3,4,2,5,5,8,5,4,3,3,4,5,7,8,6,5],[8,8,7,8,8,7,3,2,8,7,7,7,7,2,4,2,2],[8,8,8,7,7,8,2,2,8,8,8,7,8,2,3,2,3],[7,6,6,5,6,6,4,3,7,6,6,6,6,3,5,3,4]];
+  sm.forEach((r,i)=>{const sc={};BASE.forEach((it,j)=>{if(r[j])sc[it.id]=r[j]});S.log[dayKey(6-i)]={sc,note:'',sample:true}});
+}
+['views','colors','hair','gen','look'].forEach(k=>delete S[k]);S.custom=S.custom||[];S.pos=S.pos||[50,30];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลง');return false}};
+const items=()=>BASE.concat(S.custom);
+const byId=id=>items().find(i=>i.id===id);
+
+/* ---------- scoring ---------- */
+const norm=(it,v)=>((it.neg?11-v:v)-1)/9*100;
+const avgOf=(sc,ids)=>{const v=ids.filter(id=>sc[id]&&byId(id)).map(id=>norm(byId(id),sc[id]));return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null};
+function score(e){
+  if(!e)return null;const sc=e.sc||{};
+  const hp=avgOf(sc,items().filter(i=>i.g==='body').map(i=>i.id)),mp=avgOf(sc,items().filter(i=>i.g==='mind').map(i=>i.id));
+  let en=avgOf(sc,['fresh','energy','sleep','tired']);if(en===null)en=hp!==null&&mp!==null?Math.round((hp+mp)/2):hp??mp;
+  return{hp,mp,en,im:avgOf(sc,items().filter(i=>i.g==='iman').map(i=>i.id))};
+}
+const keys=()=>Object.keys(S.log).sort();
+function streak(){let n=0;for(let i=0;i<400;i++){const e=S.log[dayKey(i)];if(e&&!e.sample)n++;else if(i===0)continue;else break}return n}
+const last7=()=>Array.from({length:7},(_,i)=>{const k=dayKey(6-i);return{k,e:S.log[k],s:score(S.log[k])}});
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function advice(e){
+  if(!e||!Object.keys(e.sc).length)return'ยังไม่ได้บันทึกวันนี้ ค่าที่แสดงมาจากบันทึกล่าสุด เลื่อนลงไปที่ "บันทึกประจำวัน" เพื่ออัปเดตตัวละคร';
+  const r=Object.entries(e.sc).map(([id,v])=>({it:byId(id),v})).filter(x=>x.it).map(x=>({...x,n:norm(x.it,x.v)})).sort((a,b)=>a.n-b.n);
+  let m=r[0].n>=75?'ทุกค่าอยู่ในเกณฑ์ดีมาก รักษาจังหวะนี้ไว้':`จุดที่ควรดูแลวันนี้: ${r[0].it.n} (${r[0].v}/10) · ${r[0].it.tip||'ให้เวลาตัวเองได้พักกับเรื่องนี้'}`;
+  if((e.sc.bad||0)>=9||(e.sc.stress||0)>=9)m+=' · ถ้ารู้สึกหนักแบบนี้ต่อเนื่อง ลองคุยกับคนที่ไว้ใจ';
+  return m;
+}
+
+/* ---------- status card ---------- */
+const CLASSES=[[80,'นักรบผู้เปี่ยมพลัง','flame'],[65,'นักผจญภัย','star'],[50,'นักเดินทางผู้เหนื่อยล้า','moon'],[0,'ผู้พักฟื้น','leaf']];
+function render(){
+  const tk=dayKey(0),e=S.log[tk]||S.log[keys().at(-1)],s=score(e)||{hp:null,mp:null,en:null,im:null},st=streak(),L=last7().filter(d=>d.s);
+  $('nm').textContent=S.name;$('lv').textContent=1+Math.floor(S.xp/100);$('xp').textContent=`XP ${S.xp%100}/100`;
+  const vals=[s.hp,s.mp,s.en,s.im].filter(v=>v!==null),ov=vals.length?Math.round(mean(vals)):null,cl=CLASSES.find(c=>(ov??50)>=c[0]);
+  $('cls').textContent=cl[1];$('emb').innerHTML=ico(cl[2],'#f2c14e');
+  $('ovr').textContent='ค่ารวม '+(ov??'–')+'/100';$('stk').textContent=st?`ต่อเนื่อง ${st} วัน`:'เริ่มบันทึกวันแรก';
+  const nst=ov===null?0:clamp(Math.round(ov/20),1,5);$('stars').textContent='★'.repeat(nst)+'☆'.repeat(5-nst);
+  const row=(icon,col,label,v,av,unit='')=>{const d=v!==null&&av!==null?Math.round(v-av):null;return`<div>${ico(icon,col)}<span>${label}</span><span class="v">${v===null?'–':v+unit}${av===null?'':`<small>เฉลี่ย 7 วัน ${Math.round(av)}${d?` <u class="${d<0?'dn':''}">${d>0?'+':''}${d}</u>`:''}</small>`}</span></div>`};
+  const avg=f=>mean(L.map(d=>f(d.s)).filter(v=>v!==null));
+  let h=row('heart','#ff7d6e','สุขภาพกาย (HP)',s.hp,avg(x=>x.hp))+row('smile','#74b6ff','พลังใจ (MP)',s.mp,avg(x=>x.mp))+row('moon','#9fe3a3','อีหม่าน',s.im,avg(x=>x.im))+row('bolt','#f2c14e','พลังงาน',s.en,avg(x=>x.en));
+  ATTR.forEach(([n,ic,ids])=>{const v=e?avgOf(e.sc,ids):null,a=mean(last7().filter(d=>d.e).map(d=>avgOf(d.e.sc,ids)).filter(x=>x!==null));h+=row(ic,'#9cc2c4',n,v,a)});
+  $('rows').innerHTML=h;
+  const fx=[];if(e)for(const[id,v]of Object.entries(e.sc)){const it=byId(id);if(!it)continue;if(!it.neg&&v>=8)fx.push(['b',`${it.s||it.n} ${v}`]);if(it.neg&&v>=7)fx.push(['d',`${it.s||it.n} ${v}`])}
+  if(st>=3)fx.push(['b',`วินัยเหล็ก ${st} วัน`]);
+  $('sets').innerHTML=fx.length?fx.slice(0,8).map(f=>`<span class="${f[0]}">${f[0]==='b'?'▲':'▼'} ${esc(f[1])}</span>`).join(''):'<span style="color:var(--mute)">ยังไม่มีบัฟหรือดีบัฟ</span>';
+  const cats=CATS.map(c=>[...c]);if(S.custom.length)cats.push(['ความรู้สึกอื่น ๆ','plus',S.custom.map(c=>c.id)]);
+  $('arts').innerHTML=cats.map(([n,ic,ids])=>{const sc=e?e.sc:{},v=avgOf(sc,ids),cnt=ids.filter(id=>sc[id]).length,ns=v===null?0:clamp(Math.round(v/20),1,5);
+    return`<div class="art"><div class="t">${ico(ic,'#eef7f6')}<small>${cnt}/${ids.length}</small><b>${v===null?'–':v+'%'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>${esc(n)}</h3><div class="sub">${ids.slice(0,6).map(id=>{const it=byId(id);if(!it)return'';const x=sc[id];return`<span class="${x?'':'off'} ${it.neg?'n':''}">${esc(it.s||it.n)}<b>${x?x+'/10':'–'}</b></span>`}).join('')}</div></div></div>`}).join('');
+  $('week').innerHTML=last7().map((d,i)=>`<i class="${d.e&&!d.e.sample?'on':''}" title="${d.k}">${i===6?'นี้':new Date(d.k).toLocaleDateString('th-TH',{weekday:'narrow'})}</i>`).join('');
+  $('msg').textContent=advice(S.log[tk]);
+  $('dateLbl').textContent=today.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('sampleNote').style.display=S.sample?'':'none';
+  const W=last7(),x=i=>i*50,y=v=>96-v*.92;
+  const line=(f,c)=>{const p=W.map((d,i)=>d.s&&f(d.s)!==null?`${x(i)},${y(f(d.s))}`:null).filter(Boolean);return p.length?`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`+p.map(q=>{const[a,b]=q.split(',');return`<line x1="${a}" x2="${a}" y1="${b}" y2="${b}" stroke="${c}" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}).join(''):''};
+  $('chart').innerHTML=[25,50,75].map(g=>`<line x1="0" x2="300" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff14" vector-effect="non-scaling-stroke"/>`).join('')+line(s=>s.hp,'#ff7d6e')+line(s=>s.mp,'#74b6ff')+line(s=>s.en,'#f2c14e')+line(s=>s.im,'#9fe3a3');
+  const dn=k=>new Date(k).toLocaleDateString('th-TH',{weekday:'short'});
+  $('days').innerHTML=W.map((d,i)=>`<span>${i===6?'วันนี้':dn(d.k)}</span>`).join('');
+  const a1=avg(x=>x.hp),a2=avg(x=>x.mp);$('avg7').textContent=a1!==null?`เฉลี่ย กาย ${Math.round(a1)} · ใจ ${a2===null?'–':Math.round(a2)}`+(avg(x=>x.im)===null?'':` · อีหม่าน ${Math.round(avg(x=>x.im))}`):'';
+  const used=items().filter(it=>W.some(d=>d.e&&d.e.sc[it.id]));
+  const col=(it,v)=>`hsla(${Math.round(norm(it,v)/100*130)},55%,45%,.5)`;
+  $('heat').innerHTML=used.length?`<thead><tr><th>รายการ</th>${W.map((d,i)=>`<th>${i===6?'วันนี้':dn(d.k)}</th>`).join('')}</tr></thead><tbody>${used.map(it=>`<tr><td>${esc(it.n)}${it.neg?' <span class="neg">−</span>':''}</td>${W.map(d=>{const v=d.e&&d.e.sc[it.id];return v?`<td class="v" style="background:${col(it,v)}">${v}</td>`:'<td style="color:#ffffff30">·</td>'}).join('')}</tr>`).join('')}</tbody>`:'<tr><td>ยังไม่มีข้อมูล</td></tr>';
+  renderRec();renderSmk();
+}
+
+/* ---------- portrait ---------- */
+function showPhoto(){const im=$('pimg');if(S.photo){im.src=S.photo;im.hidden=false;$('ph').hidden=true;im.style.objectPosition=`${S.pos[0]}% ${S.pos[1]}%`}else{im.hidden=true;$('ph').hidden=false}}
+function loadPhoto(f){
+  if(!f||!/^image\//.test(f.type)){toast('เลือกไฟล์รูปภาพ JPG หรือ PNG');return}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG')};
+  im.onload=()=>{let max=1100,q=.86,ok=false;const old=S.photo;
+    for(let t=0;t<4&&!ok;t++){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',q);S.pos=[50,30];
+      try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch(e){max*=.7;q-=.08}}
+    URL.revokeObjectURL(u);if(!ok){S.photo=old;toast('รูปใหญ่เกินไป เก็บไม่ได้')}else toast('ใส่รูปตัวละครแล้ว ลากรูปเพื่อจัดตำแหน่งได้');showPhoto()};
+  im.src=u;
+}
+$('photo').addEventListener('change',e=>{loadPhoto(e.target.files[0]);e.target.value=''});
+$('photoBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('photo').click()}});
+const P=$('portrait');let drag=null;
+P.addEventListener('dragover',e=>e.preventDefault());
+P.addEventListener('drop',e=>{e.preventDefault();loadPhoto(e.dataTransfer.files[0])});
+P.addEventListener('pointerdown',e=>{if(!S.photo||e.target.closest('.pbtn'))return;drag=[e.clientX,e.clientY];P.setPointerCapture(e.pointerId)});
+P.addEventListener('pointermove',e=>{if(!drag)return;const r=P.getBoundingClientRect();S.pos=[clamp(S.pos[0]-(e.clientX-drag[0])/r.width*120),clamp(S.pos[1]-(e.clientY-drag[1])/r.height*120)];drag=[e.clientX,e.clientY];$('pimg').style.objectPosition=`${S.pos[0]}% ${S.pos[1]}%`});
+const endDrag=()=>{if(drag){drag=null;save()}};P.addEventListener('pointerup',endDrag);P.addEventListener('pointercancel',endDrag);
+P.addEventListener('keydown',e=>{const m={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!m||!S.photo||e.target!==P)return;e.preventDefault();S.pos=[clamp(S.pos[0]+m[0]),clamp(S.pos[1]+m[1])];showPhoto();save()});
+$('rename').addEventListener('click',()=>{const b=$('nm');if(b.isContentEditable)return;b.contentEditable='true';b.style.pointerEvents='auto';b.parentElement.style.pointerEvents='auto';b.focus();document.getSelection().selectAllChildren(b);
+  const done=()=>{b.contentEditable='false';S.name=(b.textContent.trim()||'ไม่มีชื่อ').slice(0,20);b.textContent=S.name;b.parentElement.style.pointerEvents='';b.style.pointerEvents='';save();b.removeEventListener('blur',done)};
+  b.addEventListener('blur',done);b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.blur()}}});
+
+/* ---------- check-in table ---------- */
+let draft={};
+function loadDraft(){const e=S.log[dayKey(0)];draft=e?{...e.sc}:{};$('note').value=e?.note||''}
+function renderTables(){
+  $('tables').innerHTML=GROUPS.map(([g,t,c])=>`<div><h3 style="color:${c};margin-bottom:6px">${t}</h3><table><thead><tr><th style="text-align:center">✓</th><th>ความรู้สึก</th><th style="text-align:center">คะแนน</th></tr></thead><tbody>${items().filter(i=>i.g===g).map(it=>{const v=draft[it.id];return`<tr class="${v?'on':''}" data-id="${esc(it.id)}"><td class="c"><input type="checkbox" aria-label="${esc(it.n)}" ${v?'checked':''}></td><td>${esc(it.n)}${it.neg?'<span class="neg">ยิ่งมากยิ่งแย่</span>':''}${it.custom?` <button class="del" type="button" aria-label="ลบ ${esc(it.n)}">×</button>`:''}</td><td class="s"><button type="button" class="sbtn ${v?'has':''}" aria-label="ให้คะแนน ${esc(it.n)}">${v||'แตะ'}</button></td></tr>`}).join('')}</tbody></table></div>`).join('');
+  updateLive();
+}
+function updateLive(){const s=score({sc:draft}),n=Object.keys(draft).length;$('live').textContent=n?`ให้คะแนนแล้ว ${n} รายการ · กาย ${s.hp??'–'} · ใจ ${s.mp??'–'} · อีหม่าน ${s.im??'–'}`:'ยังไม่ได้ติ๊กรายการ'}
+let popId=null;
+function openPop(id){const it=byId(id);if(!it)return;popId=id;$('popT').textContent=it.n;$('popN').hidden=!it.neg;
+  $('popB').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" data-v="${i+1}" class="${draft[id]===i+1?'sel':''}" style="--h:${it.neg?130-i*14:i*14}">${i+1}</button>`).join('');
+  $('pop').hidden=false;
+  const tr=document.querySelector(`tr[data-id="${id}"]`),c=document.querySelector('.popc');
+  if(tr){tr.classList.add('cur');tr.scrollIntoView({block:'nearest'});const r=tr.getBoundingClientRect(),h=c.offsetHeight,w=c.offsetWidth,vh=window.innerHeight,vw=document.documentElement.clientWidth;
+    let top=r.bottom+6;if(top+h>vh-8&&r.top-h-6>=8)top=r.top-h-6;
+    c.style.top=Math.max(8,Math.min(top,vh-h-8))+'px';c.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,vw-w-8))+'px'}
+  ($('popB').querySelector('.sel')||$('popB').firstChild).focus({preventScroll:true})}
+function closePop(){$('pop').hidden=true;popId=null;renderTables()}
+$('popB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!popId)return;draft[popId]=+b.dataset.v;$('err').textContent='';
+  const order=items().filter(i=>i.g===byId(popId).g).map(i=>i.id),nx=order[order.indexOf(popId)+1];
+  if($('popAuto').checked&&nx){renderTables();openPop(nx)}else closePop()});
+$('popClr').addEventListener('click',()=>{delete draft[popId];closePop()});
+$('popX').addEventListener('click',closePop);
+$('pop').addEventListener('click',e=>{if(e.target===$('pop'))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popId)closePop()});
+$('popAuto').checked=S.auto!==false;$('popAuto').addEventListener('change',e=>{S.auto=e.target.checked;save()});
+$('tables').addEventListener('click',ev=>{
+  const tr=ev.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
+  if(ev.target.closest('.del')){S.custom=S.custom.filter(c=>c.id!==id);delete draft[id];save();renderTables();render();return}
+  if(ev.target.type==='checkbox'&&!ev.target.checked){delete draft[id];renderTables();return}
+  openPop(id);
+});
+$('addBtn').addEventListener('click',()=>{
+  const n=$('newName').value.trim();if(!n){$('err').textContent='ใส่ชื่อความรู้สึกก่อนเพิ่มแถว';$('newName').focus();return}
+  if(items().some(i=>i.n===n)){$('err').textContent='มีรายการนี้อยู่แล้ว';return}
+  S.custom.push({id:'c'+Date.now().toString(36),g:$('newGroup').value,n,neg:+$('newNeg').value,custom:1});
+  $('newName').value='';$('err').textContent='';save();renderTables();render();toast('เพิ่มแถว "'+n+'" แล้ว');
+});
+$('saveBtn').addEventListener('click',()=>{
+  if(!Object.keys(draft).length){$('err').textContent='ให้คะแนนอย่างน้อย 1 รายการก่อนบันทึก';return}
+  if(S.sample){for(const k in S.log)if(S.log[k].sample)delete S.log[k];S.sample=false}
+  const first=!S.log[dayKey(0)];
+  S.log[dayKey(0)]={sc:{...draft},note:$('note').value.slice(0,120)};
+  if(first)S.xp+=20+Math.min(streak(),7)*5;
+  $('err').textContent='';save();render();toast(first?'อัปเดตตัวละครแล้ว! ได้รับ XP':'แก้ไขบันทึกวันนี้แล้ว');
+  document.querySelector('.sc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+});
+$('clearDay').addEventListener('click',()=>{draft={};renderTables()});
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
+  b.dataset.c=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{delete b.dataset.c;b.textContent='ล้างข้อมูลทั้งหมด'},3000)});
+
+/* ================= CBT recovery ================= */
+S.rec=S.rec||{start:'',sub:'',plan:{},crave:[],thought:[]};
+const TRIG=['หิว','โกรธ','เหงา','เหนื่อย','เครียด','เบื่อ','เจอคนที่เคยใช้ด้วย','สถานที่เดิม','มีเงินในมือ','ทะเลาะกับครอบครัว','ดีใจ / ฉลอง','นอนไม่หลับ'];
+const COPE=['โต้คลื่นความอยาก','หายใจช้า ๆ','ออกกำลังกาย','คุยกับพี่เลี้ยง','โทรหาคนที่ไว้ใจ','ละหมาด / ซิกิร','ออกจากสถานที่นั้น','ทำกิจกรรมอื่น','อาบน้ำ','ดื่มน้ำ / กินอะไรสักอย่าง'];
+const EMO=['อยากใช้','เครียด','กังวล','เศร้า','โกรธ','ละอาย','เบื่อ','เหงา'];
+const TRAP=[['คิดแบบขาวดำ','"พลาดครั้งเดียว ทุกอย่างพังหมด"'],['คิดว่าหายนะ','คาดว่าเรื่องร้ายที่สุดจะเกิดขึ้น'],['เหมารวม','ใช้คำว่า เสมอ ไม่เคย ทุกครั้ง'],['อ่านใจคนอื่น','คิดว่าเขาต้องมองเราไม่ดีแน่ ๆ'],['ติดป้ายตัวเอง','"ฉันมันขี้แพ้ ไม่มีวันเลิกได้"'],['ต้อง / ควร','กดดันตัวเองด้วยกฎที่ตายตัว'],['เห็นแต่ด้านลบ','มองข้ามสิ่งที่ทำได้ดี'],['เชื่ออารมณ์เป็นความจริง','"รู้สึกแบบนี้ แสดงว่ามันจริง"'],['อนุญาตตัวเอง','"แค่ครั้งเดียวไม่เป็นไร" "วันนี้สมควรได้รางวัล"']];
+const HALT={หิว:'กินอะไรสักอย่างก่อน ความหิวทำให้ความอยากแรงขึ้น',โกรธ:'ออกจากสถานการณ์ หายใจช้า ๆ แล้วค่อยคุยตอนใจเย็นลง',เหงา:'ทักหาคนในรายชื่อ "คนที่ฉันติดต่อได้" ตอนนี้เลย',เหนื่อย:'พัก งีบ หรืออาบน้ำ ความเหนื่อยทำให้ตัดสินใจพลาดง่าย'};
+const dayDiff=(a,b)=>Math.round((new Date(a)-new Date(b))/864e5);
+function cleanDays(){const lp=S.rec.crave.filter(c=>c.out==='lapse').map(c=>c.d).sort().at(-1);let from=S.rec.start;if(lp&&(!from||lp>from))from=lp;return from?Math.max(0,dayDiff(dayKey(0),from)):null}
+function recStats(){const C=S.rec.crave,wk=C.filter(c=>dayDiff(dayKey(0),c.d)<7);
+  const tc={};C.forEach(c=>c.trig.concat(c.other?[c.other]:[]).forEach(t=>tc[t]=(tc[t]||0)+1));
+  const cc={};C.filter(c=>c.out==='ok').forEach(c=>c.cope.forEach(t=>cc[t]=(cc[t]||0)+1));
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
+  return{wk,avg:wk.length?(wk.reduce((a,c)=>a+c.lv,0)/wk.length).toFixed(1):null,ok:wk.filter(c=>c.out==='ok').length,trig:top(tc),cope:top(cc)}}
+const nrow=(neg)=>Array.from({length:10},(_,i)=>`<button type="button" data-v="${i+1}" style="--h:${neg?130-i*14:i*14}">${i+1}</button>`).join('');
+const chipsH=(arr,trap)=>arr.map(x=>trap?`<button type="button" class="chip" aria-pressed="false" data-v="${esc(x[0])}">${esc(x[0])}<small>${esc(x[1])}</small></button>`:`<button type="button" class="chip" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+document.querySelectorAll('[data-nr]').forEach(el=>el.innerHTML=nrow(el.dataset.neg));
+const CH={cr_trig:TRIG,cr_cope:COPE,th_emo:EMO,th_trap:TRAP};
+document.querySelectorAll('[data-chips]').forEach(el=>CH[el.dataset.chips]&&(el.innerHTML=chipsH(CH[el.dataset.chips],el.dataset.chips==='th_trap')));
+$('halt').innerHTML=chipsH(Object.keys(HALT));
+const cbt=$('cbt');
+cbt.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const nr=b.closest('[data-nr]');if(nr){nr.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));return}
+  const sg=b.closest('[data-single]');if(sg){sg.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(b.classList.contains('chip')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(b.closest('#halt'))$('haltTip').textContent=[...$('halt').querySelectorAll('[aria-pressed=true]')].map(x=>HALT[x.dataset.v]).join(' · ');return}
+  if(b.dataset.t)openTab(b.dataset.t);
+});
+function openTab(t){cbt.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));cbt.querySelectorAll('.cp').forEach(p=>p.classList.toggle('on',p.id==='cp-'+t));if(t==='logs')renderLogs();if(t==='smoke')renderSmoke();if(t==='sos')renderMine()}
+const nv=n=>{const x=cbt.querySelector(`[data-nr="${n}"] .sel`);return x?+x.dataset.v:null};
+const mv=n=>[...cbt.querySelectorAll(`[data-chips="${n}"] [aria-pressed=true]`)].map(x=>x.dataset.v);
+const sv=n=>{const x=cbt.querySelector(`[data-single="${n}"] [aria-pressed=true]`);return x?x.dataset.v:null};
+const setChips=(n,vals)=>cbt.querySelectorAll(`[data-chips="${n}"] .chip,[data-single="${n}"] .chip`).forEach(x=>x.setAttribute('aria-pressed',vals.includes(x.dataset.v)));
+function clearPanel(id){const p=$(id);p.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));p.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));p.querySelectorAll('textarea,input[type=text]').forEach(x=>x.value='')}
+const showRes=(id,html,cls='')=>{const r=$(id);r.className='result on '+cls;r.innerHTML=html;r.scrollIntoView({block:'nearest'})};
+
+$('crSave').addEventListener('click',()=>{
+  const lv=nv('cr_lv'),out=sv('cr_out');
+  if(!lv){$('crErr').textContent='เลือกระดับความอยากก่อน';return}if(!out){$('crErr').textContent='เลือกผลลัพธ์ก่อน';return}$('crErr').textContent='';
+  const e={t:Date.now(),d:dayKey(0),lv,trig:mv('cr_trig'),other:$('cr_other').value.trim().slice(0,60),th:$('cr_th').value.trim().slice(0,200),cope:mv('cr_cope'),out};
+  S.rec.crave.unshift(e);if(out==='ok')S.xp+=10;S.rec.crave=S.rec.crave.slice(0,300);save();clearPanel('cp-crave');render();
+  if(out==='ok')showRes('crMsg',`<b>เก่งมาก! ผ่านความอยากระดับ ${lv} ไปได้ (+10 XP)</b><br>${e.cope.length?'สิ่งที่ช่วยคุณครั้งนี้: '+esc(e.cope.join(', ')):'ครั้งหน้าลองบันทึกด้วยว่าทำอะไรแล้วได้ผล'}`);
+  else{showRes('crMsg',`<b>การพลาดหนึ่งครั้งไม่ได้ลบความพยายามที่ผ่านมา</b><br>ใน CBT เราใช้เหตุการณ์นี้เป็นข้อมูลเพื่อเรียนรู้ ไม่ใช่เพื่อตัดสินตัวเอง ลองบอกพี่เลี้ยงหรือเจ้าหน้าที่ แล้วเขียนบันทึกความคิดเกี่ยวกับเรื่องนี้ ตัวนับวันจะเริ่มนับใหม่จากวันนี้<br><button type="button" class="ghost" id="toTh" style="margin-top:8px">เขียนบันทึกความคิดเรื่องนี้</button>`,'lapse');
+    $('toTh').onclick=()=>{openTab('thought');$('th_sit').value='พลาดไปใช้'+(e.trig.length?' หลังจาก'+e.trig.join(', '):'');if(e.th)$('th_auto').value=e.th;$('th_sit').focus()}}
+});
+$('thSave').addEventListener('click',()=>{
+  const g=id=>$(id).value.trim(),e={t:Date.now(),d:dayKey(0),sit:g('th_sit'),auto:g('th_auto'),emo:mv('th_emo'),b4:nv('th_b4'),traps:mv('th_trap'),pro:g('th_pro'),con:g('th_con'),alt:g('th_alt'),af:nv('th_af')};
+  if(!e.auto){$('thErr').textContent='เขียนความคิดอัตโนมัติก่อน (ข้อ 2)';$('th_auto').focus();return}
+  if(!e.alt){$('thErr').textContent='ลองเขียนความคิดใหม่ที่สมดุลกว่า (ข้อ 7)';$('th_alt').focus();return}$('thErr').textContent='';
+  S.rec.thought.unshift(e);S.rec.thought=S.rec.thought.slice(0,200);S.xp+=15;save();clearPanel('cp-thought');render();
+  const d=e.b4&&e.af?e.b4-e.af:null;
+  showRes('thMsg',`<b>บันทึกแล้ว (+15 XP)</b><br>${d>0?`ความเข้มของอารมณ์ลดลงจาก ${e.b4} เหลือ ${e.af}`:d===0?'อารมณ์ยังเท่าเดิม ไม่เป็นไร การฝึกบ่อย ๆ จะช่วยได้มากขึ้น':''}${e.traps.length?`<br>กับดักที่คุณจับได้: ${esc(e.traps.join(', '))}`:''}<br>ความคิดใหม่ของคุณ: “${esc(e.alt)}”`);
+});
+
+/* plan autosave */
+$('rc_start').max=dayKey(0);$('rc_start').value=S.rec.start||'';$('rc_sub').value=S.rec.sub||'';
+cbt.querySelectorAll('[data-p]').forEach(t=>t.value=S.rec.plan[t.dataset.p]||'');
+let pt;cbt.addEventListener('input',e=>{const t=e.target;if(t.dataset.p)S.rec.plan[t.dataset.p]=t.value;else if(t.id==='rc_sub')S.rec.sub=t.value;else return;clearTimeout(pt);pt=setTimeout(save,400)});
+$('rc_start').addEventListener('change',e=>{S.rec.start=e.target.value>dayKey(0)?dayKey(0):e.target.value;e.target.value=S.rec.start;save();render()});
+
+/* SOS timer */
+let tmr=null,left=900,el0=0;
+function phase(sec){const p=sec%14;return p<4?['หายใจเข้า…',1.15]:p<8?['กลั้นไว้…',1.15]:['หายใจออกช้า ๆ…',.8]}
+function tickSos(){left--;el0++;const m=Math.floor(Math.max(left,0)/60),s2=Math.max(left,0)%60;$('tmr').textContent=`${m}:${String(s2).padStart(2,'0')}`;
+  const[t,k]=phase(el0);$('bph').textContent=t;$('ring').style.transform=`scale(${k})`;
+  if(left<=0){stopSos();$('bph').textContent='ครบ 15 นาทีแล้ว';toast('ครบ 15 นาที ความอยากตอนนี้เป็นอย่างไร?');toCrave()}}
+function stopSos(){clearInterval(tmr);tmr=null;$('sosGo').hidden=false;$('sosStop').hidden=true;$('ring').style.transform='scale(.8)'}
+$('sosGo').addEventListener('click',()=>{left=900;el0=-1;$('sosGo').hidden=true;$('sosStop').hidden=false;tickSos();tmr=setInterval(tickSos,1000)});
+$('sosStop').addEventListener('click',()=>{stopSos();$('tmr').textContent='15:00';$('bph').textContent='พร้อมเมื่อคุณพร้อม'});
+function toCrave(){openTab('crave');setChips('cr_cope',['โต้คลื่นความอยาก',...mv('cr_cope')]);setChips('cr_out',['ok']);$('cp-crave').scrollIntoView({block:'start'})}
+$('sosDone').addEventListener('click',()=>{if(tmr)stopSos();toCrave()});
+function renderMine(){const P=S.rec.plan,st=recStats(),box=[];
+  if(P.reasons)box.push(['เหตุผลที่ฉันเลิก',P.reasons]);if(P.people)box.push(['คนที่ฉันติดต่อได้',P.people]);
+  const cp=P.cope||(st.cope.length?st.cope.slice(0,4).map(x=>x[0]).join('\n'):'');if(cp)box.push(['สิ่งที่เคยช่วยฉันได้',cp]);
+  $('mine').innerHTML=box.length?box.map(([h,t])=>`<div><h3>${h}</h3>${esc(t)}</div>`).join(''):'<div><h3>เตรียมไว้ก่อนดีกว่า</h3>กรอก "แผนป้องกันการกลับไปใช้" แล้วเหตุผลที่คุณเลิก และคนที่ติดต่อได้ จะมาแสดงตรงนี้ในตอนที่ต้องการที่สุด</div>'}
+
+/* logs & insights */
+function renderLogs(){const st=recStats(),cd=cleanDays(),n=S.rec.crave.length;
+  $('ins').innerHTML=`<div><b>${cd??'–'}</b><span>วันปลอดสารต่อเนื่อง</span></div><div><b>${st.avg??'–'}</b><span>ความอยากเฉลี่ย 7 วัน</span></div><div><b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b><span>ผ่านความอยากได้ (7 วัน)</span></div><div><b>${esc(st.trig[0]?.[0]||'–')}</b><span>สิ่งกระตุ้นที่พบบ่อยที่สุด${st.trig[0]?` (${st.trig[0][1]} ครั้ง)`:''}</span></div><div><b>${esc(st.cope[0]?.[0]||'–')}</b><span>วิธีที่ได้ผลบ่อยที่สุด</span></div><div><b>${S.rec.thought.length}</b><span>บันทึกความคิด</span></div>`;
+  const all=S.rec.crave.map((c,i)=>({k:'c',i,t:c.t,c})).concat(S.rec.thought.map((c,i)=>({k:'t',i,t:c.t,c}))).sort((a,b)=>b.t-a.t).slice(0,30);
+  const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('logl').innerHTML=all.length?all.map(({k,i,c})=>k==='c'?`<article><header>ความอยาก ${c.lv}/10 <span class="${c.out==='ok'?'ok':'lp'}">${c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'}</span><span class="tag">${dt(c.t)}</span></header>${c.trig.length||c.other?`กระตุ้น: ${esc(c.trig.concat(c.other?[c.other]:[]).join(', '))}<br>`:''}${c.cope.length?`รับมือ: ${esc(c.cope.join(', '))}<br>`:''}${c.th?`ความคิด: “${esc(c.th)}”`:''}<button type="button" class="del" data-k="c" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`
+    :`<article><header>บันทึกความคิด${c.b4&&c.af?` <span class="ok">อารมณ์ ${c.b4} → ${c.af}</span>`:''}<span class="tag">${dt(c.t)}</span></header>${c.sit?`สถานการณ์: ${esc(c.sit)}<br>`:''}ความคิดเดิม: “${esc(c.auto)}”<br>${c.traps.length?`กับดัก: ${esc(c.traps.join(', '))}<br>`:''}ความคิดใหม่: “${esc(c.alt)}”<button type="button" class="del" data-k="t" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`).join(''):'<p class="note">ยังไม่มีบันทึก เริ่มจากแท็บ "บันทึกความอยาก" หรือ "บันทึกความคิด"</p>';
+}
+$('logl').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent='ลบ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='×'}},2500);return}
+  (b.dataset.k==='c'?S.rec.crave:S.rec.thought).splice(+b.dataset.i,1);save();render();renderLogs()});
+
+/* status card integration */
+function renderRec(){
+  if(!S.rec)return;const cd=cleanDays(),st=recStats(),td=dayKey(0);
+  $('cleanLbl').textContent=cd===null?'ตั้งวันที่เริ่มเลิกในแท็บ "แผน"':`ปลอดสารมาแล้ว ${cd} วัน`;
+  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('shield','#9fe3a3')}<span>วันปลอดสาร</span><span class="v">${cd===null?'–':cd+' วัน'}${st.avg!==null?`<small>ความอยากเฉลี่ย 7 วัน ${st.avg}</small>`:''}</span></div>`);
+  const fx=[];if(S.rec.crave.some(c=>c.d===td&&c.out==='ok'))fx.push(['b','ชนะความอยาก']);if(S.rec.thought.some(c=>c.d===td))fx.push(['b','ฝึกความคิด']);if(cd>=7)fx.push(['b',`ปลอดสาร ${cd} วัน`]);
+  if(fx.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('afterbegin',fx.map(f=>`<span class="b">▲ ${esc(f[1])}</span>`).join(''))}
+  const ns=cd===null?0:cd>=90?5:cd>=30?4:cd>=14?3:cd>=7?2:1;
+  $('arts').insertAdjacentHTML('afterbegin',`<div class="art"><div class="t">${ico('shield','#eef7f6')}<small>วัน</small><b>${cd??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>การฟื้นฟูจากสารเสพติด</h3><div class="sub"><span>ความอยากเฉลี่ย<b>${st.avg??'–'}</b></span><span>ผ่านได้ 7 วัน<b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b></span><span>บันทึกความคิด<b>${S.rec.thought.length}</b></span><span>กระตุ้นบ่อยสุด<b>${esc(st.trig[0]?.[0]||'–')}</b></span></div></div></div>`);
+}
+
+/* ================= smoking cessation ================= */
+S.smk=S.smk||{quit:'',bp:0,bl:0,pp:5,pl:1,days:{}};
+const SYM={'หงุดหงิด':'หายใจช้า ๆ และบอกคนรอบตัวว่ากำลังเลิกบุหรี่','กระวนกระวาย':'ลุกเดินหรือออกกำลังเบา ๆ สัก 10 นาที','นอนไม่หลับ':'ลดกาแฟหลังเที่ยง และเข้านอนเวลาเดิม','ไอ / มีเสมหะ':'ดื่มน้ำอุ่นบ่อย ๆ ปอดกำลังขับสิ่งสกปรกออก','หิวบ่อย':'เตรียมผลไม้หรือน้ำเปล่าไว้แทนของหวาน','สมาธิสั้น':'แบ่งงานเป็นช่วงสั้น ๆ และพักบ่อยขึ้น','ปวดหัว':'ดื่มน้ำ และพักสายตา','อยากสูบมาก':'ใช้ 4D หรือกด "รอ 5 นาที"'};
+const TL=[[1/3,'20 นาที','อัตราการเต้นของหัวใจและความดันเลือดลดลง'],[12,'12 ชั่วโมง','คาร์บอนมอนอกไซด์ในเลือดลดลงสู่ระดับปกติ'],[336,'2 สัปดาห์ – 3 เดือน','การทำงานของปอดเริ่มดีขึ้น'],[720,'1 – 9 เดือน','อาการไอและหายใจไม่อิ่มเริ่มลดลง'],[8760,'1 ปี','ความเสี่ยงโรคหลอดเลือดหัวใจเหลือประมาณครึ่งหนึ่งของคนที่ยังสูบ'],[87600,'10 ปี','ความเสี่ยงมะเร็งปอดเหลือประมาณครึ่งหนึ่งของคนที่ยังสูบ'],[131400,'15 ปี','ความเสี่ยงโรคหลอดเลือดหัวใจเท่ากับคนไม่สูบ']];
+const smDay=d=>S.smk.days[d]||(S.smk.days[d]={p:[],l:[],res:0,sym:[]});
+const midnight=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).getTime()};
+function smStat(){const K=S.smk,all=Object.entries(K.days);let last=0,sp=0,sl=0;const q=K.quit?midnight(K.quit):null;
+  all.forEach(([d,v])=>{v.p.concat(v.l).forEach(t=>{if(t>last)last=t});if(q&&midnight(d)>=q){sp+=v.p.length;sl+=v.l.length}});
+  const since=q===null&&!last?null:Math.max(q||0,last);const hrs=since===null||since>Date.now()?null:(Date.now()-since)/3.6e6;
+  const qd=q&&q<=Date.now()?(Date.now()-q)/864e5:0;const base=(+K.bp||0)+(+K.bl||0);
+  const notSm=base?Math.max(0,Math.round(base*qd-sp-sl)):null,money=base?Math.max(0,Math.round((+K.bp||0)*(+K.pp||0)*qd+(+K.bl||0)*(+K.pl||0)*qd-sp*(+K.pp||0)-sl*(+K.pl||0))):null;
+  const t=S.smk.days[dayKey(0)]||{p:[],l:[],res:0,sym:[]};return{hrs,notSm,money,today:t,active:!!(K.quit||all.length)}}
+const fmtH=h=>h===null?'–':h<24?Math.floor(h)+' ชม.':Math.floor(h/24)+' วัน '+Math.floor(h%24)+' ชม.';
+function renderSmoke(){const st=smStat(),t=st.today;
+  $('smIns').innerHTML=`<div><b>${fmtH(st.hrs)}</b><span>ปลอดบุหรี่ต่อเนื่อง</span></div><div><b>${st.notSm??'–'}</b><span>มวนที่ไม่ได้สูบตั้งแต่เลิก</span></div><div><b>${st.money===null?'–':st.money.toLocaleString('th-TH')+' ฿'}</b><span>เงินที่เก็บได้</span></div><div><b>${t.res}</b><span>ทนความอยากได้วันนี้</span></div>`;
+  $('smP').textContent=t.p.length;$('smL').textContent=t.l.length;$('smResN').textContent=t.res?`วันนี้ชนะความอยากไปแล้ว ${t.res} ครั้ง`:'';
+  setChips('sm_sym',t.sym);$('smTip').textContent=t.sym.map(x=>SYM[x]).join(' · ');
+  $('smTl').innerHTML=TL.map(([h,l,d])=>{const p=st.hrs===null?0:Math.min(100,st.hrs/h*100);return`<div class="${p>=100?'done':''}"><b>${p>=100?'✓ ':''}${l}</b><span class="bar2"><i style="width:${p}%"></i></span><span class="pc">${Math.floor(p)}%</span><p>${d}</p></div>`}).join('');
+  if(!S.smk.quit&&!$('smSet').open)$('smSet').open=true;
+}
+document.querySelector('[data-chips=sm_sym]').innerHTML=chipsH(Object.keys(SYM));
+$('cp-smoke').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=smDay(dayKey(0));
+  if(b.dataset.sm){const k=b.dataset.sm[0],op=b.dataset.sm[1];if(op==='+'){d[k].push(Date.now());toast('บันทึกแล้ว ไม่เป็นไร พรุ่งนี้เริ่มใหม่ได้เสมอ')}else d[k].pop();save();render();renderSmoke();return}
+  if(b.closest('[data-chips=sm_sym]')){setTimeout(()=>{d.sym=mv('sm_sym');save();renderSmoke()});return}
+});
+$('smRes').addEventListener('click',()=>{const d=smDay(dayKey(0));d.res++;if(d.res<=6)S.xp+=5;save();render();renderSmoke();toast(d.res<=6?'ชนะความอยากบุหรี่! +5 XP':'ชนะความอยากบุหรี่อีกครั้ง!')});
+let smT=null;$('smWait').addEventListener('click',()=>{const b=$('smWait');if(smT){clearInterval(smT);smT=null;b.textContent='รอ 5 นาที แล้วค่อยตัดสินใจ';return}
+  let l=300;const f=()=>{b.textContent=`ดื่มน้ำ หายใจลึก ๆ … ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')} (แตะเพื่อหยุด)`;if(l--<=0){clearInterval(smT);smT=null;b.textContent='รอ 5 นาที แล้วค่อยตัดสินใจ';toast('ครบ 5 นาที ถ้าผ่านได้ กด "ทนความอยากได้ +1"')}};f();smT=setInterval(f,1000)});
+const SMF={sm_quit:'quit',sm_bp:'bp',sm_bl:'bl',sm_pp:'pp',sm_pl:'pl'};
+$('sm_quit').max=dayKey(0);for(const id in SMF)$(id).value=S.smk[SMF[id]]??'';
+$('smSet').addEventListener('change',e=>{const k=SMF[e.target.id];if(!k)return;let v=e.target.value;if(k==='quit'){if(v>dayKey(0))v=dayKey(0)}else v=Math.max(0,+v||0);S.smk[k]=v;e.target.value=v;save();render();renderSmoke()});
+
+/* status card integration for smoking */
+function renderSmk(){if(!S.smk)return;const st=smStat();if(!st.active)return;const t=st.today,days=st.hrs===null?null:Math.floor(st.hrs/24);
+  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('leaf','#9fe3a3')}<span>ปลอดบุหรี่</span><span class="v">${days===null?'–':days+' วัน'}${st.money!==null?`<small>เก็บเงินได้ ${st.money.toLocaleString('th-TH')} ฿</small>`:''}</span></div>`);
+  const fx=[];if(S.smk.quit&&!t.p.length&&!t.l.length)fx.push('ปลอดควันวันนี้');if(t.res)fx.push(`ต้านนิโคติน ${t.res}`);
+  if(fx.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('afterbegin',fx.map(f=>`<span class="b">▲ ${esc(f)}</span>`).join(''))}
+  if(t.p.length+t.l.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('beforeend',`<span class="d">▼ สูบวันนี้ ${t.p.length+t.l.length} มวน</span>`)}
+  const ns=days===null?0:days>=90?5:days>=30?4:days>=14?3:days>=3?2:1;
+  const card=`<div class="art"><div class="t">${ico('leaf','#eef7f6')}<small>วัน</small><b>${days??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>เลิกบุหรี่ (ซอง + ใบจาก)</h3><div class="sub"><span class="${t.p.length?'n':''}">ซองวันนี้<b>${t.p.length}</b></span><span class="${t.l.length?'n':''}">ใบจากวันนี้<b>${t.l.length}</b></span><span>ทนได้วันนี้<b>${t.res}</b></span><span>เงินเก็บ<b>${st.money===null?'–':st.money.toLocaleString('th-TH')+'฿'}</b></span></div></div></div>`;
+  const first=$('arts').firstElementChild;first?first.insertAdjacentHTML('afterend',card):$('arts').insertAdjacentHTML('afterbegin',card);
+}
+
+/* ================= backup ================= */
+const bkMsg=t=>$('bkMsg').textContent=t;
+$('bkMake').addEventListener('click',()=>{$('bkTxt').value=JSON.stringify({app:'reborn',v:2,at:new Date().toISOString(),data:S});bkMsg('สร้างแล้ว กด "คัดลอก" แล้วนำไปวางในอีกเครื่อง')});
+$('bkCopy').addEventListener('click',async()=>{if(!$('bkTxt').value)$('bkMake').click();try{await navigator.clipboard.writeText($('bkTxt').value);bkMsg('คัดลอกแล้ว')}catch(e){$('bkTxt').select();bkMsg('คัดลอกอัตโนมัติไม่ได้ ข้อความถูกเลือกไว้แล้ว กดค้างแล้วเลือก "คัดลอก"')}});
+$('bkFile').addEventListener('click',()=>{if(!$('bkTxt').value)$('bkMake').click();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('bkTxt').value],{type:'application/json'}));a.download='reborn-backup-'+dayKey(0)+'.json';document.body.appendChild(a);a.click();a.remove();bkMsg('ถ้าไฟล์ไม่ถูกดาวน์โหลด ให้ใช้ปุ่ม "คัดลอก" แทน')}catch(e){bkMsg('ดาวน์โหลดไม่ได้ในหน้านี้ ใช้ปุ่ม "คัดลอก" แทน')}});
+$('bkIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{$('bkTxt').value=t;bkMsg('เปิดไฟล์แล้ว กด "กู้คืนจากข้อความนี้"')})});
+$('bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse($('bkTxt').value.trim())}catch(e){bkMsg('ข้อความนี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง');return}
+  const d=o&&o.app==='reborn'?o.data:o;if(!d||typeof d!=='object'||!d.log){bkMsg('ข้อความนี้ไม่ใช่ข้อมูลสำรองของ Reborn');return}
+  const b=$('bkLoad');if(!b.dataset.c){b.dataset.c=1;b.textContent='กดอีกครั้งเพื่อแทนที่ข้อมูลในเครื่องนี้';setTimeout(()=>{delete b.dataset.c;b.textContent='กู้คืนจากข้อความนี้'},4000);return}
+  try{localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){bkMsg('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์อาจเต็ม')}});
+document.querySelectorAll('label.btn[for=bkIn]').forEach(l=>l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bkIn').click()}}));
+
+save();showPhoto();loadDraft();renderTables();render();renderMine();renderSmoke();
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}setInterval(()=>{if($('cp-smoke').classList.contains('on'))renderSmoke()},60000);
+}
+</script>
+</body>
+</html>

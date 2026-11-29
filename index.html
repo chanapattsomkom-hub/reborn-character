@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1f24">
-<meta name="description" content="ตัวละครฟื้นฟูกายและใจ บันทึกสุขภาพ อีหม่าน CBT และการเลิกบุหรี่">
+<meta name="theme-color" content="#0e1a12">
+<meta name="description" content="Reborn Rehab Center · ตัวละครฟื้นฟูกาย ใจ และอีหม่าน">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,30 +14,30 @@
 <meta name="apple-mobile-web-app-title" content="Reborn">
 <title>Reborn Character</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: การ์ดตัวละครเกม RPG ที่อบอุ่น ให้กำลังใจ
    IDEA: บัตรแสดงตัวละคร (character showcase card) ที่ตัวละครคือรูปถ่ายจริงของผู้ใช้
    PICTURE: รูปถ่ายเต็มด้านซ้าย ไล่จางเข้าแผงค่าสถานะ การ์ดรายหมวดเรียงด้านขวา
    COLOUR and TYPE: เขียวน้ำทะเลเข้ม ตัวเลขขาว ดาวทอง บัฟเขียวอ่อน; Kanit + Sarabun
    LAYOUT: การ์ด 3 คอลัมน์ รูป | ค่าสถานะ | การ์ดหมวด; ด้านล่างตารางบันทึกและประวัติ */
-:root{color-scheme:dark;--bg:#0b1f24;--card:#12343b;--card2:#18444c;--tile:#1f5660;--line:#2f6d77;--ink:#eef7f6;--mute:#9cc2c4;--gold:#f2c14e;--ok:#9fe3a3;--bad:#ff9a8f;--hp:#ff7d6e;--mp:#74b6ff;--en:#f2c14e}
+:root{color-scheme:dark;--bg:#0e1a12;--card:#16281b;--card2:#1d3524;--tile:#2d5a34;--line:#36593e;--ink:#f3f6f1;--mute:#b3c4b1;--gold:#e9a82b;--ok:#a3dd9c;--bad:#ff9a8f;--hp:#ff7d6e;--mp:#74b6ff;--en:#e9a82b;--green:#2f6b3a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:linear-gradient(160deg,#0b1f24,#0d2a30 60%,#0b1f24) fixed;color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(160deg,#0e1a12,#12241a 60%,#0e1a12) fixed;color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Kanit,sans-serif;font-weight:500;margin:0;line-height:1.1}
 h1{font-size:clamp(24px,3.6vw,34px)}h2{font-size:20px}h3{font-size:17px}
 .wrap{max-width:1240px;margin:auto;padding:max(clamp(14px,3vw,28px),env(safe-area-inset-top)) max(3vw,12px,env(safe-area-inset-right)) max(clamp(14px,3vw,28px),env(safe-area-inset-bottom)) max(3vw,12px,env(safe-area-inset-left))}
 .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .top p{margin:4px 0 0;color:var(--mute)}
 .nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:var(--ink);text-decoration:none;font:15px Kanit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-button,.btn{font:500 15px Kanit;color:#10272b;background:var(--gold);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button,.btn{font:500 15px Kanit;color:#1c2410;background:var(--gold);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 button.ghost,.btn.ghost{background:#0006;color:var(--ink);border:1px solid var(--line)}
 button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible,.portrait:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 input[type=file]{display:none}
-select,input[type=text],input[type=number]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
+select,input[type=text],input[type=number],input[type=password]{font:16px Sarabun;background:#12241a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%}
 /* ===== status card ===== */
-.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.3fr);background:linear-gradient(100deg,#0e2b31,#15434b 55%,#1a5059);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0007;margin-bottom:18px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.3fr);background:linear-gradient(100deg,#11241a,#1c3a24 55%,#25492c);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0007;margin-bottom:18px}
 .portrait{position:relative;min-height:460px;cursor:grab;touch-action:none}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent);user-select:none;-webkit-user-drag:none}
 .portrait .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:20px}
@@ -46,7 +46,7 @@ select,input[type=text],input[type=number]{font:16px Sarabun;background:#0d2a30;
 .pinfo b{font:600 24px Kanit;display:block}.pinfo span{display:block;font:15px Kanit}.pinfo em{font-style:normal;color:var(--gold)}
 .week{position:absolute;left:12px;bottom:58px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .week i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:12px Kanit;font-style:normal;background:#0009;border:1px solid #fff3;color:var(--mute)}
-.week i.on{background:var(--gold);color:#10272b;border-color:var(--gold)}
+.week i.on{background:var(--gold);color:#1c2410;border-color:var(--gold)}
 .pbtn{position:absolute;left:12px;bottom:10px;display:flex;gap:6px}.pbtn .btn{min-height:38px;padding:6px 12px;font-size:14px}
 .mid{padding:16px 14px}
 .head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
@@ -61,16 +61,16 @@ select,input[type=text],input[type=number]{font:16px Sarabun;background:#0d2a30;
 .rows .v small{display:block;font:12px Sarabun;color:var(--mute)}.rows .v small u{text-decoration:none;color:var(--ok)}.rows .v small u.dn{color:var(--bad)}
 .sets{margin-top:10px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px}.sets .b{color:var(--ok)}.sets .d{color:var(--bad)}
 .right{padding:14px 14px 14px 4px;display:flex;flex-direction:column;gap:8px}
-.art{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;background:#0a2a3055;border:1px solid #ffffff14;border-radius:10px;padding:8px}
-.art .t{background:linear-gradient(135deg,var(--tile),#2c7a7f);border-radius:8px;padding:8px;position:relative;min-height:74px}
+.art{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;background:#0f2a1755;border:1px solid #ffffff14;border-radius:10px;padding:8px}
+.art .t{background:linear-gradient(135deg,var(--tile),#3f7d46);border-radius:8px;padding:8px;position:relative;min-height:74px}
 .art .t svg{width:26px;height:26px;opacity:.9}
 .art .t b{display:block;font:600 22px Kanit;line-height:1}.art .t small{position:absolute;right:8px;top:8px;font:12px Kanit;color:var(--mute)}
 .art h3{font-size:14px;color:var(--mute);margin-bottom:3px}
 .sub{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:14px}
 .sub span{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.sub span b{overflow:hidden;text-overflow:ellipsis;min-width:0}.sub b{font:500 15px Kanit}.sub .off{opacity:.4}.sub .n b{color:var(--bad)}
-.msg{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--gold);background:#f2c14e14;border-radius:0 8px 8px 0}
-td.s .sbtn{width:100%;min-height:44px;justify-content:center;background:#0d2a30;color:var(--mute);border:1px solid var(--line);font-size:15px}
-td.s .sbtn.has{background:var(--gold);color:#10272b;border-color:var(--gold);font:600 19px Kanit}
+.msg{margin:0 0 18px;padding:10px 14px;border-left:3px solid var(--gold);background:#e9a82b14;border-radius:0 8px 8px 0}
+td.s .sbtn{width:100%;min-height:44px;justify-content:center;background:#12241a;color:var(--mute);border:1px solid var(--line);font-size:15px}
+td.s .sbtn.has{background:var(--gold);color:#1c2410;border-color:var(--gold);font:600 19px Kanit}
 tr[data-id]{cursor:pointer}
 .pop{position:fixed;inset:0;background:#0006;z-index:10}
 .popc{position:fixed;width:min(560px,calc(100% - 16px));background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 60px #000a}
@@ -78,22 +78,47 @@ tr[data-id]{cursor:pointer}
 .popb button{min-height:60px;padding:0;justify-content:center;font:600 22px Kanit;color:#fff;background:hsl(var(--h) 55% 34%);border:2px solid transparent;border-radius:12px;touch-action:manipulation}
 .popb button.sel{border-color:#fff;box-shadow:0 0 0 3px var(--gold)}
 .popf{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
-tr.cur td{background:#f2c14e30!important;position:relative;z-index:11}
+tr.cur td{background:#e9a82b30!important;position:relative;z-index:11}
 @media(max-width:560px){.popb{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.popb button{min-height:64px}}
+/* ===== brand, members, level ===== */
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:64px;height:64px;border-radius:14px;background:#fff;padding:5px;object-fit:contain;flex:none;box-shadow:0 4px 14px #0006}
+.rb{font-family:Cinzel,serif;font-weight:600;letter-spacing:.06em;color:#fff}.rb small{font:400 12px Sarabun;letter-spacing:.25em;color:var(--gold);display:block;margin-top:2px}
+.members{display:flex;flex-wrap:wrap;gap:8px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.members label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);flex:1 1 200px}
+.members button{min-height:44px}
+.mform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;width:100%;align-items:end}
+.pinfo .ttl{display:inline-block;margin:4px 0 2px;padding:2px 10px;border-radius:12px;background:#e9a82bdd;color:#1c2410;font:500 14px Kanit!important;text-shadow:none}
+.xpbar{height:6px;width:150px;background:#0008;border-radius:3px;overflow:hidden;margin-top:4px}.xpbar i{display:block;height:100%;background:var(--gold)}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.rules{width:100%;font-size:14px}.rules td{padding:5px 6px}.rules td:last-child{text-align:right;font:600 15px Kanit;white-space:nowrap}
+.rules .p{color:var(--ok)}.rules .m{color:var(--bad)}.rules tr.h td{color:var(--gold);font:500 14px Kanit;padding-top:12px}
+.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
+.staff button{justify-content:space-between;min-height:48px;background:#0005;color:var(--ink);border:1px solid var(--line);text-align:left;font:15px Sarabun}
+.staff button b{font:600 16px Kanit}.staff .p b{color:var(--ok)}.staff .m b{color:var(--bad)}
+.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.titles button{flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;background:#0005;color:var(--mute);border:1px dashed var(--line);text-align:left;font:13px Sarabun}
+.titles button b{font:500 16px Kanit;color:var(--mute)}
+.titles button.got{border:1px solid var(--gold);color:var(--ink)}.titles button.got b{color:var(--gold)}
+.titles button.act{background:#e9a82b22;box-shadow:0 0 0 2px var(--gold)}
+.xplog{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow:auto}
+.xplog div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;background:#0004;border-radius:8px;padding:6px 8px}
+.xplog b{font:600 15px Kanit;text-align:right}.xplog .p{color:var(--ok)}.xplog .m{color:var(--bad)}.xplog span{color:var(--mute);font-size:12px}
+.lock{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
 /* ===== CBT room ===== */
 .ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .ctabs button{min-height:42px;padding:6px 14px;font-size:15px;background:#0006;color:var(--ink);border:1px solid var(--line)}
-.ctabs button[aria-selected=true]{background:var(--gold);color:#10272b;border-color:var(--gold)}
+.ctabs button[aria-selected=true]{background:var(--gold);color:#1c2410;border-color:var(--gold)}
 .cp{display:none}.cp.on{display:block}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 18px}
 .fl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
 .fl>b{font:500 16px Kanit;color:var(--ink)}
-textarea{font:16px/1.5 Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:76px;width:100%;resize:vertical}
-input[type=date]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;color-scheme:dark}
+textarea{font:16px/1.5 Sarabun;background:#12241a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:76px;width:100%;resize:vertical}
+input[type=date]{font:16px Sarabun;background:#12241a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;color-scheme:dark}
 .nr{margin-top:0}
 .chips2{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:6px 12px;font:15px Sarabun;background:#0d2a30;color:var(--ink);border:1px solid var(--line);border-radius:20px}
-.chip[aria-pressed=true]{background:#9fe3a326;border-color:var(--ok);color:var(--ok)}
+.chip{min-height:40px;padding:6px 12px;font:15px Sarabun;background:#12241a;color:var(--ink);border:1px solid var(--line);border-radius:20px}
+.chip[aria-pressed=true]{background:#a3dd9c26;border-color:var(--ok);color:var(--ok)}
 .chip.bad[aria-pressed=true]{background:#ff9a8f22;border-color:var(--bad);color:var(--bad)}
 .trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}
 .trap .chip{border-radius:10px;text-align:left;display:block;line-height:1.35;padding:8px 12px}
@@ -104,7 +129,7 @@ input[type=date]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1p
 .result.on{display:block}.result.lapse{border-color:var(--gold)}
 .sos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
 .breath{position:relative;aspect-ratio:1;display:grid;place-items:center;max-width:300px;width:100%;margin:auto}
-.ring{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#9fe3a355,#2c7a7f33 60%,transparent 70%);border:2px solid #9fe3a388;transform:scale(.8);transition:transform 4s ease-in-out}
+.ring{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#a3dd9c55,#3f7d4633 60%,transparent 70%);border:2px solid #a3dd9c88;transform:scale(.8);transition:transform 4s ease-in-out}
 .btxt{position:relative;text-align:center}.btxt b{display:block;font:600 44px Kanit;font-variant-numeric:tabular-nums}.btxt span{color:var(--mute);font:16px Kanit}
 .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
 .mine div{background:#0005;border:1px solid #ffffff14;border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-line}
@@ -121,7 +146,7 @@ input[type=date]{font:16px Sarabun;background:#0d2a30;color:var(--ink);border:1p
 .step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center;background:#0005;border-radius:10px;padding:8px}
 .step button{min-height:56px;justify-content:center;font:600 26px Kanit;padding:0}
 .step div{text-align:center}.step b{display:block;font:600 30px Kanit;line-height:1}.step span{font-size:13px;color:var(--mute)}
-.bigok{width:100%;min-height:60px;justify-content:center;font-size:18px;background:var(--ok);color:#10272b}
+.bigok{width:100%;min-height:60px;justify-content:center;font-size:18px;background:var(--ok);color:#1c2410}
 .tl{display:flex;flex-direction:column;gap:6px}
 .tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
 .tl b{font:500 14px Kanit}.tl .bar2{height:8px;background:#0007;border-radius:4px;overflow:hidden;grid-column:2}.tl .bar2 i{display:block;height:100%;background:var(--ok)}
@@ -139,7 +164,7 @@ details.set{margin-top:14px;background:#0004;border-radius:10px;padding:8px 12px
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font:500 14px Kanit;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 td{padding:6px;border-bottom:1px solid #ffffff10;vertical-align:middle}
-tr.on td{background:#f2c14e10}
+tr.on td{background:#e9a82b10}
 td.c{width:44px;text-align:center}td.c input{width:22px;height:22px;accent-color:var(--gold);cursor:pointer}
 td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled{opacity:.35}
 .neg{font-size:12px;color:var(--bad);border:1px solid #ff9a8f55;border-radius:10px;padding:1px 7px;margin-left:6px;white-space:nowrap}
@@ -158,7 +183,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
 .heat td:first-child,.heat th:first-child{text-align:left;white-space:normal;min-width:8em}
 .heat td.v{font-weight:600;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-90px);background:var(--gold);color:#10272b;font:500 15px Kanit;padding:10px 18px;border-radius:8px;transition:transform .4s;z-index:5;max-width:90vw}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-90px);background:var(--gold);color:#1c2410;font:500 15px Kanit;padding:10px 18px;border-radius:8px;transition:transform .4s;z-index:5;max-width:90vw}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:1000px){.sc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.right{grid-column:1/-1;padding:4px 14px 14px;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.sc{grid-template-columns:minmax(0,1fr)}.portrait{min-height:360px}.portrait img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}.right{grid-template-columns:1fr}.tables,.hist{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:1fr 1fr}.add label:first-child{grid-column:1/-1}}
@@ -175,15 +200,20 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
 </div></div>
 <div class="wrap">
   <div class="top">
-    <div><h1>Reborn · ตัวละครของฉัน</h1><p>รูปถ่ายจริงของคุณคือตัวละคร ค่าสถานะมาจากบันทึกสุขภาพกายและใจในแต่ละวัน</p></div>
-    <nav class="nav"><a href="#cbt">ห้องฝึกฟื้นฟู</a><a href="#checkin">บันทึกประจำวัน</a><a href="#history">ประวัติ</a></nav>
+    <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Reborn Rehab Center"><div><h1><span class="rb">REBORN</span> · ตัวละครของฉัน</h1><p>รูปถ่ายจริงของคุณคือตัวละคร ค่าสถานะมาจากบันทึกสุขภาพกายและใจในแต่ละวัน</p></div></div>
+    <nav class="nav"><a href="#level">เลเวลและฉายา</a><a href="#cbt">ห้องฝึกฟื้นฟู</a><a href="#checkin">บันทึกประจำวัน</a><a href="#history">ประวัติ</a></nav>
   </div>
 
+  <div class="members">
+    <label>สมาชิก<select id="mSel"></select></label>
+    <button type="button" id="mAdd">+ เพิ่มสมาชิก</button><button type="button" class="ghost" id="mEdit">แก้ไขชื่อ / รหัส</button><button type="button" class="ghost" id="mDel">ลบสมาชิกนี้</button>
+    <div class="mform" id="mForm" hidden><label>ชื่อสมาชิก<input type="text" id="mName" maxlength="20"></label><label>รหัสสมาชิก<input type="text" id="mCode" maxlength="20" placeholder="เช่น RB-002"></label><button type="button" id="mOk">บันทึก</button><button type="button" class="ghost" id="mCancel">ยกเลิก</button></div>
+  </div>
   <section class="sc" aria-label="หน้าต่างสถานะตัวละคร">
     <div class="portrait" id="portrait" tabindex="0" aria-label="รูปตัวละคร ลากเพื่อจัดตำแหน่ง">
       <img id="pimg" alt="รูปตัวละครของคุณ" hidden draggable="false">
       <div class="ph" id="ph"><div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>ยังไม่มีรูปตัวละคร<br>กด "ใส่รูป" หรือลากรูปมาวางที่นี่</div></div>
-      <div class="pinfo"><b id="nm"></b><span>เลเวล <em id="lv"></em></span><span id="xp" style="font-size:13px;color:var(--mute)"></span></div>
+      <div class="pinfo"><b id="nm"></b><span class="ttl" id="ttl"></span><span>เลเวล <em id="lv"></em></span><span id="xp" style="font-size:13px;color:var(--mute)"></span><div class="xpbar"><i id="xpb"></i></div></div>
       <div class="week" id="week" aria-label="การบันทึก 7 วันล่าสุด"></div>
       <div class="pbtn"><label class="btn" for="photo" tabindex="0" id="photoBtn">ใส่รูป</label><input type="file" id="photo" accept="image/*"><button type="button" class="btn ghost" id="rename">เปลี่ยนชื่อ</button></div>
     </div>
@@ -210,6 +240,33 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
       <label class="lbl" style="margin-top:14px">บันทึกสั้น ๆ<input type="text" id="note" maxlength="120" placeholder="วันนี้เป็นอย่างไรบ้าง"></label>
       <p class="err" id="err"></p>
       <div class="summary"><button type="button" id="saveBtn">บันทึกวันนี้ (+XP)</button><span class="pill" id="live"></span><button type="button" class="ghost" id="clearDay">ล้างตารางวันนี้</button></div>
+    </div>
+  </section>
+
+  <section class="win" id="level">
+    <div class="bar"><h2>เลเวล ฉายา และการประเมิน</h2><span id="lvLbl"></span></div>
+    <div class="ck lvgrid">
+      <div>
+        <h3>กติกาการได้และเสีย EXP</h3>
+        <table class="rules"><tbody id="rules"></tbody></table>
+        <p class="note">ระบบสรุปผลของแต่ละวันให้อัตโนมัติเมื่อเปิดแอปในวันถัดไป · เลเวลลดลงได้ถ้า EXP ลดต่ำกว่าเกณฑ์ของเลเวลนั้น · ฉายาที่ได้แล้วจะอยู่ถาวร</p>
+      </div>
+      <div>
+        <h3>ฉายา <span class="note" style="font-size:13px">(แตะฉายาที่ได้แล้วเพื่อเลือกแสดง)</span></h3>
+        <div class="titles" id="titles" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <h3>ประเมินโดยเจ้าหน้าที่</h3>
+        <div id="stLock" class="lock" style="margin-top:8px"></div>
+        <div id="stBody" hidden>
+          <div class="staff" id="staff" style="margin-top:8px"></div>
+          <div class="add" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto"><label>เหตุผลอื่น ๆ<input type="text" id="stWhy" maxlength="60"></label><label>EXP (+/−)<input type="number" id="stAmt" inputmode="numeric" min="-100" max="100" step="5" placeholder="เช่น 10 หรือ -10"></label><button type="button" class="ghost" id="stAdd">บันทึก</button></div>
+          <p class="err" id="stErr"></p>
+          <details class="set"><summary>ตั้งรหัสเจ้าหน้าที่</summary><div class="lock" style="margin-top:8px"><label class="lbl" style="flex:1">รหัสใหม่ (เว้นว่างเพื่อยกเลิกรหัส)<input type="password" id="stNewPin" maxlength="12" inputmode="numeric"></label><button type="button" class="ghost" id="stSetPin">บันทึกรหัส</button></div><p class="note">รหัสนี้ใช้ร่วมกันทุกสมาชิกในเครื่องนี้ เป็นการป้องกันเบื้องต้นเท่านั้น</p></details>
+        </div>
+        <h3 style="margin-top:16px">ประวัติ EXP</h3>
+        <div class="xplog" id="xplog" style="margin-top:8px"></div>
+      </div>
     </div>
   </section>
 
@@ -332,13 +389,22 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
     </div>
     <div style="padding:0 14px 14px">
       <p class="note" id="sampleNote">ข้อมูล 6 วันก่อนหน้าเป็นตัวอย่าง จะถูกลบเมื่อคุณบันทึกวันแรก</p>
+      <details class="set" id="sheet"><summary>เชื่อมต่อ Google Sheets (ฐานข้อมูลของศูนย์)</summary>
+        <p class="note" style="margin-top:4px">ส่งข้อมูลทุกส่วนเข้า Google Sheets แยกแท็บ: สมาชิก บันทึกประจำวัน EXP ความอยากสารเสพติด บันทึกความคิด บุหรี่ เปิดเป็น Excel (.xlsx) ได้จาก Google Sheets</p>
+        <div class="fgrid" style="margin-top:8px"><label class="fl"><b>URL ของ Apps Script</b><input type="text" id="shUrl" placeholder="https://script.google.com/macros/s/.../exec" inputmode="url"></label><label class="fl"><b>รหัสลับ (ตรงกับในโค้ด)</b><input type="password" id="shKey" maxlength="60"></label></div>
+        <label style="display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px"><input type="checkbox" id="shAuto" style="width:20px;height:20px;accent-color:var(--gold)">ส่งอัตโนมัติทุกครั้งที่บันทึก (สมาชิกที่เปิดอยู่)</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="shSave">บันทึกการตั้งค่า</button><button type="button" class="ghost" id="shNow">ส่งสมาชิกคนนี้ตอนนี้</button><button type="button" class="ghost" id="shAll">ส่งทุกสมาชิกในเครื่องนี้</button></div>
+        <p class="note" id="shMsg"></p>
+        <details class="set"><summary>โค้ด Apps Script สำหรับวางใน Google Sheets</summary><textarea id="gs" readonly style="min-height:160px;font:12px/1.4 monospace"></textarea><button type="button" class="ghost" id="shCopy" style="margin-top:6px">คัดลอกโค้ด</button></details>
+        <p class="note">ชีตนี้มีข้อมูลสุขภาพที่อ่อนไหว ควรตั้งเป็นส่วนตัว แชร์เฉพาะเจ้าหน้าที่ และเก็บรหัสลับไว้เป็นความลับ</p>
+      </details>
       <details class="set" id="bk"><summary>สำรองและย้ายข้อมูล (เช่น ย้ายเข้าแอปในโทรศัพท์)</summary>
         <p class="note" style="margin-top:4px">ข้อมูลทั้งหมดรวมรูปตัวละครจะถูกแปลงเป็นข้อความชุดเดียว คัดลอกไปวางในอีกเครื่องเพื่อกู้คืน</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" id="bkMake">สร้างข้อมูลสำรอง</button><button type="button" class="ghost" id="bkCopy">คัดลอก</button><button type="button" class="ghost" id="bkFile">ดาวน์โหลดเป็นไฟล์</button><label class="btn ghost" for="bkIn" tabindex="0">เปิดไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json,text/plain"></div>
         <textarea id="bkTxt" placeholder="กด &quot;สร้างข้อมูลสำรอง&quot; หรือวางข้อมูลสำรองจากเครื่องอื่นที่นี่" style="min-height:110px;font-size:13px"></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button type="button" class="ghost" id="bkLoad">กู้คืนจากข้อความนี้</button><span class="note" id="bkMsg" style="margin:0"></span></div>
       </details>
-      <p class="note">ค่าสถานะคำนวณจากคะแนนที่คุณให้ตัวเอง เพื่อสร้างแรงจูงใจ ไม่ใช่การวินิจฉัยทางการแพทย์ · รูปและข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · <button type="button" class="ghost" id="reset" style="min-height:32px;padding:4px 10px;font-size:13px">ล้างข้อมูลทั้งหมด</button></p>
+      <p class="note">ค่าสถานะคำนวณจากคะแนนที่คุณให้ตัวเอง เพื่อสร้างแรงจูงใจ ไม่ใช่การวินิจฉัยทางการแพทย์ · รูปและข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · <button type="button" class="ghost" id="reset" style="min-height:32px;padding:4px 10px;font-size:13px">ล้างข้อมูลสมาชิกคนนี้</button></p>
     </div>
   </section>
 </div>
@@ -346,7 +412,12 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
 <script>
 {
 const $=id=>document.getElementById(id);
-const KEY='reborn-char-v2';
+const MK='reborn-members';let M=null;try{M=JSON.parse(localStorage.getItem(MK))}catch(e){}
+if(!M||!M.list||!M.list.length){M={active:'m1',n:1,list:[{id:'m1',code:'RB-001',name:''}]};try{const old=localStorage.getItem('reborn-char-v2');if(old&&!localStorage.getItem('reborn-m-m1'))localStorage.setItem('reborn-m-m1',old);localStorage.setItem(MK,JSON.stringify(M))}catch(e){}}
+if(!M.list.some(x=>x.id===M.active))M.active=M.list[0].id;
+const saveM=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}};
+const ME=M.list.find(x=>x.id===M.active);
+const KEY='reborn-m-'+M.active;
 const today=new Date();
 const dayKey=off=>{const d=new Date(today);d.setDate(d.getDate()-off);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
@@ -380,20 +451,25 @@ const BASE=[
  {id:'quran',g:'iman',n:'อ่านอัลกุรอาน',s:'อัลกุรอาน',tip:'อ่านสักหนึ่งหน้าหลังละหมาด'},
  {id:'zikr',g:'iman',n:'ซิกิร / ดุอาอ์',s:'ซิกิร ดุอาอ์',tip:'ซิกิรสั้น ๆ หลังละหมาดและก่อนนอน'},
  {id:'sabr',g:'iman',n:'ซอบัร (อดทน)',s:'ซอบัร',tip:'เมื่อเจอเรื่องยาก ให้เวลาตัวเองก่อนตอบโต้'},
- {id:'shukr',g:'iman',n:'ชุโกร (ขอบคุณ)',s:'ชุโกร',tip:'นึกถึงสิ่งที่ควรขอบคุณวันนี้ 3 อย่าง'}
+ {id:'shukr',g:'iman',n:'ชุโกร (ขอบคุณ)',s:'ชุโกร',tip:'นึกถึงสิ่งที่ควรขอบคุณวันนี้ 3 อย่าง'},
+ {id:'azkar_m',g:'iman',n:'อัซการ์ยามเช้า',s:'อัซการ์เช้า',tip:'อ่านอัซการ์เช้าหลังละหมาดซุบฮิ'},
+ {id:'azkar_e',g:'iman',n:'อัซการ์ยามเย็น',s:'อัซการ์เย็น',tip:'อ่านอัซการ์เย็นหลังละหมาดอัสริ'},
+ {id:'sunnah',g:'iman',n:'ละหมาดสุนัตก่อน–หลังละหมาดฟัรฎู',s:'สุนัตก่อนหลัง',tip:'เริ่มจากสุนัตก่อนซุบฮิ 2 ร็อกอะฮ์ก่อน'},
+ {id:'kitab',g:'iman',n:'อ่านหนังสือหลังละหมาด',s:'อ่านหนังสือ',tip:'อ่านสักหนึ่งหน้าหลังละหมาด แล้วจดสิ่งที่ได้'},
+ {id:'adhan',g:'iman',n:'อะซาน (ตอบรับเสียงอะซาน / ทำหน้าที่อะซาน)',s:'อะซาน',tip:'หยุดสิ่งที่ทำ แล้วตอบรับเสียงอะซาน'}
 ];
 const ATTR=[['พละกำลัง','flame',['exercise','energy']],['ความอึด','shield',['sleep','tired']],['ความสดชื่น','drop',['fresh','water']],['สมาธิ','eye',['calm','stress']],['จิตใจ','smile',['good','bad']],['แรงใจ','star',['motiv','proud']]];
-const CATS=[['ร่างกาย','flame',['exercise','water','appetite','pain']],['การพักผ่อน','leaf',['sleep','fresh','energy','tired']],['จิตใจและอารมณ์','smile',['good','calm','bad','stress','angry']],['วินัยและการฟื้นฟู','shield',['routine','control','motiv','proud']],['สังคมและครอบครัว','people',['connect','lonely']],['อีหม่าน','moon',['salah','quran','zikr','sabr','shukr']]];
+const CATS=[['ร่างกาย','flame',['exercise','water','appetite','pain']],['การพักผ่อน','leaf',['sleep','fresh','energy','tired']],['จิตใจและอารมณ์','smile',['good','calm','bad','stress','angry']],['วินัยและการฟื้นฟู','shield',['routine','control','motiv','proud']],['สังคมและครอบครัว','people',['connect','lonely']],['อีหม่าน','moon',['salah','sunnah','azkar_m','azkar_e','adhan','quran','kitab','zikr','sabr','shukr']]];
 const GROUPS=[['body','ร่างกาย','var(--hp)'],['mind','จิตใจ','var(--mp)'],['iman','อีหม่าน','var(--ok)']];
 
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S){
-  S={name:'ผู้กลับชาติมาเกิด',xp:0,log:{},sample:true,custom:[]};
+  S={name:ME.name||'สมาชิกใหม่',xp:0,log:{},sample:M.active==='m1',custom:[]};
   const sm=[[6,5,5,3,6,6,6,3,5,4,5,5,6,5,6,4,4],[7,7,6,0,7,6,4,2,6,6,6,5,6,3,5,3,3],[4,3,4,2,5,5,8,5,4,3,3,4,5,7,8,6,5],[8,8,7,8,8,7,3,2,8,7,7,7,7,2,4,2,2],[8,8,8,7,7,8,2,2,8,8,8,7,8,2,3,2,3],[7,6,6,5,6,6,4,3,7,6,6,6,6,3,5,3,4]];
-  sm.forEach((r,i)=>{const sc={};BASE.forEach((it,j)=>{if(r[j])sc[it.id]=r[j]});S.log[dayKey(6-i)]={sc,note:'',sample:true}});
+  if(S.sample)sm.forEach((r,i)=>{const sc={};BASE.forEach((it,j)=>{if(r[j])sc[it.id]=r[j]});S.log[dayKey(6-i)]={sc,note:'',sample:true}});
 }
-['views','colors','hair','gen','look'].forEach(k=>delete S[k]);S.custom=S.custom||[];S.pos=S.pos||[50,30];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลง');return false}};
+['views','colors','hair','gen','look'].forEach(k=>delete S[k]);if(ME.name)S.name=ME.name;else{ME.name=S.name;saveM()}S.custom=S.custom||[];S.pos=S.pos||[50,30];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));queueSync();return true}catch(e){toast('พื้นที่เก็บข้อมูลเต็ม ลองใช้รูปที่เล็กลง');return false}};
 const items=()=>BASE.concat(S.custom);
 const byId=id=>items().find(i=>i.id===id);
 
@@ -421,37 +497,38 @@ function advice(e){
 /* ---------- status card ---------- */
 const CLASSES=[[80,'นักรบผู้เปี่ยมพลัง','flame'],[65,'นักผจญภัย','star'],[50,'นักเดินทางผู้เหนื่อยล้า','moon'],[0,'ผู้พักฟื้น','leaf']];
 function render(){
+  checkTitles();
   const tk=dayKey(0),e=S.log[tk]||S.log[keys().at(-1)],s=score(e)||{hp:null,mp:null,en:null,im:null},st=streak(),L=last7().filter(d=>d.s);
-  $('nm').textContent=S.name;$('lv').textContent=1+Math.floor(S.xp/100);$('xp').textContent=`XP ${S.xp%100}/100`;
+  $('nm').textContent=S.name;{const lv=lvOf(S.xp),a=S.xp-lvNeed(lv),b=lvNeed(lv+1)-lvNeed(lv);$('lv').textContent=lv;$('xp').textContent=`EXP ${a}/${b} (รวม ${S.xp})`;$('xpb').style.width=Math.min(100,a/b*100)+'%';$('ttl').textContent=titleName()?'« '+titleName()+' »':'';$('ttl').hidden=!titleName()}
   const vals=[s.hp,s.mp,s.en,s.im].filter(v=>v!==null),ov=vals.length?Math.round(mean(vals)):null,cl=CLASSES.find(c=>(ov??50)>=c[0]);
-  $('cls').textContent=cl[1];$('emb').innerHTML=ico(cl[2],'#f2c14e');
+  $('cls').textContent=cl[1];$('emb').innerHTML=ico(cl[2],'#e9a82b');
   $('ovr').textContent='ค่ารวม '+(ov??'–')+'/100';$('stk').textContent=st?`ต่อเนื่อง ${st} วัน`:'เริ่มบันทึกวันแรก';
   const nst=ov===null?0:clamp(Math.round(ov/20),1,5);$('stars').textContent='★'.repeat(nst)+'☆'.repeat(5-nst);
   const row=(icon,col,label,v,av,unit='')=>{const d=v!==null&&av!==null?Math.round(v-av):null;return`<div>${ico(icon,col)}<span>${label}</span><span class="v">${v===null?'–':v+unit}${av===null?'':`<small>เฉลี่ย 7 วัน ${Math.round(av)}${d?` <u class="${d<0?'dn':''}">${d>0?'+':''}${d}</u>`:''}</small>`}</span></div>`};
   const avg=f=>mean(L.map(d=>f(d.s)).filter(v=>v!==null));
-  let h=row('heart','#ff7d6e','สุขภาพกาย (HP)',s.hp,avg(x=>x.hp))+row('smile','#74b6ff','พลังใจ (MP)',s.mp,avg(x=>x.mp))+row('moon','#9fe3a3','อีหม่าน',s.im,avg(x=>x.im))+row('bolt','#f2c14e','พลังงาน',s.en,avg(x=>x.en));
-  ATTR.forEach(([n,ic,ids])=>{const v=e?avgOf(e.sc,ids):null,a=mean(last7().filter(d=>d.e).map(d=>avgOf(d.e.sc,ids)).filter(x=>x!==null));h+=row(ic,'#9cc2c4',n,v,a)});
+  let h=row('heart','#ff7d6e','สุขภาพกาย (HP)',s.hp,avg(x=>x.hp))+row('smile','#74b6ff','พลังใจ (MP)',s.mp,avg(x=>x.mp))+row('moon','#a3dd9c','อีหม่าน',s.im,avg(x=>x.im))+row('bolt','#e9a82b','พลังงาน',s.en,avg(x=>x.en));
+  ATTR.forEach(([n,ic,ids])=>{const v=e?avgOf(e.sc,ids):null,a=mean(last7().filter(d=>d.e).map(d=>avgOf(d.e.sc,ids)).filter(x=>x!==null));h+=row(ic,'#b3c4b1',n,v,a)});
   $('rows').innerHTML=h;
   const fx=[];if(e)for(const[id,v]of Object.entries(e.sc)){const it=byId(id);if(!it)continue;if(!it.neg&&v>=8)fx.push(['b',`${it.s||it.n} ${v}`]);if(it.neg&&v>=7)fx.push(['d',`${it.s||it.n} ${v}`])}
   if(st>=3)fx.push(['b',`วินัยเหล็ก ${st} วัน`]);
   $('sets').innerHTML=fx.length?fx.slice(0,8).map(f=>`<span class="${f[0]}">${f[0]==='b'?'▲':'▼'} ${esc(f[1])}</span>`).join(''):'<span style="color:var(--mute)">ยังไม่มีบัฟหรือดีบัฟ</span>';
   const cats=CATS.map(c=>[...c]);if(S.custom.length)cats.push(['ความรู้สึกอื่น ๆ','plus',S.custom.map(c=>c.id)]);
   $('arts').innerHTML=cats.map(([n,ic,ids])=>{const sc=e?e.sc:{},v=avgOf(sc,ids),cnt=ids.filter(id=>sc[id]).length,ns=v===null?0:clamp(Math.round(v/20),1,5);
-    return`<div class="art"><div class="t">${ico(ic,'#eef7f6')}<small>${cnt}/${ids.length}</small><b>${v===null?'–':v+'%'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>${esc(n)}</h3><div class="sub">${ids.slice(0,6).map(id=>{const it=byId(id);if(!it)return'';const x=sc[id];return`<span class="${x?'':'off'} ${it.neg?'n':''}">${esc(it.s||it.n)}<b>${x?x+'/10':'–'}</b></span>`}).join('')}</div></div></div>`}).join('');
+    return`<div class="art"><div class="t">${ico(ic,'#f3f6f1')}<small>${cnt}/${ids.length}</small><b>${v===null?'–':v+'%'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>${esc(n)}</h3><div class="sub">${ids.slice(0,10).map(id=>{const it=byId(id);if(!it)return'';const x=sc[id];return`<span class="${x?'':'off'} ${it.neg?'n':''}">${esc(it.s||it.n)}<b>${x?x+'/10':'–'}</b></span>`}).join('')}</div></div></div>`}).join('');
   $('week').innerHTML=last7().map((d,i)=>`<i class="${d.e&&!d.e.sample?'on':''}" title="${d.k}">${i===6?'นี้':new Date(d.k).toLocaleDateString('th-TH',{weekday:'narrow'})}</i>`).join('');
   $('msg').textContent=advice(S.log[tk]);
   $('dateLbl').textContent=today.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('sampleNote').style.display=S.sample?'':'none';
   const W=last7(),x=i=>i*50,y=v=>96-v*.92;
   const line=(f,c)=>{const p=W.map((d,i)=>d.s&&f(d.s)!==null?`${x(i)},${y(f(d.s))}`:null).filter(Boolean);return p.length?`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`+p.map(q=>{const[a,b]=q.split(',');return`<line x1="${a}" x2="${a}" y1="${b}" y2="${b}" stroke="${c}" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}).join(''):''};
-  $('chart').innerHTML=[25,50,75].map(g=>`<line x1="0" x2="300" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff14" vector-effect="non-scaling-stroke"/>`).join('')+line(s=>s.hp,'#ff7d6e')+line(s=>s.mp,'#74b6ff')+line(s=>s.en,'#f2c14e')+line(s=>s.im,'#9fe3a3');
+  $('chart').innerHTML=[25,50,75].map(g=>`<line x1="0" x2="300" y1="${y(g)}" y2="${y(g)}" stroke="#ffffff14" vector-effect="non-scaling-stroke"/>`).join('')+line(s=>s.hp,'#ff7d6e')+line(s=>s.mp,'#74b6ff')+line(s=>s.en,'#e9a82b')+line(s=>s.im,'#a3dd9c');
   const dn=k=>new Date(k).toLocaleDateString('th-TH',{weekday:'short'});
   $('days').innerHTML=W.map((d,i)=>`<span>${i===6?'วันนี้':dn(d.k)}</span>`).join('');
   const a1=avg(x=>x.hp),a2=avg(x=>x.mp);$('avg7').textContent=a1!==null?`เฉลี่ย กาย ${Math.round(a1)} · ใจ ${a2===null?'–':Math.round(a2)}`+(avg(x=>x.im)===null?'':` · อีหม่าน ${Math.round(avg(x=>x.im))}`):'';
   const used=items().filter(it=>W.some(d=>d.e&&d.e.sc[it.id]));
   const col=(it,v)=>`hsla(${Math.round(norm(it,v)/100*130)},55%,45%,.5)`;
   $('heat').innerHTML=used.length?`<thead><tr><th>รายการ</th>${W.map((d,i)=>`<th>${i===6?'วันนี้':dn(d.k)}</th>`).join('')}</tr></thead><tbody>${used.map(it=>`<tr><td>${esc(it.n)}${it.neg?' <span class="neg">−</span>':''}</td>${W.map(d=>{const v=d.e&&d.e.sc[it.id];return v?`<td class="v" style="background:${col(it,v)}">${v}</td>`:'<td style="color:#ffffff30">·</td>'}).join('')}</tr>`).join('')}</tbody>`:'<tr><td>ยังไม่มีข้อมูล</td></tr>';
-  renderRec();renderSmk();
+  renderRec();renderSmk();renderLevel();
 }
 
 /* ---------- portrait ---------- */
@@ -476,7 +553,7 @@ P.addEventListener('pointermove',e=>{if(!drag)return;const r=P.getBoundingClient
 const endDrag=()=>{if(drag){drag=null;save()}};P.addEventListener('pointerup',endDrag);P.addEventListener('pointercancel',endDrag);
 P.addEventListener('keydown',e=>{const m={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!m||!S.photo||e.target!==P)return;e.preventDefault();S.pos=[clamp(S.pos[0]+m[0]),clamp(S.pos[1]+m[1])];showPhoto();save()});
 $('rename').addEventListener('click',()=>{const b=$('nm');if(b.isContentEditable)return;b.contentEditable='true';b.style.pointerEvents='auto';b.parentElement.style.pointerEvents='auto';b.focus();document.getSelection().selectAllChildren(b);
-  const done=()=>{b.contentEditable='false';S.name=(b.textContent.trim()||'ไม่มีชื่อ').slice(0,20);b.textContent=S.name;b.parentElement.style.pointerEvents='';b.style.pointerEvents='';save();b.removeEventListener('blur',done)};
+  const done=()=>{b.contentEditable='false';S.name=(b.textContent.trim()||'ไม่มีชื่อ').slice(0,20);ME.name=S.name;saveM();renderMembers();b.textContent=S.name;b.parentElement.style.pointerEvents='';b.style.pointerEvents='';save();b.removeEventListener('blur',done)};
   b.addEventListener('blur',done);b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b.blur()}}});
 
 /* ---------- check-in table ---------- */
@@ -522,13 +599,13 @@ $('saveBtn').addEventListener('click',()=>{
   if(S.sample){for(const k in S.log)if(S.log[k].sample)delete S.log[k];S.sample=false}
   const first=!S.log[dayKey(0)];
   S.log[dayKey(0)]={sc:{...draft},note:$('note').value.slice(0,120)};
-  if(first)S.xp+=20+Math.min(streak(),7)*5;
+  if(first){addXP(20,'บันทึกประจำวัน');const st2=streak();if(st2>1)addXP(Math.min(st2-1,7)*5,`โบนัสบันทึกต่อเนื่อง ${st2} วัน`)}
   $('err').textContent='';save();render();toast(first?'อัปเดตตัวละครแล้ว! ได้รับ XP':'แก้ไขบันทึกวันนี้แล้ว');
   document.querySelector('.sc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 });
 $('clearDay').addEventListener('click',()=>{draft={};renderTables()});
 $('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.c){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
-  b.dataset.c=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{delete b.dataset.c;b.textContent='ล้างข้อมูลทั้งหมด'},3000)});
+  b.dataset.c=1;b.textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{delete b.dataset.c;b.textContent='ล้างข้อมูลสมาชิกคนนี้'},3000)});
 
 /* ================= CBT recovery ================= */
 S.rec=S.rec||{start:'',sub:'',plan:{},crave:[],thought:[]};
@@ -570,16 +647,16 @@ $('crSave').addEventListener('click',()=>{
   const lv=nv('cr_lv'),out=sv('cr_out');
   if(!lv){$('crErr').textContent='เลือกระดับความอยากก่อน';return}if(!out){$('crErr').textContent='เลือกผลลัพธ์ก่อน';return}$('crErr').textContent='';
   const e={t:Date.now(),d:dayKey(0),lv,trig:mv('cr_trig'),other:$('cr_other').value.trim().slice(0,60),th:$('cr_th').value.trim().slice(0,200),cope:mv('cr_cope'),out};
-  S.rec.crave.unshift(e);if(out==='ok')S.xp+=10;S.rec.crave=S.rec.crave.slice(0,300);save();clearPanel('cp-crave');render();
+  S.rec.crave.unshift(e);if(out==='ok')addXP(10,'ผ่านความอยากสารเสพติด');else{addXP(-30,'พลาดไปใช้สารเสพติด');addXP(10,'ซื่อสัตย์ บันทึกตามความจริง')}S.rec.crave=S.rec.crave.slice(0,300);save();clearPanel('cp-crave');render();
   if(out==='ok')showRes('crMsg',`<b>เก่งมาก! ผ่านความอยากระดับ ${lv} ไปได้ (+10 XP)</b><br>${e.cope.length?'สิ่งที่ช่วยคุณครั้งนี้: '+esc(e.cope.join(', ')):'ครั้งหน้าลองบันทึกด้วยว่าทำอะไรแล้วได้ผล'}`);
-  else{showRes('crMsg',`<b>การพลาดหนึ่งครั้งไม่ได้ลบความพยายามที่ผ่านมา</b><br>ใน CBT เราใช้เหตุการณ์นี้เป็นข้อมูลเพื่อเรียนรู้ ไม่ใช่เพื่อตัดสินตัวเอง ลองบอกพี่เลี้ยงหรือเจ้าหน้าที่ แล้วเขียนบันทึกความคิดเกี่ยวกับเรื่องนี้ ตัวนับวันจะเริ่มนับใหม่จากวันนี้<br><button type="button" class="ghost" id="toTh" style="margin-top:8px">เขียนบันทึกความคิดเรื่องนี้</button>`,'lapse');
+  else{showRes('crMsg',`<b>การพลาดหนึ่งครั้งไม่ได้ลบความพยายามที่ผ่านมา</b> (−30 EXP แต่ได้ +10 เพราะบันทึกตามความจริง)<br>ใน CBT เราใช้เหตุการณ์นี้เป็นข้อมูลเพื่อเรียนรู้ ไม่ใช่เพื่อตัดสินตัวเอง ลองบอกพี่เลี้ยงหรือเจ้าหน้าที่ แล้วเขียนบันทึกความคิดเกี่ยวกับเรื่องนี้ ตัวนับวันจะเริ่มนับใหม่จากวันนี้<br><button type="button" class="ghost" id="toTh" style="margin-top:8px">เขียนบันทึกความคิดเรื่องนี้</button>`,'lapse');
     $('toTh').onclick=()=>{openTab('thought');$('th_sit').value='พลาดไปใช้'+(e.trig.length?' หลังจาก'+e.trig.join(', '):'');if(e.th)$('th_auto').value=e.th;$('th_sit').focus()}}
 });
 $('thSave').addEventListener('click',()=>{
   const g=id=>$(id).value.trim(),e={t:Date.now(),d:dayKey(0),sit:g('th_sit'),auto:g('th_auto'),emo:mv('th_emo'),b4:nv('th_b4'),traps:mv('th_trap'),pro:g('th_pro'),con:g('th_con'),alt:g('th_alt'),af:nv('th_af')};
   if(!e.auto){$('thErr').textContent='เขียนความคิดอัตโนมัติก่อน (ข้อ 2)';$('th_auto').focus();return}
   if(!e.alt){$('thErr').textContent='ลองเขียนความคิดใหม่ที่สมดุลกว่า (ข้อ 7)';$('th_alt').focus();return}$('thErr').textContent='';
-  S.rec.thought.unshift(e);S.rec.thought=S.rec.thought.slice(0,200);S.xp+=15;save();clearPanel('cp-thought');render();
+  S.rec.thought.unshift(e);S.rec.thought=S.rec.thought.slice(0,200);addXP(15,'บันทึกความคิด (CBT)');save();clearPanel('cp-thought');render();
   const d=e.b4&&e.af?e.b4-e.af:null;
   showRes('thMsg',`<b>บันทึกแล้ว (+15 XP)</b><br>${d>0?`ความเข้มของอารมณ์ลดลงจาก ${e.b4} เหลือ ${e.af}`:d===0?'อารมณ์ยังเท่าเดิม ไม่เป็นไร การฝึกบ่อย ๆ จะช่วยได้มากขึ้น':''}${e.traps.length?`<br>กับดักที่คุณจับได้: ${esc(e.traps.join(', '))}`:''}<br>ความคิดใหม่ของคุณ: “${esc(e.alt)}”`);
 });
@@ -621,11 +698,11 @@ $('logl').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)re
 function renderRec(){
   if(!S.rec)return;const cd=cleanDays(),st=recStats(),td=dayKey(0);
   $('cleanLbl').textContent=cd===null?'ตั้งวันที่เริ่มเลิกในแท็บ "แผน"':`ปลอดสารมาแล้ว ${cd} วัน`;
-  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('shield','#9fe3a3')}<span>วันปลอดสาร</span><span class="v">${cd===null?'–':cd+' วัน'}${st.avg!==null?`<small>ความอยากเฉลี่ย 7 วัน ${st.avg}</small>`:''}</span></div>`);
+  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('shield','#a3dd9c')}<span>วันปลอดสาร</span><span class="v">${cd===null?'–':cd+' วัน'}${st.avg!==null?`<small>ความอยากเฉลี่ย 7 วัน ${st.avg}</small>`:''}</span></div>`);
   const fx=[];if(S.rec.crave.some(c=>c.d===td&&c.out==='ok'))fx.push(['b','ชนะความอยาก']);if(S.rec.thought.some(c=>c.d===td))fx.push(['b','ฝึกความคิด']);if(cd>=7)fx.push(['b',`ปลอดสาร ${cd} วัน`]);
   if(fx.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('afterbegin',fx.map(f=>`<span class="b">▲ ${esc(f[1])}</span>`).join(''))}
   const ns=cd===null?0:cd>=90?5:cd>=30?4:cd>=14?3:cd>=7?2:1;
-  $('arts').insertAdjacentHTML('afterbegin',`<div class="art"><div class="t">${ico('shield','#eef7f6')}<small>วัน</small><b>${cd??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>การฟื้นฟูจากสารเสพติด</h3><div class="sub"><span>ความอยากเฉลี่ย<b>${st.avg??'–'}</b></span><span>ผ่านได้ 7 วัน<b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b></span><span>บันทึกความคิด<b>${S.rec.thought.length}</b></span><span>กระตุ้นบ่อยสุด<b>${esc(st.trig[0]?.[0]||'–')}</b></span></div></div></div>`);
+  $('arts').insertAdjacentHTML('afterbegin',`<div class="art"><div class="t">${ico('shield','#f3f6f1')}<small>วัน</small><b>${cd??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>การฟื้นฟูจากสารเสพติด</h3><div class="sub"><span>ความอยากเฉลี่ย<b>${st.avg??'–'}</b></span><span>ผ่านได้ 7 วัน<b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b></span><span>บันทึกความคิด<b>${S.rec.thought.length}</b></span><span>กระตุ้นบ่อยสุด<b>${esc(st.trig[0]?.[0]||'–')}</b></span></div></div></div>`);
 }
 
 /* ================= smoking cessation ================= */
@@ -650,10 +727,10 @@ function renderSmoke(){const st=smStat(),t=st.today;
 }
 document.querySelector('[data-chips=sm_sym]').innerHTML=chipsH(Object.keys(SYM));
 $('cp-smoke').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=smDay(dayKey(0));
-  if(b.dataset.sm){const k=b.dataset.sm[0],op=b.dataset.sm[1];if(op==='+'){d[k].push(Date.now());toast('บันทึกแล้ว ไม่เป็นไร พรุ่งนี้เริ่มใหม่ได้เสมอ')}else d[k].pop();save();render();renderSmoke();return}
+  if(b.dataset.sm){const k=b.dataset.sm[0],op=b.dataset.sm[1];if(op==='+'){d[k].push(Date.now());addXP(-3,k==='p'?'สูบบุหรี่ซอง':'สูบบุหรี่ใบจาก / ยาเส้น');toast('บันทึกแล้ว ไม่เป็นไร พรุ่งนี้เริ่มใหม่ได้เสมอ')}else if(d[k].length){d[k].pop();addXP(3,'แก้ไขจำนวนบุหรี่ (คืน EXP)')}save();render();renderSmoke();return}
   if(b.closest('[data-chips=sm_sym]')){setTimeout(()=>{d.sym=mv('sm_sym');save();renderSmoke()});return}
 });
-$('smRes').addEventListener('click',()=>{const d=smDay(dayKey(0));d.res++;if(d.res<=6)S.xp+=5;save();render();renderSmoke();toast(d.res<=6?'ชนะความอยากบุหรี่! +5 XP':'ชนะความอยากบุหรี่อีกครั้ง!')});
+$('smRes').addEventListener('click',()=>{const d=smDay(dayKey(0));d.res++;if(d.res<=6)addXP(5,'ทนความอยากบุหรี่');save();render();renderSmoke();toast(d.res<=6?'ชนะความอยากบุหรี่! +5 XP':'ชนะความอยากบุหรี่อีกครั้ง!')});
 let smT=null;$('smWait').addEventListener('click',()=>{const b=$('smWait');if(smT){clearInterval(smT);smT=null;b.textContent='รอ 5 นาที แล้วค่อยตัดสินใจ';return}
   let l=300;const f=()=>{b.textContent=`ดื่มน้ำ หายใจลึก ๆ … ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')} (แตะเพื่อหยุด)`;if(l--<=0){clearInterval(smT);smT=null;b.textContent='รอ 5 นาที แล้วค่อยตัดสินใจ';toast('ครบ 5 นาที ถ้าผ่านได้ กด "ทนความอยากได้ +1"')}};f();smT=setInterval(f,1000)});
 const SMF={sm_quit:'quit',sm_bp:'bp',sm_bl:'bl',sm_pp:'pp',sm_pl:'pl'};
@@ -662,15 +739,120 @@ $('smSet').addEventListener('change',e=>{const k=SMF[e.target.id];if(!k)return;l
 
 /* status card integration for smoking */
 function renderSmk(){if(!S.smk)return;const st=smStat();if(!st.active)return;const t=st.today,days=st.hrs===null?null:Math.floor(st.hrs/24);
-  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('leaf','#9fe3a3')}<span>ปลอดบุหรี่</span><span class="v">${days===null?'–':days+' วัน'}${st.money!==null?`<small>เก็บเงินได้ ${st.money.toLocaleString('th-TH')} ฿</small>`:''}</span></div>`);
+  $('rows').insertAdjacentHTML('beforeend',`<div>${ico('leaf','#a3dd9c')}<span>ปลอดบุหรี่</span><span class="v">${days===null?'–':days+' วัน'}${st.money!==null?`<small>เก็บเงินได้ ${st.money.toLocaleString('th-TH')} ฿</small>`:''}</span></div>`);
   const fx=[];if(S.smk.quit&&!t.p.length&&!t.l.length)fx.push('ปลอดควันวันนี้');if(t.res)fx.push(`ต้านนิโคติน ${t.res}`);
   if(fx.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('afterbegin',fx.map(f=>`<span class="b">▲ ${esc(f)}</span>`).join(''))}
   if(t.p.length+t.l.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('beforeend',`<span class="d">▼ สูบวันนี้ ${t.p.length+t.l.length} มวน</span>`)}
   const ns=days===null?0:days>=90?5:days>=30?4:days>=14?3:days>=3?2:1;
-  const card=`<div class="art"><div class="t">${ico('leaf','#eef7f6')}<small>วัน</small><b>${days??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>เลิกบุหรี่ (ซอง + ใบจาก)</h3><div class="sub"><span class="${t.p.length?'n':''}">ซองวันนี้<b>${t.p.length}</b></span><span class="${t.l.length?'n':''}">ใบจากวันนี้<b>${t.l.length}</b></span><span>ทนได้วันนี้<b>${t.res}</b></span><span>เงินเก็บ<b>${st.money===null?'–':st.money.toLocaleString('th-TH')+'฿'}</b></span></div></div></div>`;
+  const card=`<div class="art"><div class="t">${ico('leaf','#f3f6f1')}<small>วัน</small><b>${days??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>เลิกบุหรี่ (ซอง + ใบจาก)</h3><div class="sub"><span class="${t.p.length?'n':''}">ซองวันนี้<b>${t.p.length}</b></span><span class="${t.l.length?'n':''}">ใบจากวันนี้<b>${t.l.length}</b></span><span>ทนได้วันนี้<b>${t.res}</b></span><span>เงินเก็บ<b>${st.money===null?'–':st.money.toLocaleString('th-TH')+'฿'}</b></span></div></div></div>`;
   const first=$('arts').firstElementChild;first?first.insertAdjacentHTML('afterend',card):$('arts').insertAdjacentHTML('afterbegin',card);
 }
 
+/* ================= level, staff, titles ================= */
+S.xpLog=S.xpLog||[];S.titles=S.titles||{};if(!S.settled)S.settled=dayKey(1);
+const lvNeed=n=>50*n*(n-1);
+function lvOf(x){let n=1;while(n<99&&x>=lvNeed(n+1))n++;return n}
+function addXP(a,why,src='auto',d=dayKey(0)){const b=lvOf(S.xp);S.xp=Math.max(0,S.xp+a);S.xpLog.unshift({t:Date.now()+Math.random(),d,a,why,src});S.xpLog=S.xpLog.slice(0,600);const n=lvOf(S.xp);if(n>b)toast(`เลเวลอัป! ตอนนี้ Lv.${n}`);else if(n<b)toast(`เลเวลลดลงเป็น Lv.${n}`);return a}
+const nextDay=k=>{const[y,m,dd]=k.split('-').map(Number),t=new Date(y,m-1,dd+1);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+function settle(){let d=S.settled;const today=dayKey(0);let g=0,ch=false;
+  while(g++<60){const nd=nextDay(d);if(nd>=today)break;d=nd;ch=true;const e=S.log[d];
+    if(!e||e.sample)addXP(-10,'ไม่ได้บันทึกประจำวัน','auto',d);
+    else{const s=score(e),v=[s.hp,s.mp,s.en,s.im].filter(x=>x!==null),ov=v.length?mean(v):0;
+      if(ov>=85)addXP(20,'คะแนนรวมดีเยี่ยม (85 ขึ้นไป)','auto',d);else if(ov>=70)addXP(10,'คะแนนรวมดี (70 ขึ้นไป)','auto',d);
+      if(s.im!==null&&s.im>=70)addXP(15,'อีหม่านเข้มแข็ง (70 ขึ้นไป)','auto',d)}
+    if(S.rec.start&&d>=S.rec.start&&!S.rec.crave.some(c=>c.d===d&&c.out==='lapse'))addXP(10,'ปลอดสารเสพติดครบวัน','auto',d);
+    if(S.smk.quit&&d>=S.smk.quit){const v=S.smk.days[d];if(!v||!(v.p.length+v.l.length))addXP(5,'ปลอดบุหรี่ครบวัน','auto',d)}}
+  if(ch){S.settled=d;save()}}
+const RULES=[['h','รายวัน'],['บันทึกประจำวัน (ครั้งแรกของวัน)',20],['โบนัสบันทึกต่อเนื่อง (ต่อวัน สูงสุด +35)',5],['คะแนนรวมของวัน 70 ขึ้นไป / 85 ขึ้นไป','+10 / +20'],['อีหม่านของวัน 70 ขึ้นไป',15],['ไม่ได้บันทึกประจำวัน',-10],
+  ['h','การฟื้นฟูจากสารเสพติด'],['ผ่านความอยากได้',10],['บันทึกความคิด (CBT)',15],['ปลอดสารเสพติดครบวัน',10],['พลาดไปใช้สารเสพติด',-30],['บันทึกตามความจริงเมื่อพลาด',10],
+  ['h','เลิกบุหรี่ (ซอง + ใบจาก)'],['ทนความอยากบุหรี่ได้ (สูงสุด 6 ครั้งต่อวัน)',5],['ปลอดบุหรี่ครบวัน',5],['สูบบุหรี่ (ต่อมวน)',-3],
+  ['h','ประเมินโดยเจ้าหน้าที่'],['ตามรายการด้านขวา หรือกำหนดเอง','±']];
+const STAFF=[['เข้าร่วมกิจกรรมกลุ่มบำบัด',15],['ช่วยเหลือเพื่อนสมาชิก',10],['รับผิดชอบงานที่ได้รับมอบหมาย',10],['ปฏิบัติตามกฎของศูนย์ครบทั้งวัน',10],['พัฒนาการดีขึ้นชัดเจน',20],['ขาดกิจกรรมโดยไม่มีเหตุผล',-10],['ไม่ปฏิบัติตามกฎของศูนย์',-20],['ทะเลาะวิวาท / ใช้ความรุนแรง',-30],['พบการครอบครองสิ่งต้องห้าม',-50]];
+function maxStreak(){const k=Object.keys(S.log).filter(d=>!S.log[d].sample).sort();let best=0,cur=0,prev=null;k.forEach(d=>{cur=prev&&nextDay(prev)===d?cur+1:1;best=Math.max(best,cur);prev=d});return best}
+const daysWith=(id,min)=>Object.values(S.log).filter(e=>!e.sample&&(e.sc[id]||0)>=min).length;
+const smDays=()=>{const h=smStat().hrs;return h===null?null:Math.floor(h/24)};
+const TITLES=[
+ ['start','ผู้เริ่มต้นใหม่','เข้าร่วมเป็นสมาชิก',()=>true],
+ ['log7','ผู้มีวินัย','บันทึกประจำวันต่อเนื่อง 7 วัน',()=>maxStreak()>=7],
+ ['log30','นักรบแห่งวินัย','บันทึกประจำวันต่อเนื่อง 30 วัน',()=>maxStreak()>=30],
+ ['crave10','ผู้พิชิตความอยาก','ผ่านความอยากสารเสพติดได้ 10 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok').length>=10],
+ ['th10','จอมทบทวนความคิด','บันทึกความคิด 10 ครั้ง',()=>S.rec.thought.length>=10],
+ ['clean30','ผู้ตื่นรู้','ปลอดสารเสพติดต่อเนื่อง 30 วัน',()=>(cleanDays()||0)>=30],
+ ['clean90','ผู้กลับชาติมาเกิด','ปลอดสารเสพติดต่อเนื่อง 90 วัน',()=>(cleanDays()||0)>=90],
+ ['smk7','ปอดใหม่','ปลอดบุหรี่ 7 วัน',()=>(smDays()||0)>=7],
+ ['smk30','ลมหายใจบริสุทธิ์','ปลอดบุหรี่ 30 วัน',()=>(smDays()||0)>=30],
+ ['salah','ผู้รักษาละหมาด','ละหมาดครบเวลา 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('salah',8)>=7],
+ ['azkar','ผู้ไม่ลืมการรำลึก','อัซการ์เช้าและเย็น 7 คะแนนขึ้นไป 7 วัน',()=>Object.values(S.log).filter(e=>!e.sample&&(e.sc.azkar_m||0)>=7&&(e.sc.azkar_e||0)>=7).length>=7],
+ ['sunnah','ผู้รักษาสุนัต','ละหมาดสุนัตก่อน–หลัง 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('sunnah',8)>=7],
+ ['help','เพื่อนผู้เกื้อกูล','เจ้าหน้าที่บันทึก "ช่วยเหลือเพื่อนสมาชิก" 5 ครั้ง',()=>S.xpLog.filter(x=>x.src==='staff'&&x.why==='ช่วยเหลือเพื่อนสมาชิก').length>=5],
+ ['lv10','ผู้แข็งแกร่ง','ถึงเลเวล 10',()=>lvOf(S.xp)>=10],
+ ['lv20','ตำนานแห่ง Reborn','ถึงเลเวล 20',()=>lvOf(S.xp)>=20]];
+const titleName=()=>{const t=TITLES.find(x=>x[0]===S.title&&S.titles[x[0]]);return t?t[1]:''};
+let titleBusy=false;
+function checkTitles(){if(titleBusy)return;titleBusy=true;let got=[];TITLES.forEach(([id,n,,f])=>{if(!S.titles[id]){let ok=false;try{ok=f()}catch(e){}if(ok){S.titles[id]=dayKey(0);got.push(n);S.title=id}}});
+  if(got.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(got.length&&!(got.length===1&&got[0]==='ผู้เริ่มต้นใหม่'))setTimeout(()=>toast('ได้รับฉายาใหม่: '+got.join(', ')),400)}titleBusy=false}
+let staffOpen=false;
+function renderLevel(){
+  const lv=lvOf(S.xp);$('lvLbl').textContent=`Lv.${lv} · EXP รวม ${S.xp} · อีก ${lvNeed(lv+1)-S.xp} EXP ถึง Lv.${lv+1}`;
+  $('rules').innerHTML=RULES.map(r=>r[0]==='h'?`<tr class="h"><td colspan="2">${r[1]}</td></tr>`:`<tr><td>${esc(r[0])}</td><td class="${typeof r[1]==='number'?(r[1]>0?'p':'m'):'p'}">${typeof r[1]==='number'?(r[1]>0?'+':'')+r[1]:r[1]}</td></tr>`).join('');
+  $('titles').innerHTML=TITLES.map(([id,n,c])=>`<button type="button" data-id="${id}" class="${S.titles[id]?'got':''} ${S.title===id?'act':''}" ${S.titles[id]?'':'aria-disabled="true"'}><b>${esc(n)}</b>${S.titles[id]?'ได้รับแล้ว · ':'ยังไม่ได้รับ · '}${esc(c)}</button>`).join('');
+  const pin=!!M.pin;$('stBody').hidden=!(staffOpen||!pin);
+  $('stLock').innerHTML=pin&&!staffOpen?`<label class="lbl" style="flex:1">รหัสเจ้าหน้าที่<input type="password" id="stPin" maxlength="12" inputmode="numeric"></label><button type="button" class="ghost" id="stOpen">ปลดล็อก</button>`:(pin?'<button type="button" class="ghost" id="stClose">ล็อกส่วนเจ้าหน้าที่</button>':'<span class="note" style="margin:0">ยังไม่ได้ตั้งรหัสเจ้าหน้าที่ ทุกคนในเครื่องนี้ให้คะแนนได้</span>');
+  $('staff').innerHTML=STAFF.map(([n,a],i)=>`<button type="button" data-i="${i}" class="${a>0?'p':'m'}"><span>${esc(n)}</span><b>${a>0?'+':''}${a}</b></button>`).join('');
+  $('xplog').innerHTML=S.xpLog.length?S.xpLog.slice(0,40).map((x,i)=>`<div><b class="${x.a>=0?'p':'m'}">${x.a>0?'+':''}${x.a}</b><span style="color:var(--ink);font-size:14px">${esc(x.why)}${x.src==='staff'?' · เจ้าหน้าที่':''}<br><span>${x.d}</span></span>${x.src==='staff'?`<button type="button" class="del" data-x="${i}" aria-label="ยกเลิกรายการนี้">×</button>`:'<span></span>'}</div>`).join(''):'<p class="note">ยังไม่มีประวัติ EXP</p>';
+}
+$('titles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.titles[b.dataset.id])return;S.title=b.dataset.id;save();render();toast('แสดงฉายา: '+titleName())});
+$('staff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[n,a]=STAFF[+b.dataset.i];addXP(a,n,'staff');save();render();if(a>0)toast(`${n} ${a>0?'+':''}${a} EXP`)});
+$('stAdd').addEventListener('click',()=>{const w=$('stWhy').value.trim(),a=Math.round(+$('stAmt').value);if(!w){$('stErr').textContent='ใส่เหตุผลก่อน';return}if(!a||Math.abs(a)>100){$('stErr').textContent='ใส่ EXP ระหว่าง −100 ถึง 100 (ไม่ใช่ 0)';return}$('stErr').textContent='';addXP(a,w,'staff');$('stWhy').value='';$('stAmt').value='';save();render()});
+$('level').addEventListener('click',e=>{const t=e.target;
+  if(t.id==='stOpen'){if($('stPin').value===M.pin){staffOpen=true;renderLevel()}else{$('stPin').value='';toast('รหัสไม่ถูกต้อง')}}
+  if(t.id==='stClose'){staffOpen=false;renderLevel()}
+  if(t.id==='stSetPin'){M.pin=$('stNewPin').value.trim();saveM();$('stNewPin').value='';staffOpen=!M.pin?false:true;renderLevel();toast(M.pin?'ตั้งรหัสเจ้าหน้าที่แล้ว':'ยกเลิกรหัสเจ้าหน้าที่แล้ว')}
+  const d=t.closest('[data-x]');if(d){const i=+d.dataset.x,x=S.xpLog[i];if(!x||x.src!=='staff')return;if(!d.dataset.c){d.dataset.c=1;d.textContent='ยกเลิก?';setTimeout(()=>{if(d.isConnected){delete d.dataset.c;d.textContent='×'}},2500);return}
+    S.xp=Math.max(0,S.xp-x.a);S.xpLog.splice(i,1);save();render()}});
+
+/* ================= members ================= */
+function renderMembers(){$('mSel').innerHTML=M.list.map(x=>`<option value="${esc(x.id)}" ${x.id===M.active?'selected':''}>${esc(x.code||'')} · ${esc(x.name||'ไม่มีชื่อ')}</option>`).join('');$('mDel').disabled=M.list.length<2}
+let mMode='';
+$('mSel').addEventListener('change',e=>{M.active=e.target.value;saveM();location.reload()});
+const openMF=(mode)=>{mMode=mode;$('mForm').hidden=false;if(mode==='edit'){$('mName').value=S.name;$('mCode').value=ME.code||''}else{$('mName').value='';$('mCode').value='RB-'+String((M.n||M.list.length)+1).padStart(3,'0')}$('mName').focus()};
+$('mAdd').addEventListener('click',()=>openMF('add'));$('mEdit').addEventListener('click',()=>openMF('edit'));$('mCancel').addEventListener('click',()=>{$('mForm').hidden=true});
+$('mOk').addEventListener('click',()=>{const n=$('mName').value.trim().slice(0,20),c=$('mCode').value.trim().slice(0,20);if(!n){toast('ใส่ชื่อสมาชิกก่อน');$('mName').focus();return}
+  if(M.list.some(x=>x.code===c&&(mMode==='add'||x.id!==ME.id))){toast('รหัสสมาชิกนี้มีแล้ว');return}
+  if(mMode==='edit'){ME.name=n;ME.code=c;S.name=n;saveM();save();$('mForm').hidden=true;renderMembers();render();return}
+  M.n=(M.n||M.list.length)+1;let id='m'+M.n;while(M.list.some(x=>x.id===id))id='m'+(++M.n);M.list.push({id,code:c,name:n});M.active=id;saveM();location.reload()});
+$('mDel').addEventListener('click',()=>{const b=$('mDel');if(M.list.length<2)return;if(!b.dataset.c){b.dataset.c=1;b.textContent=`กดอีกครั้งเพื่อลบ ${S.name} และข้อมูลทั้งหมด`;setTimeout(()=>{delete b.dataset.c;b.textContent='ลบสมาชิกนี้'},4000);return}
+  try{localStorage.removeItem(KEY)}catch(e){}M.list=M.list.filter(x=>x.id!==ME.id);M.active=M.list[0].id;saveM();location.reload()});
+
+/* ================= Google Sheets sync ================= */
+M.sheet=M.sheet||{url:'',key:'',auto:true};
+function payloadFor(S2,mem){const keep=S;S=S2;try{
+  const base={รหัสสมาชิก:mem.code,ชื่อ:S.name};const tt=titleName();
+  const out={'สมาชิก':[{id:mem.id,...base,ฉายา:tt,เลเวล:lvOf(S.xp),EXP:S.xp,วันปลอดสารเสพติด:cleanDays()??'',วันปลอดบุหรี่:smDays()??'',อัปเดตล่าสุด:new Date().toLocaleString('th-TH')}],
+   'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.id+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';return o}),
+   'EXP':S.xpLog.map(x=>({id:mem.id+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
+   'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
+   'บันทึกความคิด':S.rec.thought.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,สถานการณ์:c.sit,ความคิดอัตโนมัติ:c.auto,อารมณ์:c.emo.join(', '),ความเข้มก่อน:c.b4??'',กับดักความคิด:c.traps.join(', '),หลักฐานสนับสนุน:c.pro,หลักฐานค้าน:c.con,ความคิดใหม่:c.alt,ความเข้มหลัง:c.af??''})),
+   'บุหรี่':Object.entries(S.smk.days).map(([d,v])=>({id:mem.id+'|'+d,...base,วันที่:d,บุหรี่ซอง:v.p.length,บุหรี่ใบจาก_ยาเส้น:v.l.length,ทนความอยากได้:v.res,อาการถอน:v.sym.join(', ')}))};
+  return out}finally{S=keep}}
+const shMsg=t=>{const e=$('shMsg');if(e)e.textContent=t};
+async function postSheet(sheets){const body=JSON.stringify({key:M.sheet.key,sheets});
+  try{const r=await fetch(M.sheet.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j.rows}
+  catch(e){if(/รหัส|key/i.test(String(e.message)))throw e;await fetch(M.sheet.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return null}}
+async function syncNow(all){if(!M.sheet.url){shMsg('ยังไม่ได้ใส่ URL ของ Apps Script');return}shMsg('กำลังส่งข้อมูล…');
+  try{let n=0,unk=false;const list=all?M.list:[ME];
+    for(const mem of list){let S2;if(mem.id===ME.id)S2=S;else{try{S2=JSON.parse(localStorage.getItem('reborn-m-'+mem.id))}catch(e){}}if(!S2)continue;
+      S2.rec=S2.rec||{start:'',plan:{},crave:[],thought:[]};S2.smk=S2.smk||{quit:'',days:{}};S2.xpLog=S2.xpLog||[];S2.titles=S2.titles||{};S2.custom=S2.custom||[];
+      const r=await postSheet(payloadFor(S2,mem));if(r===null)unk=true;else n+=r}
+    M.sheet.last=Date.now();saveM();shMsg(unk?'ส่งแล้ว (เบราว์เซอร์ยืนยันผลไม่ได้ ให้ตรวจในชีต)':`ส่งข้อมูลแล้ว ${n} แถว · ${new Date().toLocaleTimeString('th-TH')}`)}
+  catch(e){shMsg('ส่งไม่สำเร็จ: '+(e.message||'ตรวจอินเทอร์เน็ตและ URL'))}}
+let syncT;function queueSync(){if(!M||!M.sheet||!M.sheet.url||!M.sheet.auto)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(false),4000)}
+$('shUrl').value=M.sheet.url;$('shKey').value=M.sheet.key;$('shAuto').checked=M.sheet.auto!==false;
+$('shSave').addEventListener('click',()=>{const u=$('shUrl').value.trim();if(u&&!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){shMsg('URL ต้องขึ้นต้นด้วย https://script.google.com/');return}M.sheet.url=u;M.sheet.key=$('shKey').value.trim();M.sheet.auto=$('shAuto').checked;saveM();shMsg('บันทึกการตั้งค่าแล้ว');if(u)syncNow(false)});
+$('shNow').addEventListener('click',()=>syncNow(false));$('shAll').addEventListener('click',()=>syncNow(true));
+$('shCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('gs').value);shMsg('คัดลอกโค้ดแล้ว')}catch(e){$('gs').select();shMsg('กดค้างแล้วเลือก "คัดลอก"')}});
+
+$('gs').value="/**\n * Reborn Character → Google Sheets\n * วางโค้ดนี้ใน Apps Script ของ Google Sheets (ส่วนขยาย > Apps Script)\n * แล้วเปลี่ยนรหัสลับด้านล่างให้ตรงกับที่ใส่ในแอป\n */\nconst SECRET = 'เปลี่ยนเป็นรหัสลับของศูนย์';\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    const p = JSON.parse(e.postData.contents);\n    if (p.key !== SECRET) return out({ ok: false, error: 'รหัสลับไม่ถูกต้อง' });\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let n = 0;\n    for (const name in p.sheets) {\n      const rows = p.sheets[name] || [];\n      if (!rows.length) continue;\n      const sh = ss.getSheetByName(name) || ss.insertSheet(name);\n      let head = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].filter(String) : [];\n      if (!head.length) head = ['id'];\n      rows.forEach(r => Object.keys(r).forEach(k => { if (head.indexOf(k) < 0) head.push(k); }));\n      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#2f6b3a').setFontColor('#ffffff');\n      sh.setFrozenRows(1);\n      const last = sh.getLastRow();\n      const data = last > 1 ? sh.getRange(2, 1, last - 1, head.length).getValues() : [];\n      const at = {};\n      data.forEach((r, i) => { at[String(r[0])] = i; });\n      const add = [];\n      rows.forEach(r => {\n        const id = String(r.id);\n        if (id in at) {\n          const row = data[at[id]];\n          head.forEach((h, i) => { if (r[h] !== undefined) row[i] = r[h]; });\n        } else {\n          add.push(head.map(h => (r[h] === undefined ? '' : r[h])));\n        }\n        n++;\n      });\n      if (data.length) sh.getRange(2, 1, data.length, head.length).setValues(data);\n      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);\n    }\n    return out({ ok: true, rows: n });\n  } catch (err) {\n    return out({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction doGet() { return out({ ok: true, app: 'reborn' }); }\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
 /* ================= backup ================= */
 const bkMsg=t=>$('bkMsg').textContent=t;
 $('bkMake').addEventListener('click',()=>{$('bkTxt').value=JSON.stringify({app:'reborn',v:2,at:new Date().toISOString(),data:S});bkMsg('สร้างแล้ว กด "คัดลอก" แล้วนำไปวางในอีกเครื่อง')});
@@ -683,7 +865,7 @@ $('bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse($('bkTxt').valu
   try{localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){bkMsg('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์อาจเต็ม')}});
 document.querySelectorAll('label.btn[for=bkIn]').forEach(l=>l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bkIn').click()}}));
 
-save();showPhoto();loadDraft();renderTables();render();renderMine();renderSmoke();
+settle();save();renderMembers();showPhoto();loadDraft();renderTables();render();renderMine();renderSmoke();
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}setInterval(()=>{if($('cp-smoke').classList.contains('on'))renderSmoke()},60000);
 }
 </script>

@@ -1,14 +1,14 @@
 {
- "name": "Reborn · ตัวละครของฉัน",
+ "name": "Reborn Rehab Center · ตัวละครของฉัน",
  "short_name": "Reborn",
- "description": "ตัวละครฟื้นฟูกายและใจ บันทึกสุขภาพ อีหม่าน CBT และการเลิกบุหรี่",
+ "description": "ตัวละครฟื้นฟูกาย ใจ และอีหม่าน",
  "lang": "th",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0b1f24",
- "theme_color": "#0b1f24",
+ "background_color": "#0e1a12",
+ "theme_color": "#0e1a12",
  "icons": [
   {
    "src": "icon-192.png",

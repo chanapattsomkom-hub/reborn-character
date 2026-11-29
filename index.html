@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1a12">
-<meta name="description" content="Reborn Rehab Center · ตัวละครฟื้นฟูกาย ใจ และอีหม่าน">
+<meta name="description" content="Reborn Rehab Center · โพรไฟล์สมาชิก ฟื้นฟูกาย ใจ และอีหม่าน">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,12 +12,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reborn">
-<title>Reborn Character</title>
+<title>Reborn Rehab Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: การ์ดตัวละครเกม RPG ที่อบอุ่น ให้กำลังใจ
-   IDEA: บัตรแสดงตัวละคร (character showcase card) ที่ตัวละครคือรูปถ่ายจริงของผู้ใช้
+/* VOICE: การ์ดโพรไฟล์สมาชิกสไตล์เกม RPG ที่อบอุ่น ให้กำลังใจ
+   IDEA: บัตรโพรไฟล์สมาชิก ที่ใช้รูปถ่ายจริงของสมาชิก
    PICTURE: รูปถ่ายเต็มด้านซ้าย ไล่จางเข้าแผงค่าสถานะ การ์ดรายหมวดเรียงด้านขวา
    COLOUR and TYPE: เขียวน้ำทะเลเข้ม ตัวเลขขาว ดาวทอง บัฟเขียวอ่อน; Kanit + Sarabun
    LAYOUT: การ์ด 3 คอลัมน์ รูป | ค่าสถานะ | การ์ดหมวด; ด้านล่างตารางบันทึกและประวัติ */
@@ -96,7 +96,7 @@ tr.cur td{background:#e9a82b30!important;position:relative;z-index:11}
 .staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
 .staff button{justify-content:space-between;min-height:48px;background:#0005;color:var(--ink);border:1px solid var(--line);text-align:left;font:15px Sarabun}
 .staff button b{font:600 16px Kanit}.staff .p b{color:var(--ok)}.staff .m b{color:var(--bad)}
-.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.tg{grid-column:1/-1;margin:8px 0 0;font:500 14px Kanit;color:var(--gold)}.titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
 .titles button{flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;background:#0005;color:var(--mute);border:1px dashed var(--line);text-align:left;font:13px Sarabun}
 .titles button b{font:500 16px Kanit;color:var(--mute)}
 .titles button.got{border:1px solid var(--gold);color:var(--ink)}.titles button.got b{color:var(--gold)}
@@ -200,7 +200,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
 </div></div>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Reborn Rehab Center"><div><h1><span class="rb">REBORN</span> · ตัวละครของฉัน</h1><p>รูปถ่ายจริงของคุณคือตัวละคร ค่าสถานะมาจากบันทึกสุขภาพกายและใจในแต่ละวัน</p></div></div>
+    <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Reborn Rehab Center"><div><h1><span class="rb">REBORN</span> · โพรไฟล์สมาชิก</h1><p>ค่าสถานะของสมาชิกมาจากบันทึกสุขภาพกาย ใจ และอีหม่านในแต่ละวัน</p></div></div>
     <nav class="nav"><a href="#level">เลเวลและฉายา</a><a href="#cbt">ห้องฝึกฟื้นฟู</a><a href="#checkin">บันทึกประจำวัน</a><a href="#history">ประวัติ</a></nav>
   </div>
 
@@ -209,10 +209,10 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
     <button type="button" id="mAdd">+ เพิ่มสมาชิก</button><button type="button" class="ghost" id="mEdit">แก้ไขชื่อ / รหัส</button><button type="button" class="ghost" id="mDel">ลบสมาชิกนี้</button>
     <div class="mform" id="mForm" hidden><label>ชื่อสมาชิก<input type="text" id="mName" maxlength="20"></label><label>รหัสสมาชิก<input type="text" id="mCode" maxlength="20" placeholder="เช่น RB-002"></label><button type="button" id="mOk">บันทึก</button><button type="button" class="ghost" id="mCancel">ยกเลิก</button></div>
   </div>
-  <section class="sc" aria-label="หน้าต่างสถานะตัวละคร">
-    <div class="portrait" id="portrait" tabindex="0" aria-label="รูปตัวละคร ลากเพื่อจัดตำแหน่ง">
-      <img id="pimg" alt="รูปตัวละครของคุณ" hidden draggable="false">
-      <div class="ph" id="ph"><div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>ยังไม่มีรูปตัวละคร<br>กด "ใส่รูป" หรือลากรูปมาวางที่นี่</div></div>
+  <section class="sc" aria-label="หน้าต่างสถานะสมาชิก">
+    <div class="portrait" id="portrait" tabindex="0" aria-label="รูปสมาชิก ลากเพื่อจัดตำแหน่ง">
+      <img id="pimg" alt="รูปสมาชิก" hidden draggable="false">
+      <div class="ph" id="ph"><div><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>ยังไม่มีรูปสมาชิก<br>กด "ใส่รูป" หรือลากรูปมาวางที่นี่</div></div>
       <div class="pinfo"><b id="nm"></b><span class="ttl" id="ttl"></span><span>เลเวล <em id="lv"></em></span><span id="xp" style="font-size:13px;color:var(--mute)"></span><div class="xpbar"><i id="xpb"></i></div></div>
       <div class="week" id="week" aria-label="การบันทึก 7 วันล่าสุด"></div>
       <div class="pbtn"><label class="btn" for="photo" tabindex="0" id="photoBtn">ใส่รูป</label><input type="file" id="photo" accept="image/*"><button type="button" class="btn ghost" id="rename">เปลี่ยนชื่อ</button></div>
@@ -357,6 +357,11 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
           <div class="fl"><b>อาการถอนนิโคตินวันนี้</b><div class="chips2" data-chips="sm_sym"></div><span class="halt" id="smTip"></span></div>
           <div class="fl"><b>ร่างกายฟื้นตัวหลังเลิกสูบ</b><div class="tl" id="smTl"></div><span>ข้อมูลจากองค์การอนามัยโลก (WHO) และสมาคมโรคปอดอเมริกัน</span></div>
         </div>
+        <div class="fl" style="margin-top:16px"><b>ตารางลดบุหรี่รายวัน</b>
+          <div class="ins" id="smCmp"></div>
+          <div class="scroll" style="margin-top:8px"><table class="heat" id="smTbl"></table></div>
+          <span>นับรวมบุหรี่ซองและใบจาก/ยาเส้น · วันที่ไม่ได้กดบันทึกนับเป็น 0 มวน · วันนี้นับถึงตอนนี้</span>
+        </div>
         <details class="set" id="smSet"><summary>ตั้งค่าการเลิกบุหรี่</summary>
           <div class="fgrid" style="margin-top:8px">
             <label class="fl"><b>วันที่เลิก</b><input type="date" id="sm_quit"></label>
@@ -399,7 +404,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
         <p class="note">ชีตนี้มีข้อมูลสุขภาพที่อ่อนไหว ควรตั้งเป็นส่วนตัว แชร์เฉพาะเจ้าหน้าที่ และเก็บรหัสลับไว้เป็นความลับ</p>
       </details>
       <details class="set" id="bk"><summary>สำรองและย้ายข้อมูล (เช่น ย้ายเข้าแอปในโทรศัพท์)</summary>
-        <p class="note" style="margin-top:4px">ข้อมูลทั้งหมดรวมรูปตัวละครจะถูกแปลงเป็นข้อความชุดเดียว คัดลอกไปวางในอีกเครื่องเพื่อกู้คืน</p>
+        <p class="note" style="margin-top:4px">ข้อมูลทั้งหมดรวมรูปสมาชิกจะถูกแปลงเป็นข้อความชุดเดียว คัดลอกไปวางในอีกเครื่องเพื่อกู้คืน</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" id="bkMake">สร้างข้อมูลสำรอง</button><button type="button" class="ghost" id="bkCopy">คัดลอก</button><button type="button" class="ghost" id="bkFile">ดาวน์โหลดเป็นไฟล์</button><label class="btn ghost" for="bkIn" tabindex="0">เปิดไฟล์สำรอง</label><input type="file" id="bkIn" accept=".json,application/json,text/plain"></div>
         <textarea id="bkTxt" placeholder="กด &quot;สร้างข้อมูลสำรอง&quot; หรือวางข้อมูลสำรองจากเครื่องอื่นที่นี่" style="min-height:110px;font-size:13px"></textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button type="button" class="ghost" id="bkLoad">กู้คืนจากข้อความนี้</button><span class="note" id="bkMsg" style="margin:0"></span></div>
@@ -487,7 +492,7 @@ function streak(){let n=0;for(let i=0;i<400;i++){const e=S.log[dayKey(i)];if(e&&
 const last7=()=>Array.from({length:7},(_,i)=>{const k=dayKey(6-i);return{k,e:S.log[k],s:score(S.log[k])}});
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 function advice(e){
-  if(!e||!Object.keys(e.sc).length)return'ยังไม่ได้บันทึกวันนี้ ค่าที่แสดงมาจากบันทึกล่าสุด เลื่อนลงไปที่ "บันทึกประจำวัน" เพื่ออัปเดตตัวละคร';
+  if(!e||!Object.keys(e.sc).length)return'ยังไม่ได้บันทึกวันนี้ ค่าที่แสดงมาจากบันทึกล่าสุด เลื่อนลงไปที่ "บันทึกประจำวัน" เพื่ออัปเดตโพรไฟล์';
   const r=Object.entries(e.sc).map(([id,v])=>({it:byId(id),v})).filter(x=>x.it).map(x=>({...x,n:norm(x.it,x.v)})).sort((a,b)=>a.n-b.n);
   let m=r[0].n>=75?'ทุกค่าอยู่ในเกณฑ์ดีมาก รักษาจังหวะนี้ไว้':`จุดที่ควรดูแลวันนี้: ${r[0].it.n} (${r[0].v}/10) · ${r[0].it.tip||'ให้เวลาตัวเองได้พักกับเรื่องนี้'}`;
   if((e.sc.bad||0)>=9||(e.sc.stress||0)>=9)m+=' · ถ้ารู้สึกหนักแบบนี้ต่อเนื่อง ลองคุยกับคนที่ไว้ใจ';
@@ -495,13 +500,13 @@ function advice(e){
 }
 
 /* ---------- status card ---------- */
-const CLASSES=[[80,'นักรบผู้เปี่ยมพลัง','flame'],[65,'นักผจญภัย','star'],[50,'นักเดินทางผู้เหนื่อยล้า','moon'],[0,'ผู้พักฟื้น','leaf']];
+const CLASSES=[[85,'ผู้ฟื้นฟูเต็มกำลัง','flame'],[70,'ผู้ก้าวหน้าอย่างมั่นคง','star'],[55,'ผู้ประคองตัวได้ดี','leaf'],[40,'ผู้ต้องการกำลังใจ','moon'],[0,'ผู้ต้องการการดูแลใกล้ชิด','shield']];
 function render(){
   checkTitles();
   const tk=dayKey(0),e=S.log[tk]||S.log[keys().at(-1)],s=score(e)||{hp:null,mp:null,en:null,im:null},st=streak(),L=last7().filter(d=>d.s);
   $('nm').textContent=S.name;{const lv=lvOf(S.xp),a=S.xp-lvNeed(lv),b=lvNeed(lv+1)-lvNeed(lv);$('lv').textContent=lv;$('xp').textContent=`EXP ${a}/${b} (รวม ${S.xp})`;$('xpb').style.width=Math.min(100,a/b*100)+'%';$('ttl').textContent=titleName()?'« '+titleName()+' »':'';$('ttl').hidden=!titleName()}
   const vals=[s.hp,s.mp,s.en,s.im].filter(v=>v!==null),ov=vals.length?Math.round(mean(vals)):null,cl=CLASSES.find(c=>(ov??50)>=c[0]);
-  $('cls').textContent=cl[1];$('emb').innerHTML=ico(cl[2],'#e9a82b');
+  $('cls').textContent=ov===null?'สถานะวันนี้: รอการบันทึก':'สถานะวันนี้: '+cl[1];$('emb').innerHTML=ico(cl[2],'#e9a82b');
   $('ovr').textContent='ค่ารวม '+(ov??'–')+'/100';$('stk').textContent=st?`ต่อเนื่อง ${st} วัน`:'เริ่มบันทึกวันแรก';
   const nst=ov===null?0:clamp(Math.round(ov/20),1,5);$('stars').textContent='★'.repeat(nst)+'☆'.repeat(5-nst);
   const row=(icon,col,label,v,av,unit='')=>{const d=v!==null&&av!==null?Math.round(v-av):null;return`<div>${ico(icon,col)}<span>${label}</span><span class="v">${v===null?'–':v+unit}${av===null?'':`<small>เฉลี่ย 7 วัน ${Math.round(av)}${d?` <u class="${d<0?'dn':''}">${d>0?'+':''}${d}</u>`:''}</small>`}</span></div>`};
@@ -540,7 +545,7 @@ function loadPhoto(f){
   im.onload=()=>{let max=1100,q=.86,ok=false;const old=S.photo;
     for(let t=0;t<4&&!ok;t++){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',q);S.pos=[50,30];
       try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch(e){max*=.7;q-=.08}}
-    URL.revokeObjectURL(u);if(!ok){S.photo=old;toast('รูปใหญ่เกินไป เก็บไม่ได้')}else toast('ใส่รูปตัวละครแล้ว ลากรูปเพื่อจัดตำแหน่งได้');showPhoto()};
+    URL.revokeObjectURL(u);if(!ok){S.photo=old;toast('รูปใหญ่เกินไป เก็บไม่ได้')}else toast('ใส่รูปสมาชิกแล้ว ลากรูปเพื่อจัดตำแหน่งได้');showPhoto()};
   im.src=u;
 }
 $('photo').addEventListener('change',e=>{loadPhoto(e.target.files[0]);e.target.value=''});
@@ -600,7 +605,7 @@ $('saveBtn').addEventListener('click',()=>{
   const first=!S.log[dayKey(0)];
   S.log[dayKey(0)]={sc:{...draft},note:$('note').value.slice(0,120)};
   if(first){addXP(20,'บันทึกประจำวัน');const st2=streak();if(st2>1)addXP(Math.min(st2-1,7)*5,`โบนัสบันทึกต่อเนื่อง ${st2} วัน`)}
-  $('err').textContent='';save();render();toast(first?'อัปเดตตัวละครแล้ว! ได้รับ XP':'แก้ไขบันทึกวันนี้แล้ว');
+  $('err').textContent='';save();render();toast(first?'อัปเดตโพรไฟล์แล้ว! ได้รับ EXP':'แก้ไขบันทึกวันนี้แล้ว');
   document.querySelector('.sc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 });
 $('clearDay').addEventListener('click',()=>{draft={};renderTables()});
@@ -724,6 +729,15 @@ function renderSmoke(){const st=smStat(),t=st.today;
   setChips('sm_sym',t.sym);$('smTip').textContent=t.sym.map(x=>SYM[x]).join(' · ');
   $('smTl').innerHTML=TL.map(([h,l,d])=>{const p=st.hrs===null?0:Math.min(100,st.hrs/h*100);return`<div class="${p>=100?'done':''}"><b>${p>=100?'✓ ':''}${l}</b><span class="bar2"><i style="width:${p}%"></i></span><span class="pc">${Math.floor(p)}%</span><p>${d}</p></div>`}).join('');
   if(!S.smk.quit&&!$('smSet').open)$('smSet').open=true;
+  const C=d=>{const v=S.smk.days[d];return v?{p:v.p.length,l:v.l.length,t:v.p.length+v.l.length}:{p:0,l:0,t:0}};
+  const base=(+S.smk.bp||0)+(+S.smk.bl||0),ks=Object.keys(S.smk.days).sort(),first=[ks[0],S.smk.quit].filter(Boolean).sort()[0];
+  const td=C(dayKey(0)),yd=C(dayKey(1)),dif=td.t-yd.t,pc=yd.t?Math.round(dif/yd.t*100):null;
+  const chg=(d,p)=>d<0?`<span style="color:var(--ok)">ลดลง ${-d}${p!==null?` (${-p}%)`:''}</span>`:d>0?`<span style="color:var(--bad)">เพิ่มขึ้น ${d}${p!==null?` (+${p}%)`:''}</span>`:'เท่าเดิม';
+  $('smCmp').innerHTML=first?`<div><b>${yd.t}</b><span>เมื่อวานสูบ (มวน)</span></div><div><b>${td.t}</b><span>วันนี้สูบ ถึงตอนนี้ (มวน)</span></div><div><b style="font-size:18px">${chg(dif,pc)}</b><span>เทียบกับเมื่อวาน</span></div><div><b style="font-size:18px">${base?chg(td.t-base,Math.round((td.t-base)/base*100)):'–'}</b><span>เทียบกับก่อนเลิก (${base||'?'} มวน/วัน)</span></div>`:'';
+  if(!first){$('smTbl').innerHTML='<tr><td>เริ่มบันทึกหรือตั้งวันที่เลิกก่อน ตารางจะแสดงตรงนี้</td></tr>';return}
+  const rows=[];for(let i=13;i>=0;i--){const d=dayKey(i);if(d<first)continue;const c=C(d),p=C(dayKey(i+1)),df=c.t-p.t,pp=p.t?Math.round(df/p.t*100):null;
+    rows.push(`<tr><td>${i===0?'วันนี้':i===1?'เมื่อวาน':new Date(d).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})}</td><td>${c.p}</td><td>${c.l}</td><td><b>${c.t}</b></td><td>${d===first?'–':chg(df,pp)}</td><td>${base?Math.round((c.t-base)/base*100)+'%':'–'}</td></tr>`)}
+  $('smTbl').innerHTML=`<thead><tr><th>วันที่</th><th>ซอง</th><th>ใบจาก</th><th>รวม</th><th>เทียบวันก่อน</th><th>เทียบก่อนเลิก</th></tr></thead><tbody>${rows.reverse().join('')}</tbody>`;
 }
 document.querySelector('[data-chips=sm_sym]').innerHTML=chipsH(Object.keys(SYM));
 $('cp-smoke').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=smDay(dayKey(0));
@@ -772,21 +786,34 @@ function maxStreak(){const k=Object.keys(S.log).filter(d=>!S.log[d].sample).sort
 const daysWith=(id,min)=>Object.values(S.log).filter(e=>!e.sample&&(e.sc[id]||0)>=min).length;
 const smDays=()=>{const h=smStat().hrs;return h===null?null:Math.floor(h/24)};
 const TITLES=[
- ['start','ผู้เริ่มต้นใหม่','เข้าร่วมเป็นสมาชิก',()=>true],
- ['log7','ผู้มีวินัย','บันทึกประจำวันต่อเนื่อง 7 วัน',()=>maxStreak()>=7],
- ['log30','นักรบแห่งวินัย','บันทึกประจำวันต่อเนื่อง 30 วัน',()=>maxStreak()>=30],
- ['crave10','ผู้พิชิตความอยาก','ผ่านความอยากสารเสพติดได้ 10 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok').length>=10],
- ['th10','จอมทบทวนความคิด','บันทึกความคิด 10 ครั้ง',()=>S.rec.thought.length>=10],
- ['clean30','ผู้ตื่นรู้','ปลอดสารเสพติดต่อเนื่อง 30 วัน',()=>(cleanDays()||0)>=30],
- ['clean90','ผู้กลับชาติมาเกิด','ปลอดสารเสพติดต่อเนื่อง 90 วัน',()=>(cleanDays()||0)>=90],
- ['smk7','ปอดใหม่','ปลอดบุหรี่ 7 วัน',()=>(smDays()||0)>=7],
- ['smk30','ลมหายใจบริสุทธิ์','ปลอดบุหรี่ 30 วัน',()=>(smDays()||0)>=30],
- ['salah','ผู้รักษาละหมาด','ละหมาดครบเวลา 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('salah',8)>=7],
- ['azkar','ผู้ไม่ลืมการรำลึก','อัซการ์เช้าและเย็น 7 คะแนนขึ้นไป 7 วัน',()=>Object.values(S.log).filter(e=>!e.sample&&(e.sc.azkar_m||0)>=7&&(e.sc.azkar_e||0)>=7).length>=7],
- ['sunnah','ผู้รักษาสุนัต','ละหมาดสุนัตก่อน–หลัง 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('sunnah',8)>=7],
- ['help','เพื่อนผู้เกื้อกูล','เจ้าหน้าที่บันทึก "ช่วยเหลือเพื่อนสมาชิก" 5 ครั้ง',()=>S.xpLog.filter(x=>x.src==='staff'&&x.why==='ช่วยเหลือเพื่อนสมาชิก').length>=5],
- ['lv10','ผู้แข็งแกร่ง','ถึงเลเวล 10',()=>lvOf(S.xp)>=10],
- ['lv20','ตำนานแห่ง Reborn','ถึงเลเวล 20',()=>lvOf(S.xp)>=20]];
+ ['start','ผู้เริ่มต้นใหม่','เข้าร่วมเป็นสมาชิก Reborn',()=>true,'ก้าวแรกของการฟื้นฟู'],
+ ['decide','ผู้ตัดสินใจเลิก','ตั้งวันที่เริ่มเลิกในแผนป้องกันการกลับไปใช้',()=>!!S.rec.start,'ก้าวแรกของการฟื้นฟู'],
+ ['plan','ผู้วางแผนป้องกัน','กรอกเหตุผล สัญญาณเตือน สถานการณ์เสี่ยง และคนที่ติดต่อได้ครบ',()=>['reasons','warn','risk','people'].every(k=>(S.rec.plan[k]||'').trim()),'ก้าวแรกของการฟื้นฟู'],
+ ['clean7','ผู้ผ่าน 7 วันแรก','ปลอดสารเสพติดต่อเนื่อง 7 วัน',()=>(cleanDays()||0)>=7,'เส้นทางปลอดสาร'],
+ ['clean14','ผู้ก้าวพ้นช่วงถอนยา','ปลอดสารเสพติดต่อเนื่อง 14 วัน',()=>(cleanDays()||0)>=14,'เส้นทางปลอดสาร'],
+ ['clean30','ผู้ตื่นรู้','ปลอดสารเสพติดต่อเนื่อง 30 วัน',()=>(cleanDays()||0)>=30,'เส้นทางปลอดสาร'],
+ ['clean90','ผู้ยืนหยัด 90 วัน','ปลอดสารเสพติดต่อเนื่อง 90 วัน',()=>(cleanDays()||0)>=90,'เส้นทางปลอดสาร'],
+ ['clean180','ผู้เกิดใหม่ (Reborn)','ปลอดสารเสพติดต่อเนื่อง 180 วัน',()=>(cleanDays()||0)>=180,'เส้นทางปลอดสาร'],
+ ['rise','ผู้ลุกขึ้นใหม่','เคยพลาด แล้วกลับมาปลอดสารได้อีก 7 วัน',()=>S.rec.crave.some(c=>c.out==='lapse')&&(cleanDays()||0)>=7,'เส้นทางปลอดสาร'],
+ ['aware','ผู้รู้ทันความอยาก','บันทึกความอยาก 5 ครั้ง',()=>S.rec.crave.length>=5,'ทักษะรับมือ (CBT)'],
+ ['surf','ผู้โต้คลื่นความอยาก','ใช้การโต้คลื่นความอยากแล้วผ่านได้ 5 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok'&&c.cope.includes('โต้คลื่นความอยาก')).length>=5,'ทักษะรับมือ (CBT)'],
+ ['crave10','ผู้พิชิตความอยาก','ผ่านความอยากสารเสพติดได้ 10 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok').length>=10,'ทักษะรับมือ (CBT)'],
+ ['th10','ผู้ทบทวนความคิด','บันทึกความคิด 10 ครั้ง',()=>S.rec.thought.length>=10,'ทักษะรับมือ (CBT)'],
+ ['log7','ผู้มีวินัย','บันทึกประจำวันต่อเนื่อง 7 วัน',()=>maxStreak()>=7,'วินัยและความรับผิดชอบ'],
+ ['log30','ผู้มั่นคงในวินัย','บันทึกประจำวันต่อเนื่อง 30 วัน',()=>maxStreak()>=30,'วินัยและความรับผิดชอบ'],
+ ['group','ผู้ร่วมกิจกรรมสม่ำเสมอ','เจ้าหน้าที่บันทึก "เข้าร่วมกิจกรรมกลุ่มบำบัด" 10 ครั้ง',()=>S.xpLog.filter(x=>x.src==='staff'&&x.why==='เข้าร่วมกิจกรรมกลุ่มบำบัด').length>=10,'วินัยและความรับผิดชอบ'],
+ ['help','เพื่อนผู้เกื้อกูล','เจ้าหน้าที่บันทึก "ช่วยเหลือเพื่อนสมาชิก" 5 ครั้ง',()=>S.xpLog.filter(x=>x.src==='staff'&&x.why==='ช่วยเหลือเพื่อนสมาชิก').length>=5,'วินัยและความรับผิดชอบ'],
+ ['smkdown','ผู้เริ่มลดควัน','สูบบุหรี่น้อยกว่าวันก่อนหน้า 3 วัน',()=>smDownDays()>=3,'เลิกบุหรี่'],
+ ['smk7','ปอดใหม่','ปลอดบุหรี่ 7 วัน',()=>(smDays()||0)>=7,'เลิกบุหรี่'],
+ ['smk30','ลมหายใจบริสุทธิ์','ปลอดบุหรี่ 30 วัน',()=>(smDays()||0)>=30,'เลิกบุหรี่'],
+ ['salah','ผู้รักษาละหมาด','ละหมาดครบเวลา 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('salah',8)>=7,'อีหม่าน'],
+ ['sunnah','ผู้รักษาสุนัต','ละหมาดสุนัตก่อน–หลัง 8 คะแนนขึ้นไป 7 วัน',()=>daysWith('sunnah',8)>=7,'อีหม่าน'],
+ ['azkar','ผู้ไม่ลืมการรำลึก','อัซการ์เช้าและเย็น 7 คะแนนขึ้นไป 7 วัน',()=>Object.values(S.log).filter(e=>!e.sample&&(e.sc.azkar_m||0)>=7&&(e.sc.azkar_e||0)>=7).length>=7,'อีหม่าน'],
+ ['quran','ผู้ใกล้ชิดอัลกุรอาน','อ่านอัลกุรอาน 7 คะแนนขึ้นไป 7 วัน',()=>daysWith('quran',7)>=7,'อีหม่าน'],
+ ['lv10','ผู้แข็งแกร่ง','ถึงเลเวล 10',()=>lvOf(S.xp)>=10,'เลเวล'],
+ ['lv20','แบบอย่างของ Reborn','ถึงเลเวล 20 เป็นแบบอย่างให้สมาชิกใหม่',()=>lvOf(S.xp)>=20,'เลเวล']];
+function smDownDays(){const k=Object.keys(S.smk.days).sort();let n=0;k.forEach(d=>{const t=c=>{const v=S.smk.days[c];return v?v.p.length+v.l.length:null};const y=k.find(x=>x===prevDay(d));const a=t(d),b=y?t(y):null;if(d<dayKey(0)&&b&&a!==null&&a<b)n++});return n}
+const prevDay=k=>{const[y,m,dd]=k.split('-').map(Number),t=new Date(y,m-1,dd-1);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const titleName=()=>{const t=TITLES.find(x=>x[0]===S.title&&S.titles[x[0]]);return t?t[1]:''};
 let titleBusy=false;
 function checkTitles(){if(titleBusy)return;titleBusy=true;let got=[];TITLES.forEach(([id,n,,f])=>{if(!S.titles[id]){let ok=false;try{ok=f()}catch(e){}if(ok){S.titles[id]=dayKey(0);got.push(n);S.title=id}}});
@@ -795,7 +822,7 @@ let staffOpen=false;
 function renderLevel(){
   const lv=lvOf(S.xp);$('lvLbl').textContent=`Lv.${lv} · EXP รวม ${S.xp} · อีก ${lvNeed(lv+1)-S.xp} EXP ถึง Lv.${lv+1}`;
   $('rules').innerHTML=RULES.map(r=>r[0]==='h'?`<tr class="h"><td colspan="2">${r[1]}</td></tr>`:`<tr><td>${esc(r[0])}</td><td class="${typeof r[1]==='number'?(r[1]>0?'p':'m'):'p'}">${typeof r[1]==='number'?(r[1]>0?'+':'')+r[1]:r[1]}</td></tr>`).join('');
-  $('titles').innerHTML=TITLES.map(([id,n,c])=>`<button type="button" data-id="${id}" class="${S.titles[id]?'got':''} ${S.title===id?'act':''}" ${S.titles[id]?'':'aria-disabled="true"'}><b>${esc(n)}</b>${S.titles[id]?'ได้รับแล้ว · ':'ยังไม่ได้รับ · '}${esc(c)}</button>`).join('');
+  let lastG='';$('titles').innerHTML=TITLES.map(([id,n,c,,g])=>(g!==lastG?(lastG=g,`<p class="tg">${esc(g)}</p>`):'')+`<button type="button" data-id="${id}" class="${S.titles[id]?'got':''} ${S.title===id?'act':''}" ${S.titles[id]?'':'aria-disabled="true"'}><b>${esc(n)}</b>${S.titles[id]?'ได้รับแล้ว · ':'ยังไม่ได้รับ · '}${esc(c)}</button>`).join('');
   const pin=!!M.pin;$('stBody').hidden=!(staffOpen||!pin);
   $('stLock').innerHTML=pin&&!staffOpen?`<label class="lbl" style="flex:1">รหัสเจ้าหน้าที่<input type="password" id="stPin" maxlength="12" inputmode="numeric"></label><button type="button" class="ghost" id="stOpen">ปลดล็อก</button>`:(pin?'<button type="button" class="ghost" id="stClose">ล็อกส่วนเจ้าหน้าที่</button>':'<span class="note" style="margin:0">ยังไม่ได้ตั้งรหัสเจ้าหน้าที่ ทุกคนในเครื่องนี้ให้คะแนนได้</span>');
   $('staff').innerHTML=STAFF.map(([n,a],i)=>`<button type="button" data-i="${i}" class="${a>0?'p':'m'}"><span>${esc(n)}</span><b>${a>0?'+':''}${a}</b></button>`).join('');
@@ -833,7 +860,7 @@ function payloadFor(S2,mem){const keep=S;S=S2;try{
    'EXP':S.xpLog.map(x=>({id:mem.id+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
    'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
    'บันทึกความคิด':S.rec.thought.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,สถานการณ์:c.sit,ความคิดอัตโนมัติ:c.auto,อารมณ์:c.emo.join(', '),ความเข้มก่อน:c.b4??'',กับดักความคิด:c.traps.join(', '),หลักฐานสนับสนุน:c.pro,หลักฐานค้าน:c.con,ความคิดใหม่:c.alt,ความเข้มหลัง:c.af??''})),
-   'บุหรี่':Object.entries(S.smk.days).map(([d,v])=>({id:mem.id+'|'+d,...base,วันที่:d,บุหรี่ซอง:v.p.length,บุหรี่ใบจาก_ยาเส้น:v.l.length,ทนความอยากได้:v.res,อาการถอน:v.sym.join(', ')}))};
+   'บุหรี่':Object.entries(S.smk.days).map(([d,v])=>{const pv=S.smk.days[prevDay(d)],pt=pv?pv.p.length+pv.l.length:0,t=v.p.length+v.l.length;return{id:mem.id+'|'+d,...base,วันที่:d,บุหรี่ซอง:v.p.length,บุหรี่ใบจาก_ยาเส้น:v.l.length,รวม:t,เมื่อวาน:pt,เปลี่ยนแปลง:t-pt,เปลี่ยนแปลงเปอร์เซ็นต์:pt?Math.round((t-pt)/pt*100):'',ทนความอยากได้:v.res,อาการถอน:v.sym.join(', ')}})};
   return out}finally{S=keep}}
 const shMsg=t=>{const e=$('shMsg');if(e)e.textContent=t};
 async function postSheet(sheets){const body=JSON.stringify({key:M.sheet.key,sheets});
@@ -852,7 +879,7 @@ $('shSave').addEventListener('click',()=>{const u=$('shUrl').value.trim();if(u&&
 $('shNow').addEventListener('click',()=>syncNow(false));$('shAll').addEventListener('click',()=>syncNow(true));
 $('shCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('gs').value);shMsg('คัดลอกโค้ดแล้ว')}catch(e){$('gs').select();shMsg('กดค้างแล้วเลือก "คัดลอก"')}});
 
-$('gs').value="/**\n * Reborn Character → Google Sheets\n * วางโค้ดนี้ใน Apps Script ของ Google Sheets (ส่วนขยาย > Apps Script)\n * แล้วเปลี่ยนรหัสลับด้านล่างให้ตรงกับที่ใส่ในแอป\n */\nconst SECRET = 'เปลี่ยนเป็นรหัสลับของศูนย์';\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    const p = JSON.parse(e.postData.contents);\n    if (p.key !== SECRET) return out({ ok: false, error: 'รหัสลับไม่ถูกต้อง' });\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let n = 0;\n    for (const name in p.sheets) {\n      const rows = p.sheets[name] || [];\n      if (!rows.length) continue;\n      const sh = ss.getSheetByName(name) || ss.insertSheet(name);\n      let head = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].filter(String) : [];\n      if (!head.length) head = ['id'];\n      rows.forEach(r => Object.keys(r).forEach(k => { if (head.indexOf(k) < 0) head.push(k); }));\n      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#2f6b3a').setFontColor('#ffffff');\n      sh.setFrozenRows(1);\n      const last = sh.getLastRow();\n      const data = last > 1 ? sh.getRange(2, 1, last - 1, head.length).getValues() : [];\n      const at = {};\n      data.forEach((r, i) => { at[String(r[0])] = i; });\n      const add = [];\n      rows.forEach(r => {\n        const id = String(r.id);\n        if (id in at) {\n          const row = data[at[id]];\n          head.forEach((h, i) => { if (r[h] !== undefined) row[i] = r[h]; });\n        } else {\n          add.push(head.map(h => (r[h] === undefined ? '' : r[h])));\n        }\n        n++;\n      });\n      if (data.length) sh.getRange(2, 1, data.length, head.length).setValues(data);\n      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);\n    }\n    return out({ ok: true, rows: n });\n  } catch (err) {\n    return out({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction doGet() { return out({ ok: true, app: 'reborn' }); }\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
+$('gs').value="/**\n * Reborn Rehab Center → Google Sheets\n * วางโค้ดนี้ใน Apps Script ของ Google Sheets (ส่วนขยาย > Apps Script)\n * แล้วเปลี่ยนรหัสลับด้านล่างให้ตรงกับที่ใส่ในแอป\n */\nconst SECRET = 'เปลี่ยนเป็นรหัสลับของศูนย์';\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    const p = JSON.parse(e.postData.contents);\n    if (p.key !== SECRET) return out({ ok: false, error: 'รหัสลับไม่ถูกต้อง' });\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    let n = 0;\n    for (const name in p.sheets) {\n      const rows = p.sheets[name] || [];\n      if (!rows.length) continue;\n      const sh = ss.getSheetByName(name) || ss.insertSheet(name);\n      let head = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].filter(String) : [];\n      if (!head.length) head = ['id'];\n      rows.forEach(r => Object.keys(r).forEach(k => { if (head.indexOf(k) < 0) head.push(k); }));\n      sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#2f6b3a').setFontColor('#ffffff');\n      sh.setFrozenRows(1);\n      const last = sh.getLastRow();\n      const data = last > 1 ? sh.getRange(2, 1, last - 1, head.length).getValues() : [];\n      const at = {};\n      data.forEach((r, i) => { at[String(r[0])] = i; });\n      const add = [];\n      rows.forEach(r => {\n        const id = String(r.id);\n        if (id in at) {\n          const row = data[at[id]];\n          head.forEach((h, i) => { if (r[h] !== undefined) row[i] = r[h]; });\n        } else {\n          add.push(head.map(h => (r[h] === undefined ? '' : r[h])));\n        }\n        n++;\n      });\n      if (data.length) sh.getRange(2, 1, data.length, head.length).setValues(data);\n      if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setValues(add);\n    }\n    return out({ ok: true, rows: n });\n  } catch (err) {\n    return out({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction doGet() { return out({ ok: true, app: 'reborn' }); }\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
 /* ================= backup ================= */
 const bkMsg=t=>$('bkMsg').textContent=t;
 $('bkMake').addEventListener('click',()=>{$('bkTxt').value=JSON.stringify({app:'reborn',v:2,at:new Date().toISOString(),data:S});bkMsg('สร้างแล้ว กด "คัดลอก" แล้วนำไปวางในอีกเครื่อง')});

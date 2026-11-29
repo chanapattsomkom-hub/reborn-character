@@ -1,5 +1,5 @@
 /**
- * Reborn Character → Google Sheets
+ * Reborn Rehab Center → Google Sheets
  * วางโค้ดนี้ใน Apps Script ของ Google Sheets (ส่วนขยาย > Apps Script)
  * แล้วเปลี่ยนรหัสลับด้านล่างให้ตรงกับที่ใส่ในแอป
  */

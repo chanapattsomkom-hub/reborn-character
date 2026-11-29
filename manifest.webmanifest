@@ -1,7 +1,7 @@
 {
- "name": "Reborn Rehab Center · ตัวละครของฉัน",
+ "name": "Reborn Rehab Center",
  "short_name": "Reborn",
- "description": "ตัวละครฟื้นฟูกาย ใจ และอีหม่าน",
+ "description": "โพรไฟล์สมาชิก ฟื้นฟูกาย ใจ และอีหม่าน",
  "lang": "th",
  "start_url": "./",
  "scope": "./",

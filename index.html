@@ -852,7 +852,8 @@ $('mDel').addEventListener('click',()=>{const b=$('mDel');if(M.list.length<2)ret
   try{localStorage.removeItem(KEY)}catch(e){}M.list=M.list.filter(x=>x.id!==ME.id);M.active=M.list[0].id;saveM();location.reload()});
 
 /* ================= Google Sheets sync ================= */
-M.sheet=M.sheet||{url:'',key:'',auto:true};
+const DEF_SHEET={url:'https://script.google.com/macros/s/AKfycbwZUHWOYxMEbqi96BhNvOWwX7PFqZ2W8ZB7KzYLwFczoL32-3mtn_QPF9pVabyQebw/exec',key:'rb-7J8nr57n66s1y_thJsoopthf'};
+M.sheet=Object.assign({url:'',key:'',auto:true},M.sheet||{});if(!M.sheet.url&&DEF_SHEET.url){M.sheet.url=DEF_SHEET.url;M.sheet.key=DEF_SHEET.key;M.sheet.auto=true;saveM()}
 function payloadFor(S2,mem){const keep=S;S=S2;try{
   const base={รหัสสมาชิก:mem.code,ชื่อ:S.name};const tt=titleName();
   const out={'สมาชิก':[{id:mem.id,...base,ฉายา:tt,เลเวล:lvOf(S.xp),EXP:S.xp,วันปลอดสารเสพติด:cleanDays()??'',วันปลอดบุหรี่:smDays()??'',อัปเดตล่าสุด:new Date().toLocaleString('th-TH')}],
@@ -892,7 +893,7 @@ $('bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse($('bkTxt').valu
   try{localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){bkMsg('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์อาจเต็ม')}});
 document.querySelectorAll('label.btn[for=bkIn]').forEach(l=>l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('bkIn').click()}}));
 
-settle();save();renderMembers();showPhoto();loadDraft();renderTables();render();renderMine();renderSmoke();
+settle();save();renderMembers();setTimeout(()=>{if(M.sheet.url&&M.sheet.auto&&navigator.onLine!==false&&Date.now()-(M.sheet.last||0)>3*3600e3)syncNow(true)},5000);showPhoto();loadDraft();renderTables();render();renderMine();renderSmoke();
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}setInterval(()=>{if($('cp-smoke').classList.contains('on'))renderSmoke()},60000);
 }
 </script>

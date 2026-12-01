@@ -15,6 +15,7 @@ function doPost(e) {
       case 'vstart': return out(vStart(p));
       case 'vpart': return out(vPart(p));
       case 'summarize': return out(summarize(p));
+      case 'getsum': return out(getSums(p));
       default: return out(syncSheets(p));
     }
   } catch (err) {
@@ -103,7 +104,25 @@ function vPart(p) {
   throw new Error('อัปโหลดส่วนที่ ' + p.i + ' ไม่สำเร็จ (' + c + ')');
 }
 
-/* ---------- AI summary with Gemini ---------- */
+/* ---------- summaries written by the Claude summary page ---------- */
+function getSums(p) {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName('วิดีโอ');
+  if (!sh || sh.getLastRow() < 2) return { ok: true, sums: {} };
+  const v = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues();
+  const h = v[0], c = n => h.indexOf(n), want = {};
+  (p.ids || []).forEach(id => { want[String(id)] = 1; });
+  const sums = {};
+  for (let i = 1; i < v.length; i++) {
+    const id = String(v[i][0]);
+    if (!want[id] || c('บทความสรุป') < 0 || !v[i][c('บทความสรุป')]) continue;
+    const g = n => (c(n) < 0 ? '' : String(v[i][c(n)] || ''));
+    sums[id] = { title: g('ชื่อบทความ'), article: g('บทความสรุป'), points: g('ประเด็นสำคัญ').split('\n').filter(String),
+      mood: g('อารมณ์โดยรวม'), followups: g('สิ่งที่ควรติดตาม').split('\n').filter(String), by: g('สรุปโดย') };
+  }
+  return { ok: true, sums: sums };
+}
+
+/* ---------- AI summary with Gemini (optional) ---------- */
 function summarize(p) {
   const key = prop('GEMINI_API_KEY');
   if (!key) return { ok: false, error: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY ใน Apps Script' };

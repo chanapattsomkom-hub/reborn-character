@@ -105,6 +105,26 @@ tr.cur td{background:#e9a82b30!important;position:relative;z-index:11}
 .xplog div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;background:#0004;border-radius:8px;padding:6px 8px}
 .xplog b{font:600 15px Kanit;text-align:right}.xplog .p{color:var(--ok)}.xplog .m{color:var(--bad)}.xplog span{color:var(--mute);font-size:12px}
 .lock{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+/* ===== date / view / months ===== */
+.datebar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px;padding:10px;background:#0004;border-radius:10px}
+.datebar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.datebar input{font:16px Sarabun;background:#12241a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;color-scheme:dark}
+.datebar button{min-height:44px}.datebar #dInfo{flex:1 1 200px;font-size:14px;color:var(--gold);align-self:center}
+.vtabs{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.vtabs button{min-height:36px;padding:4px 12px;font-size:14px;background:#0006;color:var(--ink);border:1px solid var(--line)}
+.vtabs button[aria-pressed=true]{background:var(--gold);color:#1c2410;border-color:var(--gold)}
+.vwl{font-size:13px;color:var(--mute);margin:0 0 10px}
+.mon td,.mon th{text-align:right;white-space:nowrap}.mon td:first-child,.mon th:first-child{text-align:left}
+/* ===== emotion wheel ===== */
+.wheelbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.wheel{width:100%;max-width:340px;aspect-ratio:1;margin:auto;display:block}
+.wheel path{cursor:pointer;stroke:#0e1a12;stroke-width:2;transition:opacity .2s}
+.wheel path:focus-visible{outline:none;stroke:#fff;stroke-width:3}
+.wheel text{pointer-events:none;font:500 13px Kanit;fill:#fff}
+.wheel .dim{opacity:.35}
+.empick{font:500 22px Kanit;margin:4px 0 10px}.empick small{font:14px Sarabun;color:var(--mute);display:block}
+.emtip{margin-top:10px;padding:10px 12px;border-left:3px solid var(--gold);background:#e9a82b14;border-radius:0 8px 8px 0;font-size:15px}
+@media(max-width:700px){.wheelbox{grid-template-columns:minmax(0,1fr)}}
 /* ===== CBT room ===== */
 .ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .ctabs button{min-height:42px;padding:6px 14px;font-size:15px;background:#0006;color:var(--ink);border:1px solid var(--line)}
@@ -218,6 +238,8 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
       <div class="pbtn"><label class="btn" for="photo" tabindex="0" id="photoBtn">ใส่รูป</label><input type="file" id="photo" accept="image/*"><button type="button" class="btn ghost" id="rename">เปลี่ยนชื่อ</button></div>
     </div>
     <div class="mid">
+      <div class="vtabs" id="vtabs"><button type="button" data-v="day">วันที่เลือก</button><button type="button" data-v="month">รายเดือน</button><button type="button" data-v="all">สะสมทั้งหมด</button></div>
+      <p class="vwl" id="vwLbl"></p>
       <div class="head"><div class="emb" id="emb"></div><div><b id="cls"></b><div class="chips"><span id="ovr"></span><span id="stk"></span></div><div class="stars" id="stars"></div></div></div>
       <div class="rows" id="rows"></div>
       <div class="sets" id="sets"></div>
@@ -229,6 +251,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
   <section class="win" id="checkin">
     <div class="bar"><h2>บันทึกประจำวัน</h2><span id="dateLbl"></span></div>
     <div class="ck">
+      <div class="datebar"><button type="button" class="ghost" id="dPrev" aria-label="วันก่อนหน้า">◀</button><label>วันที่<input type="date" id="dDate"></label><label>เวลา<input type="time" id="dTime"></label><button type="button" class="ghost" id="dNext" aria-label="วันถัดไป">▶</button><button type="button" class="ghost" id="dToday">วันนี้</button><span id="dInfo"></span></div>
       <p style="margin:0 0 12px;color:var(--mute)">แตะรายการที่รู้สึกวันนี้ แล้วเลือกคะแนน 1–10 จากหน้าต่างที่เด้งขึ้นมา (1 = น้อยมาก, 10 = มากที่สุด) รายการที่มีป้าย <span class="neg">ยิ่งมากยิ่งแย่</span> ระบบจะกลับคะแนนให้อัตโนมัติ</p>
       <div class="tables" id="tables"></div>
       <div class="add">
@@ -275,6 +298,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
     <div class="ck">
       <div class="ctabs" role="tablist">
         <button type="button" role="tab" data-t="sos" aria-selected="true">อยากตอนนี้</button>
+        <button type="button" role="tab" data-t="wheel">กงล้ออารมณ์</button>
         <button type="button" role="tab" data-t="crave">บันทึกความอยาก</button>
         <button type="button" role="tab" data-t="thought">บันทึกความคิด</button>
         <button type="button" role="tab" data-t="plan">แผนป้องกันการกลับไปใช้</button>
@@ -295,6 +319,23 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
           </div>
         </div>
         <div class="mine" id="mine"></div>
+      </div>
+
+      <div class="cp" id="cp-wheel">
+        <p style="margin:0 0 12px;color:var(--mute)">การเรียกชื่ออารมณ์ให้ถูกช่วยให้อารมณ์เบาลงและรับมือได้ดีขึ้น แตะอารมณ์หลักที่วงใน แล้วเลือกคำที่ตรงกับใจที่สุดที่วงนอก</p>
+        <div class="wheelbox">
+          <svg class="wheel" id="wheel" viewBox="0 0 340 340" role="group" aria-label="กงล้ออารมณ์"></svg>
+          <div>
+            <div class="empick" id="emPick">ยังไม่ได้เลือกอารมณ์<small>เริ่มจากแตะอารมณ์หลักที่วงใน</small></div>
+            <div class="fl"><b>อารมณ์นี้แรงแค่ไหน</b><div class="popb nr" data-nr="em_lv" data-neg="1"></div></div>
+            <div class="fl" style="margin-top:12px"><b>รู้สึกในร่างกายตรงไหน</b><div class="chips2" data-chips="em_body"></div></div>
+            <label class="fl" style="margin-top:12px"><b>เกิดจากอะไร</b><input type="text" id="em_why" maxlength="120" placeholder="เช่น ทะเลาะกับเพื่อนร่วมห้อง"></label>
+            <label class="fl" style="margin-top:12px"><b>ตอนนี้ฉันต้องการอะไร</b><input type="text" id="em_need" maxlength="120" placeholder="เช่น อยากให้มีคนฟัง อยากพัก"></label>
+            <p class="err" id="emErr"></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="emSave">บันทึกอารมณ์</button><button type="button" class="ghost" id="emTh">เขียนบันทึกความคิดต่อ</button></div>
+            <div class="emtip" id="emTip" hidden></div>
+          </div>
+        </div>
       </div>
 
       <div class="cp" id="cp-crave">
@@ -393,6 +434,8 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
       <div class="scroll"><table class="heat" id="heat"></table></div>
     </div>
     <div style="padding:0 14px 14px">
+      <h3 style="margin-top:6px">สรุปรายเดือน</h3>
+      <div class="scroll" style="margin-top:8px"><table class="heat mon" id="monTbl"></table></div>
       <p class="note" id="sampleNote">ข้อมูล 6 วันก่อนหน้าเป็นตัวอย่าง จะถูกลบเมื่อคุณบันทึกวันแรก</p>
       <details class="set" id="sheet"><summary>เชื่อมต่อ Google Sheets (ฐานข้อมูลของศูนย์)</summary>
         <p class="note" style="margin-top:4px">ส่งข้อมูลทุกส่วนเข้า Google Sheets แยกแท็บ: สมาชิก บันทึกประจำวัน EXP ความอยากสารเสพติด บันทึกความคิด บุหรี่ เปิดเป็น Excel (.xlsx) ได้จาก Google Sheets</p>
@@ -503,10 +546,11 @@ function advice(e){
 const CLASSES=[[85,'ผู้ฟื้นฟูเต็มกำลัง','flame'],[70,'ผู้ก้าวหน้าอย่างมั่นคง','star'],[55,'ผู้ประคองตัวได้ดี','leaf'],[40,'ผู้ต้องการกำลังใจ','moon'],[0,'ผู้ต้องการการดูแลใกล้ชิด','shield']];
 function render(){
   checkTitles();
-  const tk=dayKey(0),e=S.log[tk]||S.log[keys().at(-1)],s=score(e)||{hp:null,mp:null,en:null,im:null},st=streak(),L=last7().filter(d=>d.s);
+  const tk=dayKey(0),VE=viewEntry(),e=VE.e,s=score(e)||{hp:null,mp:null,en:null,im:null},st=streak(),L=last7().filter(d=>d.s);
+  $('vwLbl').textContent=VE.lbl;document.querySelectorAll('#vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   $('nm').textContent=S.name;{const lv=lvOf(S.xp),a=S.xp-lvNeed(lv),b=lvNeed(lv+1)-lvNeed(lv);$('lv').textContent=lv;$('xp').textContent=`EXP ${a}/${b} (รวม ${S.xp})`;$('xpb').style.width=Math.min(100,a/b*100)+'%';$('ttl').textContent=titleName()?'« '+titleName()+' »':'';$('ttl').hidden=!titleName()}
   const vals=[s.hp,s.mp,s.en,s.im].filter(v=>v!==null),ov=vals.length?Math.round(mean(vals)):null,cl=CLASSES.find(c=>(ov??50)>=c[0]);
-  $('cls').textContent=ov===null?'สถานะวันนี้: รอการบันทึก':'สถานะวันนี้: '+cl[1];$('emb').innerHTML=ico(cl[2],'#e9a82b');
+  {const pre=view==='day'?(selD===tk?'สถานะวันนี้: ':'สถานะวันที่เลือก: '):view==='month'?'สถานะรายเดือน: ':'สถานะสะสม: ';$('cls').textContent=pre+(ov===null?'รอการบันทึก':cl[1])}$('emb').innerHTML=ico(cl[2],'#e9a82b');
   $('ovr').textContent='ค่ารวม '+(ov??'–')+'/100';$('stk').textContent=st?`ต่อเนื่อง ${st} วัน`:'เริ่มบันทึกวันแรก';
   const nst=ov===null?0:clamp(Math.round(ov/20),1,5);$('stars').textContent='★'.repeat(nst)+'☆'.repeat(5-nst);
   const row=(icon,col,label,v,av,unit='')=>{const d=v!==null&&av!==null?Math.round(v-av):null;return`<div>${ico(icon,col)}<span>${label}</span><span class="v">${v===null?'–':v+unit}${av===null?'':`<small>เฉลี่ย 7 วัน ${Math.round(av)}${d?` <u class="${d<0?'dn':''}">${d>0?'+':''}${d}</u>`:''}</small>`}</span></div>`};
@@ -521,7 +565,7 @@ function render(){
   $('arts').innerHTML=cats.map(([n,ic,ids])=>{const sc=e?e.sc:{},v=avgOf(sc,ids),cnt=ids.filter(id=>sc[id]).length,ns=v===null?0:clamp(Math.round(v/20),1,5);
     return`<div class="art"><div class="t">${ico(ic,'#f3f6f1')}<small>${cnt}/${ids.length}</small><b>${v===null?'–':v+'%'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>${esc(n)}</h3><div class="sub">${ids.slice(0,10).map(id=>{const it=byId(id);if(!it)return'';const x=sc[id];return`<span class="${x?'':'off'} ${it.neg?'n':''}">${esc(it.s||it.n)}<b>${x?x+'/10':'–'}</b></span>`}).join('')}</div></div></div>`}).join('');
   $('week').innerHTML=last7().map((d,i)=>`<i class="${d.e&&!d.e.sample?'on':''}" title="${d.k}">${i===6?'นี้':new Date(d.k).toLocaleDateString('th-TH',{weekday:'narrow'})}</i>`).join('');
-  $('msg').textContent=advice(S.log[tk]);
+  $('msg').textContent=(view==='day'?'':view==='month'?'ภาพรวมเดือนนี้ · ':'ภาพรวมสะสม · ')+advice(e);renderMonths();
   $('dateLbl').textContent=today.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('sampleNote').style.display=S.sample?'':'none';
   const W=last7(),x=i=>i*50,y=v=>96-v*.92;
@@ -563,7 +607,32 @@ $('rename').addEventListener('click',()=>{const b=$('nm');if(b.isContentEditable
 
 /* ---------- check-in table ---------- */
 let draft={};
-function loadDraft(){const e=S.log[dayKey(0)];draft=e?{...e.sc}:{};$('note').value=e?.note||''}
+let selD=dayKey(0),view='day';
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fmtD=d=>new Date(d+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+const fmtM=m=>new Date(m+'-01T00:00').toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+const realKeys=()=>Object.keys(S.log).filter(k=>!S.log[k].sample).sort();
+function aggEntry(ks){if(!ks.length)return null;const sum={},cnt={};ks.forEach(k=>{for(const[id,v]of Object.entries(S.log[k].sc||{})){sum[id]=(sum[id]||0)+v;cnt[id]=(cnt[id]||0)+1}});const sc={};for(const id in sum)sc[id]=Math.round(sum[id]/cnt[id]*10)/10;return{sc,note:'',agg:ks.length}}
+function viewEntry(){let all=realKeys();if(!all.length)all=Object.keys(S.log).sort();
+  if(view==='day'){const e=S.log[selD]||null;return{e,lbl:'วันที่ '+fmtD(selD)+(e&&e.tm?' · '+e.tm+' น.':'')+(e?'':' · ยังไม่ได้บันทึก (ค่าตั้งต้น)')}}
+  if(view==='month'){const m=selD.slice(0,7),ks=all.filter(k=>k.startsWith(m));return{e:aggEntry(ks),lbl:`${fmtM(m)} · เฉลี่ยจาก ${ks.length} วันที่บันทึก`}}
+  return{e:aggEntry(all),lbl:all.length?`สะสมตั้งแต่ ${fmtD(all[0])} ถึง ${fmtD(all.at(-1))} · เฉลี่ยจาก ${all.length} วันที่บันทึก`:'ยังไม่มีข้อมูล'}}
+function loadDraft(){const e=S.log[selD];draft=e?{...e.sc}:{};$('note').value=e?.note||'';$('dDate').value=selD;$('dDate').max=dayKey(0);$('dTime').value=e?.tm||nowHM();
+  $('dNext').disabled=selD>=dayKey(0);$('dInfo').textContent=e?`มีบันทึกของวันนี้แล้ว${e.tm?' เวลา '+e.tm+' น.':''} · แก้ไขแล้วกดบันทึกได้`:(selD===dayKey(0)?'วันใหม่ เริ่มจากค่าตั้งต้น':'ยังไม่มีบันทึก (บันทึกย้อนหลัง)');
+  $('saveBtn').textContent=selD===dayKey(0)?'บันทึกวันนี้ (+EXP)':'บันทึกวันที่ '+fmtD(selD)}
+function setDay(d){if(!d)return;if(d>dayKey(0))d=dayKey(0);selD=d;view='day';loadDraft();renderTables();render()}
+const shiftDay=(k,n)=>{const[y,m,dd]=k.split('-').map(Number),t=new Date(y,m-1,dd+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+$('dDate').addEventListener('change',e=>setDay(e.target.value));
+$('dPrev').addEventListener('click',()=>setDay(shiftDay(selD,-1)));$('dNext').addEventListener('click',()=>setDay(shiftDay(selD,1)));$('dToday').addEventListener('click',()=>setDay(dayKey(0)));
+$('vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;render()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const d=new Date();if(new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)!==dayKey(0))location.reload()}});
+function renderMonths(){const ks=realKeys();if(!ks.length){$('monTbl').innerHTML='<tr><td>ยังไม่มีข้อมูล เริ่มบันทึกประจำวันแล้วสรุปรายเดือนจะขึ้นที่นี่</td></tr>';return}
+  const ms=[...new Set(ks.map(k=>k.slice(0,7)))].sort().reverse();
+  $('monTbl').innerHTML=`<thead><tr><th>เดือน</th><th>วันที่บันทึก</th><th>กาย</th><th>ใจ</th><th>อีหม่าน</th><th>พลังงาน</th><th>EXP</th><th>บุหรี่ (มวน)</th><th>ผ่านความอยาก</th></tr></thead><tbody>${ms.map(m=>{const r=monthStat(m);return`<tr><td>${fmtM(m)}</td><td>${r.days}</td><td>${r.hp??'–'}</td><td>${r.mp??'–'}</td><td>${r.im??'–'}</td><td>${r.en??'–'}</td><td style="color:${r.xp>=0?'var(--ok)':'var(--bad)'}">${r.xp>0?'+':''}${r.xp}</td><td>${r.smk}</td><td>${r.cr}</td></tr>`}).join('')}</tbody>`}
+function monthStat(m){const ks=realKeys().filter(k=>k.startsWith(m)),sc=ks.map(k=>score(S.log[k])),av=f=>{const v=sc.map(f).filter(x=>x!==null);return v.length?Math.round(mean(v)):null};
+  let smk=0;for(const[d,v]of Object.entries(S.smk.days))if(d.startsWith(m))smk+=v.p.length+v.l.length;
+  const cr=S.rec.crave.filter(c=>c.d.startsWith(m));
+  return{days:ks.length,hp:av(x=>x.hp),mp:av(x=>x.mp),im:av(x=>x.im),en:av(x=>x.en),xp:S.xpLog.filter(x=>x.d.startsWith(m)).reduce((a,x)=>a+x.a,0),smk,cr:cr.length?cr.filter(c=>c.out==='ok').length+'/'+cr.length:'–'}}
 function renderTables(){
   $('tables').innerHTML=GROUPS.map(([g,t,c])=>`<div><h3 style="color:${c};margin-bottom:6px">${t}</h3><table><thead><tr><th style="text-align:center">✓</th><th>ความรู้สึก</th><th style="text-align:center">คะแนน</th></tr></thead><tbody>${items().filter(i=>i.g===g).map(it=>{const v=draft[it.id];return`<tr class="${v?'on':''}" data-id="${esc(it.id)}"><td class="c"><input type="checkbox" aria-label="${esc(it.n)}" ${v?'checked':''}></td><td>${esc(it.n)}${it.neg?'<span class="neg">ยิ่งมากยิ่งแย่</span>':''}${it.custom?` <button class="del" type="button" aria-label="ลบ ${esc(it.n)}">×</button>`:''}</td><td class="s"><button type="button" class="sbtn ${v?'has':''}" aria-label="ให้คะแนน ${esc(it.n)}">${v||'แตะ'}</button></td></tr>`}).join('')}</tbody></table></div>`).join('');
   updateLive();
@@ -602,10 +671,10 @@ $('addBtn').addEventListener('click',()=>{
 $('saveBtn').addEventListener('click',()=>{
   if(!Object.keys(draft).length){$('err').textContent='ให้คะแนนอย่างน้อย 1 รายการก่อนบันทึก';return}
   if(S.sample){for(const k in S.log)if(S.log[k].sample)delete S.log[k];S.sample=false}
-  const first=!S.log[dayKey(0)];
-  S.log[dayKey(0)]={sc:{...draft},note:$('note').value.slice(0,120)};
-  if(first){addXP(20,'บันทึกประจำวัน');const st2=streak();if(st2>1)addXP(Math.min(st2-1,7)*5,`โบนัสบันทึกต่อเนื่อง ${st2} วัน`)}
-  $('err').textContent='';save();render();toast(first?'อัปเดตโพรไฟล์แล้ว! ได้รับ EXP':'แก้ไขบันทึกวันนี้แล้ว');
+  const first=!S.log[selD],isToday=selD===dayKey(0);
+  S.log[selD]={sc:{...draft},note:$('note').value.slice(0,120),tm:$('dTime').value||nowHM()};
+  if(first){if(isToday){addXP(20,'บันทึกประจำวัน');const st2=streak();if(st2>1)addXP(Math.min(st2-1,7)*5,`โบนัสบันทึกต่อเนื่อง ${st2} วัน`)}else addXP(10,'บันทึกย้อนหลัง','auto',selD)}
+  $('err').textContent='';view='all';save();loadDraft();render();toast((first?'บันทึกแล้ว! ':'แก้ไขบันทึกแล้ว · ')+'อัปเดตสถานะสะสมตั้งแต่วันแรกถึงวันนี้');
   document.querySelector('.sc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 });
 $('clearDay').addEventListener('click',()=>{draft={};renderTables()});
@@ -640,7 +709,7 @@ cbt.addEventListener('click',e=>{
   if(b.classList.contains('chip')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(b.closest('#halt'))$('haltTip').textContent=[...$('halt').querySelectorAll('[aria-pressed=true]')].map(x=>HALT[x.dataset.v]).join(' · ');return}
   if(b.dataset.t)openTab(b.dataset.t);
 });
-function openTab(t){cbt.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));cbt.querySelectorAll('.cp').forEach(p=>p.classList.toggle('on',p.id==='cp-'+t));if(t==='logs')renderLogs();if(t==='smoke')renderSmoke();if(t==='sos')renderMine()}
+function openTab(t){cbt.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));cbt.querySelectorAll('.cp').forEach(p=>p.classList.toggle('on',p.id==='cp-'+t));if(t==='logs')renderLogs();if(t==='wheel')renderWheel();if(t==='smoke')renderSmoke();if(t==='sos')renderMine()}
 const nv=n=>{const x=cbt.querySelector(`[data-nr="${n}"] .sel`);return x?+x.dataset.v:null};
 const mv=n=>[...cbt.querySelectorAll(`[data-chips="${n}"] [aria-pressed=true]`)].map(x=>x.dataset.v);
 const sv=n=>{const x=cbt.querySelector(`[data-single="${n}"] [aria-pressed=true]`);return x?x.dataset.v:null};
@@ -666,6 +735,37 @@ $('thSave').addEventListener('click',()=>{
   showRes('thMsg',`<b>บันทึกแล้ว (+15 XP)</b><br>${d>0?`ความเข้มของอารมณ์ลดลงจาก ${e.b4} เหลือ ${e.af}`:d===0?'อารมณ์ยังเท่าเดิม ไม่เป็นไร การฝึกบ่อย ๆ จะช่วยได้มากขึ้น':''}${e.traps.length?`<br>กับดักที่คุณจับได้: ${esc(e.traps.join(', '))}`:''}<br>ความคิดใหม่ของคุณ: “${esc(e.alt)}”`);
 });
 
+/* ---------- emotion wheel ---------- */
+S.rec.emo=S.rec.emo||[];
+const WHEEL=[
+ ['สุข','#d99a1e',['ดีใจ','ตื่นเต้น','มีความหวัง','สนุก','ขอบคุณ','รักและผูกพัน'],'จดไว้ว่าอะไรทำให้รู้สึกแบบนี้ แล้วหาทางทำซ้ำในวันต่อไป'],
+ ['สงบ','#3f8f5a',['ผ่อนคลาย','พอใจ','ปลอดภัย','ไว้วางใจ','อบอุ่นใจ','มีสมาธิ'],'ความสงบคือทรัพยากรของการฟื้นฟู สังเกตว่าทำอะไรอยู่ตอนนี้ แล้วเก็บไว้ใช้ตอนวันที่ยาก'],
+ ['มีพลัง','#b9772a',['มั่นใจ','ภูมิใจ','มีคุณค่า','มุ่งมั่น','เข้มแข็ง','ได้รับการยอมรับ'],'ใช้พลังนี้ทำสิ่งที่ตั้งใจไว้หนึ่งอย่าง หรือช่วยเพื่อนสมาชิกสักคน'],
+ ['เศร้า','#4a78c9',['เหงา','ผิดหวัง','รู้สึกผิด','ละอาย','เบื่อหน่าย','หมดหวัง'],'อย่าอยู่กับมันคนเดียว เล่าให้คนที่ไว้ใจหรือพี่เลี้ยงฟัง และทำกิจกรรมเล็ก ๆ ที่เคยชอบ'],
+ ['โกรธ','#c94a3f',['หงุดหงิด','ขุ่นเคือง','อิจฉา','ถูกทำร้าย','ถูกเอาเปรียบ','ไม่ยุติธรรม'],'หยุดก่อน 10 วินาที หายใจช้า ๆ แล้วออกจากสถานการณ์ คุยตอนใจเย็นลงแล้ว'],
+ ['กลัว','#7d64b8',['กังวล','สับสน','ไม่มั่นคง','ถูกปฏิเสธ','ท่วมท้น','กระวนกระวาย'],'แยกให้ออกว่าอะไรควบคุมได้และอะไรควบคุมไม่ได้ แล้วจัดการทีละเรื่อง']];
+const BODY=['หน้าอกแน่น','หายใจเร็ว','ใจสั่น','ท้องปั่นป่วน','ตัวร้อน','เกร็งไหล่ / คอ','ปวดหัว','อ่อนล้า','มือสั่น','ไม่รู้สึกอะไรชัด'];
+document.querySelector('[data-chips=em_body]').innerHTML=chipsH(BODY);
+let emCore=null,emSub=null;
+function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.sin(a),cy-r*Math.cos(a)],[x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0),l=a1-a0>Math.PI?1:0;return`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`}
+function renderWheel(){const C=170,T=2*Math.PI,n=WHEEL.length;let h='';
+  WHEEL.forEach(([nm,col],i)=>{const a0=i*T/n,a1=(i+1)*T/n,am=(a0+a1)/2,r=70;h+=`<path d="${arc(C,C,28,105,a0,a1)}" fill="${col}" class="${emCore!==null&&emCore!==i?'dim':''}" data-c="${i}" tabindex="0" role="button" aria-label="${nm}"></path><text x="${C+r*Math.sin(am)}" y="${C-r*Math.cos(am)+5}" text-anchor="middle" style="font-size:15px">${nm}</text>`});
+  if(emCore!==null){const[,col,subs]=WHEEL[emCore];subs.forEach((sb,j)=>{const a0=j*T/6,a1=(j+1)*T/6,am=(a0+a1)/2,r=137;h+=`<path d="${arc(C,C,109,166,a0,a1)}" fill="${col}" style="opacity:${emSub===sb?1:.72}" data-s="${esc(sb)}" tabindex="0" role="button" aria-label="${esc(sb)}"></path><text x="${C+r*Math.sin(am)}" y="${C-r*Math.cos(am)+5}" text-anchor="middle" style="${emSub===sb?'font-weight:600;font-size:14px':''}">${esc(sb)}</text>`})}
+  else h+=`<circle cx="${C}" cy="${C}" r="137" fill="none" stroke="#ffffff22" stroke-width="56" stroke-dasharray="4 6"></circle><text x="${C}" y="${C-150}" text-anchor="middle" style="fill:#b3c4b1;font-size:12px">แตะอารมณ์หลักก่อน</text>`;
+  h+=`<circle cx="${C}" cy="${C}" r="26" fill="#0e1a12"></circle><text x="${C}" y="${C+5}" text-anchor="middle" style="fill:#e9a82b;font-size:12px">${emCore===null?'ใจฉัน':WHEEL[emCore][0]}</text>`;
+  $('wheel').innerHTML=h;
+  $('emPick').innerHTML=emCore===null?'ยังไม่ได้เลือกอารมณ์<small>เริ่มจากแตะอารมณ์หลักที่วงใน</small>':emSub?`ตอนนี้ฉันรู้สึก <span style="color:${WHEEL[emCore][1]}">${esc(emSub)}</span><small>หมวด${WHEEL[emCore][0]}</small>`:`หมวด${WHEEL[emCore][0]}<small>เลือกคำที่ตรงที่สุดที่วงนอก</small>`}
+const pickWheel=t=>{if(t.dataset.c!==undefined){emCore=+t.dataset.c;emSub=null;renderWheel()}else if(t.dataset.s){emSub=t.dataset.s;renderWheel()}};
+$('wheel').addEventListener('click',e=>{const t=e.target.closest('path');if(t)pickWheel(t)});
+$('wheel').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('path')){e.preventDefault();pickWheel(e.target.closest('path'))}});
+$('emSave').addEventListener('click',()=>{const lv=nv('em_lv');if(emCore===null||!emSub){$('emErr').textContent='เลือกอารมณ์จากกงล้อก่อน (วงใน แล้ววงนอก)';return}if(!lv){$('emErr').textContent='เลือกระดับความแรงของอารมณ์';return}$('emErr').textContent='';
+  const[core,,,tip]=WHEEL[emCore],e={t:Date.now(),d:dayKey(0),core,sub:emSub,lv,body:mv('em_body'),why:$('em_why').value.trim(),need:$('em_need').value.trim()};
+  S.rec.emo.unshift(e);S.rec.emo=S.rec.emo.slice(0,400);const nToday=S.rec.emo.filter(x=>x.d===e.d).length;if(nToday<=3)addXP(5,'ระบุอารมณ์ด้วยกงล้ออารมณ์');save();render();
+  const neg=emCore>=3;$('emTip').hidden=false;$('emTip').innerHTML=`<b>บันทึกแล้ว: ${esc(emSub)} ${lv}/10${nToday<=3?' (+5 EXP)':''}</b><br>${tip}${neg&&lv>=7?'<br>อารมณ์ระดับนี้อาจกระตุ้นความอยาก ลองใช้แท็บ "อยากตอนนี้" หรือเขียนบันทึกความคิดต่อ':''}`;
+  $('emTh').dataset.why=e.why;$('emTh').dataset.sub=emSub;clearPanel('cp-wheel');emCore=null;emSub=null;renderWheel()});
+$('emTh').addEventListener('click',()=>{const b=$('emTh'),sub=b.dataset.sub||emSub||'',why=b.dataset.why||$('em_why').value.trim();openTab('thought');if(why)$('th_sit').value=why;if(sub&&!$('th_auto').value)$('th_auto').placeholder='ตอนรู้สึก'+sub+' ในหัวคิดว่าอะไร';$('th_sit').focus()});
+renderWheel();
+
 /* plan autosave */
 $('rc_start').max=dayKey(0);$('rc_start').value=S.rec.start||'';$('rc_sub').value=S.rec.sub||'';
 cbt.querySelectorAll('[data-p]').forEach(t=>t.value=S.rec.plan[t.dataset.p]||'');
@@ -690,14 +790,14 @@ function renderMine(){const P=S.rec.plan,st=recStats(),box=[];
 
 /* logs & insights */
 function renderLogs(){const st=recStats(),cd=cleanDays(),n=S.rec.crave.length;
-  $('ins').innerHTML=`<div><b>${cd??'–'}</b><span>วันปลอดสารต่อเนื่อง</span></div><div><b>${st.avg??'–'}</b><span>ความอยากเฉลี่ย 7 วัน</span></div><div><b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b><span>ผ่านความอยากได้ (7 วัน)</span></div><div><b>${esc(st.trig[0]?.[0]||'–')}</b><span>สิ่งกระตุ้นที่พบบ่อยที่สุด${st.trig[0]?` (${st.trig[0][1]} ครั้ง)`:''}</span></div><div><b>${esc(st.cope[0]?.[0]||'–')}</b><span>วิธีที่ได้ผลบ่อยที่สุด</span></div><div><b>${S.rec.thought.length}</b><span>บันทึกความคิด</span></div>`;
-  const all=S.rec.crave.map((c,i)=>({k:'c',i,t:c.t,c})).concat(S.rec.thought.map((c,i)=>({k:'t',i,t:c.t,c}))).sort((a,b)=>b.t-a.t).slice(0,30);
+  $('ins').innerHTML=`<div><b>${cd??'–'}</b><span>วันปลอดสารต่อเนื่อง</span></div><div><b>${st.avg??'–'}</b><span>ความอยากเฉลี่ย 7 วัน</span></div><div><b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b><span>ผ่านความอยากได้ (7 วัน)</span></div><div><b>${esc(st.trig[0]?.[0]||'–')}</b><span>สิ่งกระตุ้นที่พบบ่อยที่สุด${st.trig[0]?` (${st.trig[0][1]} ครั้ง)`:''}</span></div><div><b>${esc(st.cope[0]?.[0]||'–')}</b><span>วิธีที่ได้ผลบ่อยที่สุด</span></div><div><b>${S.rec.thought.length}</b><span>บันทึกความคิด</span></div><div><b>${(()=>{const c={};S.rec.emo.forEach(x=>c[x.sub]=(c[x.sub]||0)+1);const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?esc(t[0]):'–'})()}</b><span>อารมณ์ที่พบบ่อยที่สุด</span></div>`;
+  const all=S.rec.crave.map((c,i)=>({k:'c',i,t:c.t,c})).concat(S.rec.thought.map((c,i)=>({k:'t',i,t:c.t,c}))).concat(S.rec.emo.map((c,i)=>({k:'e',i,t:c.t,c}))).sort((a,b)=>b.t-a.t).slice(0,30);
   const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  $('logl').innerHTML=all.length?all.map(({k,i,c})=>k==='c'?`<article><header>ความอยาก ${c.lv}/10 <span class="${c.out==='ok'?'ok':'lp'}">${c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'}</span><span class="tag">${dt(c.t)}</span></header>${c.trig.length||c.other?`กระตุ้น: ${esc(c.trig.concat(c.other?[c.other]:[]).join(', '))}<br>`:''}${c.cope.length?`รับมือ: ${esc(c.cope.join(', '))}<br>`:''}${c.th?`ความคิด: “${esc(c.th)}”`:''}<button type="button" class="del" data-k="c" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`
+  $('logl').innerHTML=all.length?all.map(({k,i,c})=>k==='e'?`<article><header>อารมณ์: ${esc(c.sub)} ${c.lv}/10 <span class="tag">หมวด${esc(c.core)}</span><span class="tag">${dt(c.t)}</span></header>${c.why?`เกิดจาก: ${esc(c.why)}<br>`:''}${c.body.length?`ร่างกาย: ${esc(c.body.join(', '))}<br>`:''}${c.need?`ต้องการ: ${esc(c.need)}`:''}<button type="button" class="del" data-k="e" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`:k==='c'?`<article><header>ความอยาก ${c.lv}/10 <span class="${c.out==='ok'?'ok':'lp'}">${c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'}</span><span class="tag">${dt(c.t)}</span></header>${c.trig.length||c.other?`กระตุ้น: ${esc(c.trig.concat(c.other?[c.other]:[]).join(', '))}<br>`:''}${c.cope.length?`รับมือ: ${esc(c.cope.join(', '))}<br>`:''}${c.th?`ความคิด: “${esc(c.th)}”`:''}<button type="button" class="del" data-k="c" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`
     :`<article><header>บันทึกความคิด${c.b4&&c.af?` <span class="ok">อารมณ์ ${c.b4} → ${c.af}</span>`:''}<span class="tag">${dt(c.t)}</span></header>${c.sit?`สถานการณ์: ${esc(c.sit)}<br>`:''}ความคิดเดิม: “${esc(c.auto)}”<br>${c.traps.length?`กับดัก: ${esc(c.traps.join(', '))}<br>`:''}ความคิดใหม่: “${esc(c.alt)}”<button type="button" class="del" data-k="t" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`).join(''):'<p class="note">ยังไม่มีบันทึก เริ่มจากแท็บ "บันทึกความอยาก" หรือ "บันทึกความคิด"</p>';
 }
 $('logl').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent='ลบ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='×'}},2500);return}
-  (b.dataset.k==='c'?S.rec.crave:S.rec.thought).splice(+b.dataset.i,1);save();render();renderLogs()});
+  (b.dataset.k==='c'?S.rec.crave:b.dataset.k==='e'?S.rec.emo:S.rec.thought).splice(+b.dataset.i,1);save();render();renderLogs()});
 
 /* status card integration */
 function renderRec(){
@@ -778,7 +878,7 @@ function settle(){let d=S.settled;const today=dayKey(0);let g=0,ch=false;
     if(S.smk.quit&&d>=S.smk.quit){const v=S.smk.days[d];if(!v||!(v.p.length+v.l.length))addXP(5,'ปลอดบุหรี่ครบวัน','auto',d)}}
   if(ch){S.settled=d;save()}}
 const RULES=[['h','รายวัน'],['บันทึกประจำวัน (ครั้งแรกของวัน)',20],['โบนัสบันทึกต่อเนื่อง (ต่อวัน สูงสุด +35)',5],['คะแนนรวมของวัน 70 ขึ้นไป / 85 ขึ้นไป','+10 / +20'],['อีหม่านของวัน 70 ขึ้นไป',15],['ไม่ได้บันทึกประจำวัน',-10],
-  ['h','การฟื้นฟูจากสารเสพติด'],['ผ่านความอยากได้',10],['บันทึกความคิด (CBT)',15],['ปลอดสารเสพติดครบวัน',10],['พลาดไปใช้สารเสพติด',-30],['บันทึกตามความจริงเมื่อพลาด',10],
+  ['h','การฟื้นฟูจากสารเสพติด'],['ผ่านความอยากได้',10],['บันทึกความคิด (CBT)',15],['ระบุอารมณ์ด้วยกงล้ออารมณ์ (สูงสุด 3 ครั้งต่อวัน)',5],['บันทึกย้อนหลัง (วันที่ผ่านมา)',10],['ปลอดสารเสพติดครบวัน',10],['พลาดไปใช้สารเสพติด',-30],['บันทึกตามความจริงเมื่อพลาด',10],
   ['h','เลิกบุหรี่ (ซอง + ใบจาก)'],['ทนความอยากบุหรี่ได้ (สูงสุด 6 ครั้งต่อวัน)',5],['ปลอดบุหรี่ครบวัน',5],['สูบบุหรี่ (ต่อมวน)',-3],
   ['h','ประเมินโดยเจ้าหน้าที่'],['ตามรายการด้านขวา หรือกำหนดเอง','±']];
 const STAFF=[['เข้าร่วมกิจกรรมกลุ่มบำบัด',15],['ช่วยเหลือเพื่อนสมาชิก',10],['รับผิดชอบงานที่ได้รับมอบหมาย',10],['ปฏิบัติตามกฎของศูนย์ครบทั้งวัน',10],['พัฒนาการดีขึ้นชัดเจน',20],['ขาดกิจกรรมโดยไม่มีเหตุผล',-10],['ไม่ปฏิบัติตามกฎของศูนย์',-20],['ทะเลาะวิวาท / ใช้ความรุนแรง',-30],['พบการครอบครองสิ่งต้องห้าม',-50]];
@@ -798,6 +898,7 @@ const TITLES=[
  ['aware','ผู้รู้ทันความอยาก','บันทึกความอยาก 5 ครั้ง',()=>S.rec.crave.length>=5,'ทักษะรับมือ (CBT)'],
  ['surf','ผู้โต้คลื่นความอยาก','ใช้การโต้คลื่นความอยากแล้วผ่านได้ 5 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok'&&c.cope.includes('โต้คลื่นความอยาก')).length>=5,'ทักษะรับมือ (CBT)'],
  ['crave10','ผู้พิชิตความอยาก','ผ่านความอยากสารเสพติดได้ 10 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok').length>=10,'ทักษะรับมือ (CBT)'],
+ ['emo10','ผู้รู้จักใจตัวเอง','ใช้กงล้ออารมณ์ 10 ครั้ง',()=>(S.rec.emo||[]).length>=10,'ทักษะรับมือ (CBT)'],
  ['th10','ผู้ทบทวนความคิด','บันทึกความคิด 10 ครั้ง',()=>S.rec.thought.length>=10,'ทักษะรับมือ (CBT)'],
  ['log7','ผู้มีวินัย','บันทึกประจำวันต่อเนื่อง 7 วัน',()=>maxStreak()>=7,'วินัยและความรับผิดชอบ'],
  ['log30','ผู้มั่นคงในวินัย','บันทึกประจำวันต่อเนื่อง 30 วัน',()=>maxStreak()>=30,'วินัยและความรับผิดชอบ'],
@@ -857,7 +958,9 @@ M.sheet=Object.assign({url:'',key:'',auto:true},M.sheet||{});if(!M.sheet.url&&DE
 function payloadFor(S2,mem){const keep=S;S=S2;try{
   const base={รหัสสมาชิก:mem.code,ชื่อ:S.name};const tt=titleName();
   const out={'สมาชิก':[{id:mem.id,...base,ฉายา:tt,เลเวล:lvOf(S.xp),EXP:S.xp,วันปลอดสารเสพติด:cleanDays()??'',วันปลอดบุหรี่:smDays()??'',อัปเดตล่าสุด:new Date().toLocaleString('th-TH')}],
-   'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.id+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';return o}),
+   'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.id+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';o['เวลาบันทึก']=e.tm||'';return o}),
+   'สรุปรายเดือน':[...new Set(Object.keys(S.log).filter(k=>!S.log[k].sample).map(k=>k.slice(0,7)))].map(m=>{const r=monthStat(m);return{id:mem.id+'|'+m,...base,เดือน:m,วันที่บันทึก:r.days,สุขภาพกายเฉลี่ย:r.hp??'',พลังใจเฉลี่ย:r.mp??'',อีหม่านเฉลี่ย:r.im??'',พลังงานเฉลี่ย:r.en??'',EXPรวม:r.xp,บุหรี่รวม:r.smk,ผ่านความอยาก:r.cr}}),
+   'กงล้ออารมณ์':(S.rec.emo||[]).map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,อารมณ์หลัก:c.core,อารมณ์:c.sub,ความแรง:c.lv,ร่างกาย:c.body.join(', '),เกิดจาก:c.why,ความต้องการ:c.need})),
    'EXP':S.xpLog.map(x=>({id:mem.id+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
    'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
    'บันทึกความคิด':S.rec.thought.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,สถานการณ์:c.sit,ความคิดอัตโนมัติ:c.auto,อารมณ์:c.emo.join(', '),ความเข้มก่อน:c.b4??'',กับดักความคิด:c.traps.join(', '),หลักฐานสนับสนุน:c.pro,หลักฐานค้าน:c.con,ความคิดใหม่:c.alt,ความเข้มหลัง:c.af??''})),
@@ -870,7 +973,7 @@ async function postSheet(sheets){const body=JSON.stringify({key:M.sheet.key,shee
 async function syncNow(all){if(!M.sheet.url){shMsg('ยังไม่ได้ใส่ URL ของ Apps Script');return}shMsg('กำลังส่งข้อมูล…');
   try{let n=0,unk=false;const list=all?M.list:[ME];
     for(const mem of list){let S2;if(mem.id===ME.id)S2=S;else{try{S2=JSON.parse(localStorage.getItem('reborn-m-'+mem.id))}catch(e){}}if(!S2)continue;
-      S2.rec=S2.rec||{start:'',plan:{},crave:[],thought:[]};S2.smk=S2.smk||{quit:'',days:{}};S2.xpLog=S2.xpLog||[];S2.titles=S2.titles||{};S2.custom=S2.custom||[];
+      S2.rec=S2.rec||{start:'',plan:{},crave:[],thought:[]};S2.rec.emo=S2.rec.emo||[];S2.smk=S2.smk||{quit:'',days:{}};S2.xpLog=S2.xpLog||[];S2.titles=S2.titles||{};S2.custom=S2.custom||[];
       const r=await postSheet(payloadFor(S2,mem));if(r===null)unk=true;else n+=r}
     M.sheet.last=Date.now();saveM();shMsg(unk?'ส่งแล้ว (เบราว์เซอร์ยืนยันผลไม่ได้ ให้ตรวจในชีต)':`ส่งข้อมูลแล้ว ${n} แถว · ${new Date().toLocaleTimeString('th-TH')}`)}
   catch(e){shMsg('ส่งไม่สำเร็จ: '+(e.message||'ตรวจอินเทอร์เน็ตและ URL'))}}

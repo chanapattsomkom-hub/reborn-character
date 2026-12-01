@@ -514,6 +514,7 @@ const $=id=>document.getElementById(id);
 const MK='reborn-members';let M=null;try{M=JSON.parse(localStorage.getItem(MK))}catch(e){}
 if(!M||!M.list||!M.list.length){M={active:'m1',n:1,list:[{id:'m1',code:'RB-001',name:''}]};try{const old=localStorage.getItem('reborn-char-v2');if(old&&!localStorage.getItem('reborn-m-m1'))localStorage.setItem('reborn-m-m1',old);localStorage.setItem(MK,JSON.stringify(M))}catch(e){}}
 if(!M.list.some(x=>x.id===M.active))M.active=M.list[0].id;
+if(!M.dev){M.dev=Math.random().toString(36).slice(2,8);try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}}M.list.forEach(x=>{if(!x.uid)x.uid=M.dev+'-'+x.id});
 const saveM=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}};
 const ME=M.list.find(x=>x.id===M.active);
 const KEY='reborn-m-'+M.active;
@@ -1000,7 +1001,7 @@ $('mAdd').addEventListener('click',()=>openMF('add'));$('mEdit').addEventListene
 $('mOk').addEventListener('click',()=>{const n=$('mName').value.trim().slice(0,20),c=$('mCode').value.trim().slice(0,20);if(!n){toast('ใส่ชื่อสมาชิกก่อน');$('mName').focus();return}
   if(M.list.some(x=>x.code===c&&(mMode==='add'||x.id!==ME.id))){toast('รหัสสมาชิกนี้มีแล้ว');return}
   if(mMode==='edit'){ME.name=n;ME.code=c;S.name=n;saveM();save();$('mForm').hidden=true;renderMembers();render();return}
-  M.n=(M.n||M.list.length)+1;let id='m'+M.n;while(M.list.some(x=>x.id===id))id='m'+(++M.n);M.list.push({id,code:c,name:n});M.active=id;saveM();location.reload()});
+  M.n=(M.n||M.list.length)+1;let id='m'+M.n;while(M.list.some(x=>x.id===id))id='m'+(++M.n);M.list.push({id,uid:M.dev+'-'+id,code:c,name:n});M.active=id;saveM();location.reload()});
 $('mDel').addEventListener('click',()=>{const b=$('mDel');if(M.list.length<2)return;if(!b.dataset.c){b.dataset.c=1;b.textContent=`กดอีกครั้งเพื่อลบ ${S.name} และข้อมูลทั้งหมด`;setTimeout(()=>{delete b.dataset.c;b.textContent='ลบสมาชิกนี้'},4000);return}
   try{localStorage.removeItem(KEY)}catch(e){}M.list=M.list.filter(x=>x.id!==ME.id);M.active=M.list[0].id;saveM();location.reload()});
 
@@ -1009,15 +1010,15 @@ const DEF_SHEET={url:'https://script.google.com/macros/s/AKfycbwZUHWOYxMEbqi96Bh
 M.sheet=Object.assign({url:'',key:'',auto:true},M.sheet||{});if(!M.sheet.url&&DEF_SHEET.url){M.sheet.url=DEF_SHEET.url;M.sheet.key=DEF_SHEET.key;M.sheet.auto=true;saveM()}
 function payloadFor(S2,mem){const keep=S;S=S2;try{
   const base={รหัสสมาชิก:mem.code,ชื่อ:S.name};const tt=titleName();
-  const out={'สมาชิก':[{id:mem.id,...base,ฉายา:tt,เลเวล:lvOf(S.xp),EXP:S.xp,วันปลอดสารเสพติด:cleanDays()??'',วันปลอดบุหรี่:smDays()??'',อัปเดตล่าสุด:new Date().toLocaleString('th-TH')}],
-   'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.id+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';o['เวลาบันทึก']=e.tm||'';return o}),
-   'สรุปรายเดือน':[...new Set(Object.keys(S.log).filter(k=>!S.log[k].sample).map(k=>k.slice(0,7)))].map(m=>{const r=monthStat(m);return{id:mem.id+'|'+m,...base,เดือน:m,วันที่บันทึก:r.days,สุขภาพกายเฉลี่ย:r.hp??'',พลังใจเฉลี่ย:r.mp??'',อีหม่านเฉลี่ย:r.im??'',พลังงานเฉลี่ย:r.en??'',EXPรวม:r.xp,บุหรี่รวม:r.smk,ผ่านความอยาก:r.cr}}),
-   'วิดีโอ':(S.videos||[]).map(v=>Object.assign({id:mem.id+'|'+v.id,...base,วันที่:v.d,เวลา:v.tm,หัวข้อ:v.title,'ความยาว (นาที)':Math.round(v.dur/6)/10,ลิงก์วิดีโอ:v.url||'',สถานะ:({local:'เก็บในเครื่อง',uploading:'กำลังอัปโหลด',uploaded:'อัปโหลดแล้ว',summarizing:'กำลังสรุป',summarized:'สรุปแล้ว'})[v.status]||v.status},v.sum?{ชื่อบทความ:v.sum.title||'',บทความสรุป:v.sum.article||'',ประเด็นสำคัญ:(v.sum.points||[]).join('\n'),อารมณ์โดยรวม:v.sum.mood||'',สิ่งที่ควรติดตาม:(v.sum.followups||[]).join('\n'),ถอดความ:v.sum.transcript||''}:{})),
-   'กงล้ออารมณ์':(S.rec.emo||[]).map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,อารมณ์หลัก:c.core,อารมณ์:c.sub,ความแรง:c.lv,ร่างกาย:c.body.join(', '),เกิดจาก:c.why,ความต้องการ:c.need})),
-   'EXP':S.xpLog.map(x=>({id:mem.id+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
-   'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
-   'บันทึกความคิด':S.rec.thought.map(c=>({id:mem.id+'|'+c.t,...base,วันที่:c.d,สถานการณ์:c.sit,ความคิดอัตโนมัติ:c.auto,อารมณ์:c.emo.join(', '),ความเข้มก่อน:c.b4??'',กับดักความคิด:c.traps.join(', '),หลักฐานสนับสนุน:c.pro,หลักฐานค้าน:c.con,ความคิดใหม่:c.alt,ความเข้มหลัง:c.af??''})),
-   'บุหรี่':Object.entries(S.smk.days).map(([d,v])=>{const pv=S.smk.days[prevDay(d)],pt=pv?pv.p.length+pv.l.length:0,t=v.p.length+v.l.length;return{id:mem.id+'|'+d,...base,วันที่:d,บุหรี่ซอง:v.p.length,บุหรี่ใบจาก_ยาเส้น:v.l.length,รวม:t,เมื่อวาน:pt,เปลี่ยนแปลง:t-pt,เปลี่ยนแปลงเปอร์เซ็นต์:pt?Math.round((t-pt)/pt*100):'',ทนความอยากได้:v.res,อาการถอน:v.sym.join(', ')}})};
+  const out={'สมาชิก':[{id:mem.uid,...base,ฉายา:tt,เลเวล:lvOf(S.xp),EXP:S.xp,วันปลอดสารเสพติด:cleanDays()??'',วันปลอดบุหรี่:smDays()??'',อัปเดตล่าสุด:new Date().toLocaleString('th-TH')}],
+   'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.uid+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';o['เวลาบันทึก']=e.tm||'';return o}),
+   'สรุปรายเดือน':[...new Set(Object.keys(S.log).filter(k=>!S.log[k].sample).map(k=>k.slice(0,7)))].map(m=>{const r=monthStat(m);return{id:mem.uid+'|'+m,...base,เดือน:m,วันที่บันทึก:r.days,สุขภาพกายเฉลี่ย:r.hp??'',พลังใจเฉลี่ย:r.mp??'',อีหม่านเฉลี่ย:r.im??'',พลังงานเฉลี่ย:r.en??'',EXPรวม:r.xp,บุหรี่รวม:r.smk,ผ่านความอยาก:r.cr}}),
+   'วิดีโอ':(S.videos||[]).map(v=>Object.assign({id:mem.uid+'|'+v.id,...base,วันที่:v.d,เวลา:v.tm,หัวข้อ:v.title,'ความยาว (นาที)':Math.round(v.dur/6)/10,ลิงก์วิดีโอ:v.url||'',สถานะ:({local:'เก็บในเครื่อง',uploading:'กำลังอัปโหลด',uploaded:'อัปโหลดแล้ว',summarizing:'กำลังสรุป',summarized:'สรุปแล้ว'})[v.status]||v.status},v.sum?{ชื่อบทความ:v.sum.title||'',บทความสรุป:v.sum.article||'',ประเด็นสำคัญ:(v.sum.points||[]).join('\n'),อารมณ์โดยรวม:v.sum.mood||'',สิ่งที่ควรติดตาม:(v.sum.followups||[]).join('\n'),ถอดความ:v.sum.transcript||''}:{})),
+   'กงล้ออารมณ์':(S.rec.emo||[]).map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,อารมณ์หลัก:c.core,อารมณ์:c.sub,ความแรง:c.lv,ร่างกาย:c.body.join(', '),เกิดจาก:c.why,ความต้องการ:c.need})),
+   'EXP':S.xpLog.map(x=>({id:mem.uid+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
+   'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
+   'บันทึกความคิด':S.rec.thought.map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,สถานการณ์:c.sit,ความคิดอัตโนมัติ:c.auto,อารมณ์:c.emo.join(', '),ความเข้มก่อน:c.b4??'',กับดักความคิด:c.traps.join(', '),หลักฐานสนับสนุน:c.pro,หลักฐานค้าน:c.con,ความคิดใหม่:c.alt,ความเข้มหลัง:c.af??''})),
+   'บุหรี่':Object.entries(S.smk.days).map(([d,v])=>{const pv=S.smk.days[prevDay(d)],pt=pv?pv.p.length+pv.l.length:0,t=v.p.length+v.l.length;return{id:mem.uid+'|'+d,...base,วันที่:d,บุหรี่ซอง:v.p.length,บุหรี่ใบจาก_ยาเส้น:v.l.length,รวม:t,เมื่อวาน:pt,เปลี่ยนแปลง:t-pt,เปลี่ยนแปลงเปอร์เซ็นต์:pt?Math.round((t-pt)/pt*100):'',ทนความอยากได้:v.res,อาการถอน:v.sym.join(', ')}})};
   return out}finally{S=keep}}
 const shMsg=t=>{const e=$('shMsg');if(e)e.textContent=t};
 async function postSheet(sheets){const body=JSON.stringify({key:M.sheet.key,sheets});
@@ -1075,7 +1076,7 @@ $('vKeep').addEventListener('click',async()=>{const blob=recBlob;if(!blob)return
 const postJ=async o=>{const r=await fetch(M.sheet.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({key:M.sheet.key},o))});return r.json()};
 const b64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]||'');f.onerror=()=>rej(f.error);f.readAsDataURL(b)});
 const vProg={};
-function vRow(v){return{id:ME.id+'|'+v.id,รหัสสมาชิก:ME.code,ชื่อ:S.name,วันที่:v.d,เวลา:v.tm,หัวข้อ:v.title,'ความยาว (นาที)':Math.round(v.dur/6)/10,ลิงก์วิดีโอ:v.url||'',สถานะ:{local:'เก็บในเครื่อง',uploading:'กำลังอัปโหลด',uploaded:'อัปโหลดแล้ว',summarizing:'กำลังสรุป',summarized:'สรุปแล้ว'}[v.status]||v.status}}
+function vRow(v){return{id:ME.uid+'|'+v.id,รหัสสมาชิก:ME.code,ชื่อ:S.name,วันที่:v.d,เวลา:v.tm,หัวข้อ:v.title,'ความยาว (นาที)':Math.round(v.dur/6)/10,ลิงก์วิดีโอ:v.url||'',สถานะ:{local:'เก็บในเครื่อง',uploading:'กำลังอัปโหลด',uploaded:'อัปโหลดแล้ว',summarizing:'กำลังสรุป',summarized:'สรุปแล้ว'}[v.status]||v.status}}
 async function uploadVideo(id,blob){const v=S.videos.find(x=>x.id===id);if(!v)return;
   if(!M.sheet.url){v.err='ยังไม่ได้เชื่อมต่อระบบของศูนย์ วิดีโอเก็บไว้ในเครื่องนี้';save();renderVideos();return}
   blob=blob||await vget(id);if(!blob){v.err='ไม่พบไฟล์วิดีโอในเครื่องนี้';save();renderVideos();return}

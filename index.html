@@ -137,6 +137,33 @@ tr.cur td{background:#e9a82b30!important;position:relative;z-index:11}
 .vsum h5{font:500 15px Kanit;margin:10px 0 4px}.vsum ul{margin:0;padding-left:20px}
 .vprog{height:6px;background:#0007;border-radius:3px;overflow:hidden;margin-top:8px}.vprog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 @media(max-width:800px){.vbox{grid-template-columns:minmax(0,1fr)}}
+/* ===== emotion cards ===== */
+.ecstep{font:500 17px Kanit;margin:16px 0 8px;color:var(--gold)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sw button{flex-direction:column;gap:6px;min-height:84px;background:#0005;color:var(--ink);border:2px solid transparent;font:14px Sarabun;padding:8px 4px;justify-content:center}
+.sw button i{width:34px;height:34px;border-radius:50%;display:block;border:2px solid #ffffff40}
+.sw button[aria-pressed=true]{border-color:var(--gold);background:#e9a82b1f}
+.swm{min-height:1.5em;color:var(--mute);font-size:15px;margin-top:8px}
+.ecbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.ecbar .chip{min-height:38px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ecard{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:2px solid #ffffff22;background:#0b160f;padding:0;min-height:0;display:block;width:100%;box-shadow:0 4px 12px #0006;transition:transform .2s}
+.ecard svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ecard span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;font:500 14px Kanit;color:#fff;text-align:center;background:linear-gradient(transparent,#000b)}
+.ecard:hover,.ecard:focus-visible{transform:translateY(-3px)}
+.ecard.back{background:linear-gradient(135deg,#1d3524,#2f6b3a);border-color:#e9a82b66}
+.ecard.flip{animation:flip .5s ease}
+@keyframes flip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.ecsel{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px;padding:14px;border-radius:14px;background:#0005;border:2px solid var(--line)}
+.ecsel .ecard{cursor:default}
+.ecq{font:500 19px Kanit;line-height:1.4;margin:0 0 6px}
+.ecm{color:var(--mute);margin:0 0 10px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.strip div{flex:none;width:78px;text-align:center;font-size:12px;color:var(--mute)}
+.strip .ecard{width:78px;border-width:3px;cursor:default}
+.strip .ecard span{font-size:11px;padding:10px 2px 3px}
+@media(max-width:560px){.ecsel{grid-template-columns:minmax(0,1fr)}.ecsel .ecard{max-width:190px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.ecard,.ecard.flip{transition:none;animation:none}}
 /* ===== emotion wheel ===== */
 .wheelbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
 .wheel{width:100%;max-width:340px;aspect-ratio:1;margin:auto;display:block}
@@ -352,6 +379,7 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
     <div class="ck">
       <div class="ctabs" role="tablist">
         <button type="button" role="tab" data-t="sos" aria-selected="true">อยากตอนนี้</button>
+        <button type="button" role="tab" data-t="cards">การ์ดอารมณ์</button>
         <button type="button" role="tab" data-t="wheel">กงล้ออารมณ์</button>
         <button type="button" role="tab" data-t="crave">บันทึกความอยาก</button>
         <button type="button" role="tab" data-t="thought">บันทึกความคิด</button>
@@ -373,6 +401,22 @@ td.s{width:92px}td.s input{text-align:center;font-weight:600}td.s input:disabled
           </div>
         </div>
         <div class="mine" id="mine"></div>
+      </div>
+
+      <div class="cp" id="cp-cards">
+        <p style="margin:0;color:var(--mute)">ไม่มีคำตอบถูกหรือผิด เลือกตามความรู้สึกแรกที่เห็น แล้วค่อยถามตัวเองว่าทำไมใจถึงเลือกสิ่งนี้</p>
+        <h3 class="ecstep">1. สีของใจวันนี้</h3>
+        <div class="sw" id="ecColors"></div>
+        <p class="swm" id="ecColorM"></p>
+        <h3 class="ecstep">2. เลือกการ์ด 1 ใบที่ตรงกับใจตอนนี้</h3>
+        <div class="ecbar"><button type="button" class="chip" data-mode="open" aria-pressed="true">เลือกเอง</button><button type="button" class="chip" data-mode="draw" aria-pressed="false">สุ่มจากกอง</button><span style="width:10px"></span><span id="ecCats"></span></div>
+        <div class="egrid" id="ecGrid"></div>
+        <div id="ecReflect" hidden>
+          <h3 class="ecstep">3. สะท้อนใจ</h3>
+          <div class="ecsel" id="ecSel"></div>
+        </div>
+        <h3 class="ecstep">การ์ดของคุณ 7 ครั้งล่าสุด</h3>
+        <div class="strip" id="ecStrip"></div>
       </div>
 
       <div class="cp" id="cp-wheel">
@@ -764,7 +808,7 @@ cbt.addEventListener('click',e=>{
   if(b.classList.contains('chip')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');if(b.closest('#halt'))$('haltTip').textContent=[...$('halt').querySelectorAll('[aria-pressed=true]')].map(x=>HALT[x.dataset.v]).join(' · ');return}
   if(b.dataset.t)openTab(b.dataset.t);
 });
-function openTab(t){cbt.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));cbt.querySelectorAll('.cp').forEach(p=>p.classList.toggle('on',p.id==='cp-'+t));if(t==='logs')renderLogs();if(t==='wheel')renderWheel();if(t==='smoke')renderSmoke();if(t==='sos')renderMine()}
+function openTab(t){cbt.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));cbt.querySelectorAll('.cp').forEach(p=>p.classList.toggle('on',p.id==='cp-'+t));if(t==='logs')renderLogs();if(t==='cards')renderCards();if(t==='wheel')renderWheel();if(t==='smoke')renderSmoke();if(t==='sos')renderMine()}
 const nv=n=>{const x=cbt.querySelector(`[data-nr="${n}"] .sel`);return x?+x.dataset.v:null};
 const mv=n=>[...cbt.querySelectorAll(`[data-chips="${n}"] [aria-pressed=true]`)].map(x=>x.dataset.v);
 const sv=n=>{const x=cbt.querySelector(`[data-single="${n}"] [aria-pressed=true]`);return x?x.dataset.v:null};
@@ -789,6 +833,74 @@ $('thSave').addEventListener('click',()=>{
   const d=e.b4&&e.af?e.b4-e.af:null;
   showRes('thMsg',`<b>บันทึกแล้ว (+15 XP)</b><br>${d>0?`ความเข้มของอารมณ์ลดลงจาก ${e.b4} เหลือ ${e.af}`:d===0?'อารมณ์ยังเท่าเดิม ไม่เป็นไร การฝึกบ่อย ๆ จะช่วยได้มากขึ้น':''}${e.traps.length?`<br>กับดักที่คุณจับได้: ${esc(e.traps.join(', '))}`:''}<br>ความคิดใหม่ของคุณ: “${esc(e.alt)}”`);
 });
+
+/* ---------- emotion cards ---------- */
+S.rec.cards=S.rec.cards||[];
+const ECOL=[['แดง','#e0453a','ร้อนรุ่ม โกรธ หรือมีพลังมาก'],['ส้ม','#f08a2c','ตื่นเต้น กระตือรือร้น'],['เหลือง','#f5cf3a','สดใส มีความสุข'],['เขียว','#4caf6a','สงบ สมดุล กำลังเติบโต'],['ฟ้า','#6cc3e8','ผ่อนคลาย โล่งใจ'],['น้ำเงิน','#2f5fb3','เศร้า เหงา ครุ่นคิด'],['ม่วง','#8a5cc2','สับสน กังวล ไม่แน่ใจ'],['ชมพู','#ef8fb4','อบอุ่น รัก ขอบคุณ'],['น้ำตาล','#8b5e3c','มั่นคง หนักแน่น หรือเฉื่อย'],['เทา','#9aa3a8','เหนื่อย ว่างเปล่า เฉยชา'],['ดำ','#2a2a2e','หนักอึ้ง มืดมน'],['ขาว','#f4f4f0','โล่ง สะอาด อยากเริ่มใหม่']];
+const cl=(x,y,s,f)=>`<g fill="${f}"><circle cx="${x}" cy="${y}" r="${11*s}"/><circle cx="${x+13*s}" cy="${y-7*s}" r="${14*s}"/><circle cx="${x+28*s}" cy="${y}" r="${11*s}"/><rect x="${x}" y="${y-2*s}" width="${28*s}" height="${13*s}" rx="${6*s}"/></g>`;
+const hill=(a,b)=>`<path d="M0 128 Q40 104 80 120 T120 116 V160 H0Z" fill="${a}"/><path d="M0 142 Q50 124 120 140 V160 H0Z" fill="${b}"/>`;
+const ray=(cx,cy,r0,r1,n,c,w)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return`<line x1="${cx+r0*Math.cos(a)}" y1="${cy+r0*Math.sin(a)}" x2="${cx+r1*Math.cos(a)}" y2="${cy+r1*Math.sin(a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}).join('');
+const ECARDS=[
+ ['sun','แดดอุ่น','w',['#8fd3ff','#fff3c4'],()=>`<circle cx="60" cy="56" r="19" fill="#ffd54a"/>${ray(60,56,25,33,12,'#ffd54a',3)}${hill('#7cc576','#55a35a')}`,'อะไรทำให้ใจคุณสว่างวันนี้','ความสดใส ความหวัง พลังบวก'],
+ ['cloud','เมฆครึ้ม','w',['#8d99a6','#c9d1d8'],()=>`${cl(14,52,1.1,'#eef1f4')}${cl(58,78,1.3,'#dfe4e8')}${cl(30,104,.9,'#f5f7f8')}${hill('#7f9180','#677866')}`,'มีอะไรบดบังความสดใสของคุณอยู่','ความหม่น ความไม่แน่ใจ'],
+ ['rain','ฝนพรำ','w',['#5d7489','#9fb2c2'],()=>`${cl(28,48,1.4,'#c7d1da')}<g stroke="#bfe3ff" stroke-width="2.5" stroke-linecap="round">${[30,44,58,72,86,100].map((x,i)=>`<line x1="${x}" y1="${78+i%2*8}" x2="${x-6}" y2="${96+i%2*8}"/><line x1="${x-4}" y1="${112+i%2*6}" x2="${x-10}" y2="${130+i%2*6}"/>`).join('')}</g><rect y="146" width="120" height="14" fill="#4b6075"/>`,'ถ้าความเศร้ามีเรื่องจะเล่า มันจะเล่าอะไร','ความเศร้า การได้ปลดปล่อย'],
+ ['storm','พายุ','w',['#2c2440','#5a4f78'],()=>`${cl(10,46,1.3,'#4a4466')}${cl(52,58,1.4,'#3b3555')}<path d="M64 74 L50 104 H61 L52 136 L78 96 H66 L74 74Z" fill="#ffe066"/><g stroke="#8fa3c8" stroke-width="2" stroke-linecap="round" opacity=".7"><line x1="20" y1="90" x2="12" y2="110"/><line x1="98" y1="92" x2="90" y2="112"/><line x1="30" y1="118" x2="22" y2="138"/></g>`,'อะไรที่ปั่นป่วนอยู่ข้างใน และใครช่วยให้คุณผ่านพายุนี้ได้','ความโกรธ ความวุ่นวายในใจ'],
+ ['rainbow','รุ้งหลังฝน','w',['#9ad7ff','#e8f7ff'],()=>`${['#e0453a','#f08a2c','#f5cf3a','#4caf6a','#2f8fd1','#8a5cc2'].map((c,i)=>`<path d="M${12+i*6} 118 A${48-i*6} ${48-i*6} 0 0 1 ${108-i*6} 118" stroke="${c}" stroke-width="6" fill="none"/>`).join('')}${cl(2,112,.9,'#fff')}${cl(86,114,.9,'#fff')}${hill('#86cf7c','#5fae5d')}`,'หลังเรื่องยากที่ผ่านมา คุณเห็นอะไรที่ดีขึ้นบ้าง','ความหวังหลังผ่านเรื่องยาก'],
+ ['fog','หมอกจาง','w',['#b9c3c9','#e3e8ea'],()=>`<g fill="#8f9ca3" opacity=".55"><path d="M20 120 L30 84 L40 120Z"/><path d="M76 122 L88 78 L100 122Z"/><path d="M50 124 L58 98 L66 124Z"/></g><g fill="#fff" opacity=".7"><rect x="-10" y="60" width="90" height="12" rx="6"/><rect x="40" y="88" width="100" height="12" rx="6"/><rect x="-6" y="112" width="110" height="14" rx="7"/><rect x="30" y="136" width="100" height="12" rx="6"/></g>`,'เรื่องอะไรที่ยังมองไม่ชัดในตอนนี้','ความสับสน การรอให้ทุกอย่างชัดขึ้น'],
+ ['night','คืนดาว','w',['#0f1a3a','#2b3d6e'],()=>`<circle cx="84" cy="40" r="16" fill="#fff4c2"/><circle cx="92" cy="34" r="14" fill="#16244a"/>${[[20,30],[40,52],[18,80],[60,24],[100,86],[74,70],[34,104],[94,120]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1.4+i%3*.7}" fill="#fff"/>`).join('')}<path d="M0 138 Q30 126 60 134 T120 130 V160 H0Z" fill="#0a1128"/>`,'ในความมืด อะไรคือดาวนำทางของคุณ','ความเงียบ การทบทวนตัวเอง'],
+ ['sea','ทะเลสงบ','n',['#ffd9a8','#ffb98a'],()=>`<circle cx="60" cy="92" r="20" fill="#ffefc2"/><rect y="92" width="120" height="68" fill="#3d8fc2"/><g stroke="#bfe6ff" stroke-width="2" stroke-linecap="round" opacity=".8"><line x1="20" y1="106" x2="44" y2="106"/><line x1="66" y1="114" x2="96" y2="114"/><line x1="34" y1="126" x2="70" y2="126"/><line x1="10" y1="142" x2="30" y2="142"/><line x1="80" y1="140" x2="108" y2="140"/></g>`,'อะไรทำให้ใจคุณนิ่งได้แบบนี้','ความสงบ ความพอใจ'],
+ ['wave','คลื่นแรง','n',['#1f5f8b','#4aa3d8'],()=>`<path d="M0 100 Q20 60 50 70 Q78 80 70 104 Q62 92 50 96 Q40 100 46 112 Q70 130 120 96 V160 H0Z" fill="#e8f6ff" opacity=".9"/><path d="M0 120 Q30 104 60 120 T120 116 V160 H0Z" fill="#2a7fb8"/><path d="M0 138 Q30 126 60 138 T120 134 V160 H0Z" fill="#1d6597"/>`,'อะไรที่ซัดเข้ามาไม่หยุดในช่วงนี้','แรงกดดัน ความรู้สึกที่ท่วมท้น'],
+ ['mountain','ยอดเขา','n',['#a8d8ff','#e6f4ff'],()=>`<path d="M-10 150 L42 60 L94 150Z" fill="#6b7f8f"/><path d="M42 60 L54 80 L46 76 L38 82 L32 78Z" fill="#fff"/><path d="M40 150 L82 74 L130 150Z" fill="#53687a"/><path d="M82 74 L92 92 L84 88 L76 94Z" fill="#fff"/><line x1="82" y1="74" x2="82" y2="56" stroke="#3b2a1e" stroke-width="2"/><path d="M82 56 L96 61 L82 66Z" fill="#e9a82b"/>`,'เป้าหมายที่คุณกำลังปีนขึ้นไปคืออะไร','ความมุ่งมั่น การก้าวทีละก้าว'],
+ ['sprout','ต้นกล้า','n',['#d9f2c8','#f6fbe9'],()=>`<path d="M0 124 Q60 108 120 124 V160 H0Z" fill="#8b5e3c"/><path d="M60 120 C60 100 60 90 61 74" stroke="#4caf6a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M61 86 C44 84 36 70 38 62 C52 62 62 72 61 86Z" fill="#5fbf6c"/><path d="M61 78 C76 74 84 60 82 52 C68 54 60 64 61 78Z" fill="#7ed37f"/>`,'อะไรในตัวคุณที่กำลังเริ่มเติบโต','การเริ่มต้นใหม่ ความหวังเล็ก ๆ'],
+ ['tree','ต้นไม้ใหญ่','n',['#cfeadf','#f2faf5'],()=>`<path d="M54 140 L56 92 H64 L66 140Z" fill="#7a4f2e"/><path d="M56 140 Q40 150 28 148 M64 140 Q80 150 94 148 M60 140 V154" stroke="#7a4f2e" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="60" cy="70" r="30" fill="#3f9b57"/><circle cx="40" cy="80" r="20" fill="#4caf6a"/><circle cx="82" cy="80" r="20" fill="#4caf6a"/><circle cx="60" cy="52" r="18" fill="#5fbf6c"/>`,'อะไรคือรากที่ทำให้คุณยังยืนอยู่ได้','ความมั่นคง ที่พึ่งทางใจ'],
+ ['leaf','ใบไม้ร่วง','n',['#f6d7a8','#fbeedb'],()=>[[30,40,20,'#d9822b'],[80,62,-30,'#c9532c'],[46,92,40,'#e0a83a'],[90,112,-10,'#b5412a'],[24,128,60,'#d9822b']].map(([x,y,r,c])=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="12" ry="6" fill="${c}"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#7a3d1c" stroke-width="1"/></g>`).join('')+`<rect y="148" width="120" height="12" fill="#c99a62"/>`,'มีอะไรที่คุณกำลังปล่อยวางหรือสูญเสีย','การปล่อยวาง ความเปลี่ยนแปลง'],
+ ['desert','ทะเลทราย','n',['#ffd27a','#ffe9b8'],()=>`<circle cx="88" cy="38" r="16" fill="#fff1c2"/><path d="M0 110 Q40 88 80 108 T120 102 V160 H0Z" fill="#e8a952"/><path d="M0 134 Q50 116 120 132 V160 H0Z" fill="#d48f3c"/><path d="M30 124 V100 M30 112 H22 V104 M30 108 H38 V100" stroke="#4f8a4a" stroke-width="5" fill="none" stroke-linecap="round"/>`,'ใจคุณตอนนี้ขาดอะไร เหมือนทะเลทรายที่ขาดน้ำ','ความแห้งแล้ง ความโดดเดี่ยว'],
+ ['flower','ดอกไม้บาน','n',['#ffe3ef','#fff7fb'],()=>`<path d="M60 150 V82" stroke="#4caf6a" stroke-width="4"/><path d="M60 122 C46 120 40 110 42 104 C54 104 60 112 60 122Z" fill="#5fbf6c"/>${Array.from({length:7},(_,i)=>{const a=i/7*6.283;return`<ellipse cx="${60+15*Math.cos(a)}" cy="${68+15*Math.sin(a)}" rx="11" ry="8" transform="rotate(${a*57.3} ${60+15*Math.cos(a)} ${68+15*Math.sin(a)})" fill="#ef8fb4"/>`}).join('')}<circle cx="60" cy="68" r="9" fill="#f5cf3a"/>`,'อะไรที่ทำให้คุณภูมิใจในตัวเองวันนี้','ความภูมิใจ ความงามที่เบ่งบาน'],
+ ['bird','นกโบยบิน','a',['#7fc7ff','#d8f0ff'],()=>`${cl(8,120,.9,'#fff')}${cl(78,132,.8,'#fff')}<path d="M30 70 Q44 56 58 70 Q72 56 86 70 Q72 64 58 76 Q44 64 30 70Z" fill="#1f3550"/><g fill="none" stroke="#1f3550" stroke-width="2" stroke-linecap="round"><path d="M80 40 Q85 35 90 40 Q95 35 100 40"/><path d="M20 44 Q24 40 28 44 Q32 40 36 44"/></g>`,'ถ้าคุณบินได้อย่างอิสระ อยากไปที่ไหน','อิสรภาพ ความโล่ง'],
+ ['turtle','เต่าในกระดอง','a',['#cfe9c9','#eef7ea'],()=>`<rect y="128" width="120" height="32" fill="#a5cf94"/><ellipse cx="60" cy="112" rx="34" ry="22" fill="#5c8a3e"/><path d="M60 92 L72 104 L66 120 H54 L48 104Z M38 106 L48 104 L54 120 L42 124Z M82 106 L72 104 L66 120 L78 124Z" fill="#7aa955" stroke="#3f6a2a" stroke-width="1.5"/><ellipse cx="34" cy="128" rx="7" ry="4" fill="#8ab76c"/><ellipse cx="86" cy="128" rx="7" ry="4" fill="#8ab76c"/><circle cx="24" cy="116" r="4" fill="#8ab76c" opacity=".6"/>`,'ตอนนี้คุณอยากหลบอยู่ในกระดองเพราะอะไร','ความต้องการปกป้องตัวเอง'],
+ ['lion','สิงโต','a',['#ffcf8a','#ffe8c2'],()=>`<polygon points="${Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=i%2?30:40;return`${60+r*Math.cos(a)},${78+r*Math.sin(a)}`}).join(' ')}" fill="#b5651d"/><circle cx="60" cy="78" r="24" fill="#e9a54a"/><circle cx="51" cy="72" r="3" fill="#2a1a0e"/><circle cx="69" cy="72" r="3" fill="#2a1a0e"/><path d="M55 82 H65 L60 88Z" fill="#5a2e14"/><path d="M60 88 Q55 94 50 92 M60 88 Q65 94 70 92" stroke="#5a2e14" stroke-width="1.8" fill="none"/>`,'ความกล้าหรือความโกรธแบบไหนที่อยู่ในใจคุณ','ความกล้า พลัง หรือความโกรธ'],
+ ['cat','แมวขดหลับ','a',['#d6c7f0','#f1ebfb'],()=>`<rect y="122" width="120" height="38" fill="#b9a6dc"/><ellipse cx="62" cy="114" rx="34" ry="18" fill="#7d7d86"/><circle cx="36" cy="108" r="14" fill="#8a8a93"/><path d="M26 98 L28 86 L36 96Z M40 96 L46 86 L46 99Z" fill="#8a8a93"/><path d="M31 108 Q34 110 37 108 M39 108 Q42 110 45 108" stroke="#333" stroke-width="1.5" fill="none"/><path d="M94 116 Q108 122 98 132 Q84 136 70 128" stroke="#7d7d86" stroke-width="7" fill="none" stroke-linecap="round"/><text x="78" y="78" font-family="Kanit" font-size="14" fill="#5b4b84">z</text><text x="88" y="64" font-family="Kanit" font-size="18" fill="#5b4b84">z</text>`,'ร่างกายและใจคุณต้องการพักแค่ไหน','ความเหนื่อย ความต้องการพัก'],
+ ['butterfly','ผีเสื้อ','a',['#ffe0f0','#fff6fb'],()=>`<g transform="translate(60 78)"><ellipse cx="-20" cy="-12" rx="20" ry="16" fill="#8a5cc2" transform="rotate(-20 -20 -12)"/><ellipse cx="20" cy="-12" rx="20" ry="16" fill="#8a5cc2" transform="rotate(20 20 -12)"/><ellipse cx="-14" cy="14" rx="12" ry="10" fill="#ef8fb4"/><ellipse cx="14" cy="14" rx="12" ry="10" fill="#ef8fb4"/><circle cx="-22" cy="-12" r="5" fill="#f5cf3a"/><circle cx="22" cy="-12" r="5" fill="#f5cf3a"/><rect x="-3" y="-22" width="6" height="44" rx="3" fill="#2a1a2e"/><path d="M-2 -22 Q-8 -34 -12 -36 M2 -22 Q8 -34 12 -36" stroke="#2a1a2e" stroke-width="1.5" fill="none"/></g><path d="M20 140 Q40 120 60 140 T100 140" stroke="#4caf6a" stroke-width="3" fill="none"/>`,'คุณกำลังเปลี่ยนแปลงตัวเองไปเป็นอะไร','การเปลี่ยนแปลง การเกิดใหม่'],
+ ['fish','ปลาว่ายทวนน้ำ','a',['#2b7fb0','#7cc4ea'],()=>`<g stroke="#d8f1ff" stroke-width="2" stroke-linecap="round" opacity=".7">${[[10,40],[70,52],[30,120],[86,134],[14,90]].map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}"/><path d="M${x+20} ${y-4} L${x+26} ${y} L${x+20} ${y+4}" fill="none"/>`).join('')}</g><g transform="translate(64 86)"><path d="M-26 0 Q-6 -18 18 0 Q-6 18 -26 0Z" fill="#f08a2c"/><path d="M18 0 L32 -12 L30 0 L32 12Z" fill="#e0453a"/><circle cx="-16" cy="-3" r="2.5" fill="#1a1a1a"/></g>`,'เรื่องอะไรที่คุณกำลังพยายามสู้อยู่','ความพยายาม การไม่ยอมแพ้'],
+ ['owl','นกฮูก','a',['#3b3358','#6b5f8f'],()=>`<circle cx="94" cy="30" r="10" fill="#fff4c2"/><path d="M14 132 H106" stroke="#5a3d24" stroke-width="6" stroke-linecap="round"/><ellipse cx="60" cy="100" rx="24" ry="30" fill="#a77a4f"/><path d="M38 74 L44 60 L52 72Z M82 74 L76 60 L68 72Z" fill="#a77a4f"/><circle cx="50" cy="88" r="9" fill="#fff"/><circle cx="70" cy="88" r="9" fill="#fff"/><circle cx="50" cy="88" r="4" fill="#1a1a1a"/><circle cx="70" cy="88" r="4" fill="#1a1a1a"/><path d="M57 96 L63 96 L60 102Z" fill="#e9a82b"/><ellipse cx="60" cy="114" rx="13" ry="12" fill="#d9b98c"/>`,'วันนี้คุณได้เรียนรู้อะไรเกี่ยวกับตัวเอง','สติ การมองเห็นตัวเองชัดขึ้น'],
+ ['elephant','ช้างแม่ลูก','a',['#cbe4d0','#eef7f0'],()=>`<rect y="138" width="120" height="22" fill="#9cc7a3"/><g fill="#8e98a3"><ellipse cx="46" cy="108" rx="28" ry="20"/><circle cx="22" cy="96" r="14"/><path d="M12 100 Q4 118 12 130" stroke="#8e98a3" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="28" y="118" width="9" height="22" rx="3"/><rect x="56" y="118" width="9" height="22" rx="3"/></g><ellipse cx="28" cy="92" rx="7" ry="10" fill="#a6afb9"/><g fill="#a6afb9"><ellipse cx="92" cy="122" rx="15" ry="11"/><circle cx="78" cy="116" r="8"/><path d="M72 118 Q68 128 74 134" stroke="#a6afb9" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="84" y="128" width="6" height="12" rx="2"/><rect x="98" y="128" width="6" height="12" rx="2"/></g><circle cx="18" cy="92" r="1.8" fill="#333"/><circle cx="76" cy="114" r="1.4" fill="#333"/>`,'ใครคือคนที่อยู่เคียงข้างคุณ','ความผูกพัน การมีคนดูแล']];
+const ECAT={w:'สภาพอากาศ',n:'ธรรมชาติ',a:'สัตว์'};
+let ecUid=0,ecColor=null,ecCard=null,ecMode='open',ecCat='',ecDeck=[];
+function cardSvg(c){const id='g'+(++ecUid),[,, ,bg,art]=c;return`<svg viewBox="0 0 120 160" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="120" height="160" fill="url(#${id})"/>${art()}</svg>`}
+const backSvg=()=>`<svg viewBox="0 0 120 160" aria-hidden="true"><g stroke="#e9a82b" stroke-opacity=".35" fill="none">${Array.from({length:8},(_,i)=>`<circle cx="60" cy="80" r="${10+i*9}"/>`).join('')}</g><circle cx="60" cy="80" r="14" fill="#e9a82b"/><path d="M60 90 V76" stroke="#1d3524" stroke-width="3" stroke-linecap="round"/><path d="M60 80 C52 80 49 73 50 69 C56 69 60 73 60 80Z M60 77 C68 76 71 69 70 65 C64 65 60 70 60 77Z" fill="#1d3524"/></svg>`;
+const byCard=id=>ECARDS.find(c=>c[0]===id);
+function renderCards(){
+  $('ecColors').innerHTML=ECOL.map(([n,c])=>`<button type="button" data-c="${n}" aria-pressed="${ecColor===n}"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('ecColorM').textContent=ecColor?`สี${ecColor}: ${ECOL.find(x=>x[0]===ecColor)[2]}`:'แตะสีที่รู้สึกว่าใช่ที่สุด';
+  $('ecCats').innerHTML=ecMode==='open'?[['','ทั้งหมด'],...Object.entries(ECAT)].map(([k,n])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${ecCat===k}">${n}</button>`).join(' '):'';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===ecMode));
+  if(ecMode==='open')$('ecGrid').innerHTML=ECARDS.filter(c=>!ecCat||c[2]===ecCat).map(c=>`<button type="button" class="ecard" data-card="${c[0]}" aria-label="การ์ด${c[1]}" style="${ecCard===c[0]?'border-color:var(--gold)':''}">${cardSvg(c)}<span>${c[1]}</span></button>`).join('');
+  else{if(!ecDeck.length)ecDeck=ECARDS.map(c=>c[0]).sort(()=>Math.random()-.5).slice(0,8);$('ecGrid').innerHTML=ecDeck.map((id,i)=>`<button type="button" class="ecard back" data-draw="${i}" aria-label="การ์ดคว่ำใบที่ ${i+1}">${backSvg()}</button>`).join('')+`<p class="note" style="grid-column:1/-1;margin:0">หลับตาหายใจลึก ๆ 1 ครั้ง แล้วแตะการ์ดที่ใจอยากเปิด <button type="button" class="ghost" id="ecShuf" style="min-height:36px;padding:4px 10px;font-size:13px">สับการ์ดใหม่</button></p>`}
+  const L=S.rec.cards.slice(0,7);
+  $('ecStrip').innerHTML=L.length?L.map(e=>{const c=byCard(e.card),col=(ECOL.find(x=>x[0]===e.color)||[,'#555'])[1];return c?`<div><div class="ecard" style="border-color:${col}">${cardSvg(c)}<span>${c[1]}</span></div>${fmtD(e.d).replace(/ \d{4}$/,'')}</div>`:''}).join(''):'<p class="note" style="margin:0">ยังไม่มีการ์ด เลือกใบแรกได้เลย</p>';
+}
+function showReflect(id){ecCard=id;const c=byCard(id),col=ecColor?ECOL.find(x=>x[0]===ecColor)[1]:'var(--line)';$('ecReflect').hidden=false;
+  $('ecSel').style.borderColor=col;
+  $('ecSel').innerHTML=`<div class="ecard flip" style="border-color:${col}">${cardSvg(c)}<span>${c[1]}</span></div><div><p class="ecq">${esc(c[5])}</p><p class="ecm">การ์ดนี้มักสะท้อนถึง ${esc(c[6])} · ${ECAT[c[2]]}</p>
+    <label class="fl"><b>ทำไมใจถึงเลือกการ์ดใบนี้</b><textarea id="ecWhy" maxlength="400" placeholder="เขียนสั้น ๆ ตามที่รู้สึก"></textarea></label>
+    <label class="fl" style="margin-top:10px"><b>ถ้าการ์ดใบนี้พูดได้ มันอยากบอกอะไรคุณ</b><input type="text" id="ecMsg" maxlength="160"></label>
+    <div class="fl" style="margin-top:10px"><b>ความรู้สึกนี้แรงแค่ไหน</b><div class="popb nr" data-nr="ec_lv" data-neg="1">${nrow(1)}</div></div>
+    <p class="err" id="ecErr"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="ecSave">บันทึกการ์ดวันนี้</button><button type="button" class="ghost" id="ecWheel">ไปกงล้ออารมณ์</button></div></div>`;
+  $('ecReflect').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+$('cp-cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){ecColor=b.dataset.c;renderCards();if(ecCard)$('ecSel').style.borderColor=ECOL.find(x=>x[0]===ecColor)[1];return}
+  if(b.dataset.mode){ecMode=b.dataset.mode;ecDeck=[];renderCards();return}
+  if(b.dataset.cat!==undefined){ecCat=b.dataset.cat;renderCards();return}
+  if(b.id==='ecShuf'){ecDeck=[];renderCards();return}
+  if(b.dataset.card){renderCards();showReflect(b.dataset.card);return}
+  if(b.dataset.draw!==undefined){const id=ecDeck[+b.dataset.draw];b.classList.remove('back');b.classList.add('flip');b.innerHTML=cardSvg(byCard(id))+`<span>${byCard(id)[1]}</span>`;b.disabled=true;$('ecGrid').querySelectorAll('[data-draw]').forEach(x=>x.disabled=true);setTimeout(()=>showReflect(id),450);return}
+  if(b.id==='ecWheel'){openTab('wheel');return}
+  if(b.id==='ecSave'){const lv=nv('ec_lv');if(!ecColor){$('ecErr').textContent='เลือกสีของใจวันนี้ก่อน (ขั้นที่ 1)';$('ecColors').scrollIntoView({block:'nearest'});return}
+    const en={t:Date.now(),d:dayKey(0),tm:nowHM(),color:ecColor,card:ecCard,why:$('ecWhy').value.trim(),msg:$('ecMsg').value.trim(),lv:lv||null,mode:ecMode};
+    S.rec.cards.unshift(en);S.rec.cards=S.rec.cards.slice(0,400);const n=S.rec.cards.filter(x=>x.d===en.d).length;if(n<=2)addXP(5,'เลือกการ์ดอารมณ์และสะท้อนใจ');save();render();
+    toast(`บันทึกการ์ด "${byCard(ecCard)[1]}" สี${ecColor} แล้ว${n<=2?' +5 EXP':''}`);ecCard=null;ecDeck=[];$('ecReflect').hidden=true;renderCards();$('ecStrip').scrollIntoView({block:'nearest'})}
+});
+renderCards();
 
 /* ---------- emotion wheel ---------- */
 S.rec.emo=S.rec.emo||[];
@@ -846,20 +958,20 @@ function renderMine(){const P=S.rec.plan,st=recStats(),box=[];
 /* logs & insights */
 function renderLogs(){const st=recStats(),cd=cleanDays(),n=S.rec.crave.length;
   $('ins').innerHTML=`<div><b>${cd??'–'}</b><span>วันปลอดสารต่อเนื่อง</span></div><div><b>${st.avg??'–'}</b><span>ความอยากเฉลี่ย 7 วัน</span></div><div><b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b><span>ผ่านความอยากได้ (7 วัน)</span></div><div><b>${esc(st.trig[0]?.[0]||'–')}</b><span>สิ่งกระตุ้นที่พบบ่อยที่สุด${st.trig[0]?` (${st.trig[0][1]} ครั้ง)`:''}</span></div><div><b>${esc(st.cope[0]?.[0]||'–')}</b><span>วิธีที่ได้ผลบ่อยที่สุด</span></div><div><b>${S.rec.thought.length}</b><span>บันทึกความคิด</span></div><div><b>${(()=>{const c={};S.rec.emo.forEach(x=>c[x.sub]=(c[x.sub]||0)+1);const t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return t?esc(t[0]):'–'})()}</b><span>อารมณ์ที่พบบ่อยที่สุด</span></div>`;
-  const all=S.rec.crave.map((c,i)=>({k:'c',i,t:c.t,c})).concat(S.rec.thought.map((c,i)=>({k:'t',i,t:c.t,c}))).concat(S.rec.emo.map((c,i)=>({k:'e',i,t:c.t,c}))).sort((a,b)=>b.t-a.t).slice(0,30);
+  const all=(S.rec.cards||[]).map((c,i)=>({k:'k',i,t:c.t,c})).concat(S.rec.crave.map((c,i)=>({k:'c',i,t:c.t,c}))).concat(S.rec.thought.map((c,i)=>({k:'t',i,t:c.t,c}))).concat(S.rec.emo.map((c,i)=>({k:'e',i,t:c.t,c}))).sort((a,b)=>b.t-a.t).slice(0,30);
   const dt=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  $('logl').innerHTML=all.length?all.map(({k,i,c})=>k==='e'?`<article><header>อารมณ์: ${esc(c.sub)} ${c.lv}/10 <span class="tag">หมวด${esc(c.core)}</span><span class="tag">${dt(c.t)}</span></header>${c.why?`เกิดจาก: ${esc(c.why)}<br>`:''}${c.body.length?`ร่างกาย: ${esc(c.body.join(', '))}<br>`:''}${c.need?`ต้องการ: ${esc(c.need)}`:''}<button type="button" class="del" data-k="e" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`:k==='c'?`<article><header>ความอยาก ${c.lv}/10 <span class="${c.out==='ok'?'ok':'lp'}">${c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'}</span><span class="tag">${dt(c.t)}</span></header>${c.trig.length||c.other?`กระตุ้น: ${esc(c.trig.concat(c.other?[c.other]:[]).join(', '))}<br>`:''}${c.cope.length?`รับมือ: ${esc(c.cope.join(', '))}<br>`:''}${c.th?`ความคิด: “${esc(c.th)}”`:''}<button type="button" class="del" data-k="c" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`
+  $('logl').innerHTML=all.length?all.map(({k,i,c})=>k==='k'?`<article><header>การ์ดอารมณ์: ${esc((byCard(c.card)||[,'-'])[1])} <span class="tag" style="border-left:10px solid ${(ECOL.find(x=>x[0]===c.color)||[,'#555'])[1]}">สี${esc(c.color)}</span>${c.lv?`<span class="tag">${c.lv}/10</span>`:''}<span class="tag">${dt(c.t)}</span></header>${c.why?`ทำไมเลือก: ${esc(c.why)}<br>`:''}${c.msg?`การ์ดบอกว่า: “${esc(c.msg)}”`:''}<button type="button" class="del" data-k="k" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`:k==='e'?`<article><header>อารมณ์: ${esc(c.sub)} ${c.lv}/10 <span class="tag">หมวด${esc(c.core)}</span><span class="tag">${dt(c.t)}</span></header>${c.why?`เกิดจาก: ${esc(c.why)}<br>`:''}${c.body.length?`ร่างกาย: ${esc(c.body.join(', '))}<br>`:''}${c.need?`ต้องการ: ${esc(c.need)}`:''}<button type="button" class="del" data-k="e" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`:k==='c'?`<article><header>ความอยาก ${c.lv}/10 <span class="${c.out==='ok'?'ok':'lp'}">${c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'}</span><span class="tag">${dt(c.t)}</span></header>${c.trig.length||c.other?`กระตุ้น: ${esc(c.trig.concat(c.other?[c.other]:[]).join(', '))}<br>`:''}${c.cope.length?`รับมือ: ${esc(c.cope.join(', '))}<br>`:''}${c.th?`ความคิด: “${esc(c.th)}”`:''}<button type="button" class="del" data-k="c" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`
     :`<article><header>บันทึกความคิด${c.b4&&c.af?` <span class="ok">อารมณ์ ${c.b4} → ${c.af}</span>`:''}<span class="tag">${dt(c.t)}</span></header>${c.sit?`สถานการณ์: ${esc(c.sit)}<br>`:''}ความคิดเดิม: “${esc(c.auto)}”<br>${c.traps.length?`กับดัก: ${esc(c.traps.join(', '))}<br>`:''}ความคิดใหม่: “${esc(c.alt)}”<button type="button" class="del" data-k="t" data-i="${i}" aria-label="ลบบันทึก">×</button></article>`).join(''):'<p class="note">ยังไม่มีบันทึก เริ่มจากแท็บ "บันทึกความอยาก" หรือ "บันทึกความคิด"</p>';
 }
 $('logl').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent='ลบ?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='×'}},2500);return}
-  (b.dataset.k==='c'?S.rec.crave:b.dataset.k==='e'?S.rec.emo:S.rec.thought).splice(+b.dataset.i,1);save();render();renderLogs()});
+  (b.dataset.k==='c'?S.rec.crave:b.dataset.k==='e'?S.rec.emo:b.dataset.k==='k'?S.rec.cards:S.rec.thought).splice(+b.dataset.i,1);save();render();renderLogs()});
 
 /* status card integration */
 function renderRec(){
   if(!S.rec)return;const cd=cleanDays(),st=recStats(),td=dayKey(0);
   $('cleanLbl').textContent=cd===null?'ตั้งวันที่เริ่มเลิกในแท็บ "แผน"':`ปลอดสารมาแล้ว ${cd} วัน`;
   $('rows').insertAdjacentHTML('beforeend',`<div>${ico('shield','#a3dd9c')}<span>วันปลอดสาร</span><span class="v">${cd===null?'–':cd+' วัน'}${st.avg!==null?`<small>ความอยากเฉลี่ย 7 วัน ${st.avg}</small>`:''}</span></div>`);
-  const fx=[];if(S.rec.crave.some(c=>c.d===td&&c.out==='ok'))fx.push(['b','ชนะความอยาก']);if(S.rec.thought.some(c=>c.d===td))fx.push(['b','ฝึกความคิด']);if(cd>=7)fx.push(['b',`ปลอดสาร ${cd} วัน`]);
+  const fx=[];{const ec=(S.rec.cards||[]).find(c=>c.d===td);if(ec&&byCard(ec.card))fx.push(['b',`การ์ดวันนี้: ${byCard(ec.card)[1]} · สี${ec.color}`])}if(S.rec.crave.some(c=>c.d===td&&c.out==='ok'))fx.push(['b','ชนะความอยาก']);if(S.rec.thought.some(c=>c.d===td))fx.push(['b','ฝึกความคิด']);if(cd>=7)fx.push(['b',`ปลอดสาร ${cd} วัน`]);
   if(fx.length){const se=$('sets');if(!se.querySelector('.b,.d'))se.innerHTML='';se.insertAdjacentHTML('afterbegin',fx.map(f=>`<span class="b">▲ ${esc(f[1])}</span>`).join(''))}
   const ns=cd===null?0:cd>=90?5:cd>=30?4:cd>=14?3:cd>=7?2:1;
   $('arts').insertAdjacentHTML('afterbegin',`<div class="art"><div class="t">${ico('shield','#f3f6f1')}<small>วัน</small><b>${cd??'–'}</b><span class="stars">${'★'.repeat(ns)}${'☆'.repeat(5-ns)}</span></div><div><h3>การฟื้นฟูจากสารเสพติด</h3><div class="sub"><span>ความอยากเฉลี่ย<b>${st.avg??'–'}</b></span><span>ผ่านได้ 7 วัน<b>${st.wk.length?st.ok+'/'+st.wk.length:'–'}</b></span><span>บันทึกความคิด<b>${S.rec.thought.length}</b></span><span>กระตุ้นบ่อยสุด<b>${esc(st.trig[0]?.[0]||'–')}</b></span></div></div></div>`);
@@ -933,7 +1045,7 @@ function settle(){let d=S.settled;const today=dayKey(0);let g=0,ch=false;
     if(S.smk.quit&&d>=S.smk.quit){const v=S.smk.days[d];if(!v||!(v.p.length+v.l.length))addXP(5,'ปลอดบุหรี่ครบวัน','auto',d)}}
   if(ch){S.settled=d;save()}}
 const RULES=[['h','รายวัน'],['บันทึกประจำวัน (ครั้งแรกของวัน)',20],['โบนัสบันทึกต่อเนื่อง (ต่อวัน สูงสุด +35)',5],['คะแนนรวมของวัน 70 ขึ้นไป / 85 ขึ้นไป','+10 / +20'],['อีหม่านของวัน 70 ขึ้นไป',15],['ไม่ได้บันทึกประจำวัน',-10],
-  ['h','การฟื้นฟูจากสารเสพติด'],['ผ่านความอยากได้',10],['บันทึกความคิด (CBT)',15],['ระบุอารมณ์ด้วยกงล้ออารมณ์ (สูงสุด 3 ครั้งต่อวัน)',5],['บันทึกย้อนหลัง (วันที่ผ่านมา)',10],['บันทึกวิดีโอการพูดคุย',10],['ปลอดสารเสพติดครบวัน',10],['พลาดไปใช้สารเสพติด',-30],['บันทึกตามความจริงเมื่อพลาด',10],
+  ['h','การฟื้นฟูจากสารเสพติด'],['ผ่านความอยากได้',10],['บันทึกความคิด (CBT)',15],['ระบุอารมณ์ด้วยกงล้ออารมณ์ (สูงสุด 3 ครั้งต่อวัน)',5],['เลือกการ์ดอารมณ์และสะท้อนใจ (สูงสุด 2 ครั้งต่อวัน)',5],['บันทึกย้อนหลัง (วันที่ผ่านมา)',10],['บันทึกวิดีโอการพูดคุย',10],['ปลอดสารเสพติดครบวัน',10],['พลาดไปใช้สารเสพติด',-30],['บันทึกตามความจริงเมื่อพลาด',10],
   ['h','เลิกบุหรี่ (ซอง + ใบจาก)'],['ทนความอยากบุหรี่ได้ (สูงสุด 6 ครั้งต่อวัน)',5],['ปลอดบุหรี่ครบวัน',5],['สูบบุหรี่ (ต่อมวน)',-3],
   ['h','ประเมินโดยเจ้าหน้าที่'],['ตามรายการด้านขวา หรือกำหนดเอง','±']];
 const STAFF=[['เข้าร่วมกิจกรรมกลุ่มบำบัด',15],['ช่วยเหลือเพื่อนสมาชิก',10],['รับผิดชอบงานที่ได้รับมอบหมาย',10],['ปฏิบัติตามกฎของศูนย์ครบทั้งวัน',10],['พัฒนาการดีขึ้นชัดเจน',20],['ขาดกิจกรรมโดยไม่มีเหตุผล',-10],['ไม่ปฏิบัติตามกฎของศูนย์',-20],['ทะเลาะวิวาท / ใช้ความรุนแรง',-30],['พบการครอบครองสิ่งต้องห้าม',-50]];
@@ -953,6 +1065,7 @@ const TITLES=[
  ['aware','ผู้รู้ทันความอยาก','บันทึกความอยาก 5 ครั้ง',()=>S.rec.crave.length>=5,'ทักษะรับมือ (CBT)'],
  ['surf','ผู้โต้คลื่นความอยาก','ใช้การโต้คลื่นความอยากแล้วผ่านได้ 5 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok'&&c.cope.includes('โต้คลื่นความอยาก')).length>=5,'ทักษะรับมือ (CBT)'],
  ['crave10','ผู้พิชิตความอยาก','ผ่านความอยากสารเสพติดได้ 10 ครั้ง',()=>S.rec.crave.filter(c=>c.out==='ok').length>=10,'ทักษะรับมือ (CBT)'],
+ ['card7','ผู้ฟังเสียงใจ','เลือกการ์ดอารมณ์และสะท้อนใจครบ 7 วัน',()=>new Set((S.rec.cards||[]).map(c=>c.d)).size>=7,'ทักษะรับมือ (CBT)'],
  ['emo10','ผู้รู้จักใจตัวเอง','ใช้กงล้ออารมณ์ 10 ครั้ง',()=>(S.rec.emo||[]).length>=10,'ทักษะรับมือ (CBT)'],
  ['vid5','ผู้กล้าเปิดใจ','บันทึกวิดีโอการพูดคุย 5 ครั้ง',()=>(S.videos||[]).length>=5,'ทักษะรับมือ (CBT)'],
  ['th10','ผู้ทบทวนความคิด','บันทึกความคิด 10 ครั้ง',()=>S.rec.thought.length>=10,'ทักษะรับมือ (CBT)'],
@@ -1017,6 +1130,7 @@ function payloadFor(S2,mem){const keep=S;S=S2;try{
    'บันทึกประจำวัน':Object.entries(S.log).filter(([d,e])=>!e.sample).map(([d,e])=>{const s=score(e),o={id:mem.uid+'|'+d,...base,วันที่:d,สุขภาพกาย:s.hp??'',พลังใจ:s.mp??'',อีหม่าน:s.im??'',พลังงาน:s.en??''};items().forEach(it=>o[it.n]=e.sc[it.id]??'');o['บันทึกสั้น']=e.note||'';o['เวลาบันทึก']=e.tm||'';return o}),
    'สรุปรายเดือน':[...new Set(Object.keys(S.log).filter(k=>!S.log[k].sample).map(k=>k.slice(0,7)))].map(m=>{const r=monthStat(m);return{id:mem.uid+'|'+m,...base,เดือน:m,วันที่บันทึก:r.days,สุขภาพกายเฉลี่ย:r.hp??'',พลังใจเฉลี่ย:r.mp??'',อีหม่านเฉลี่ย:r.im??'',พลังงานเฉลี่ย:r.en??'',EXPรวม:r.xp,บุหรี่รวม:r.smk,ผ่านความอยาก:r.cr}}),
    'วิดีโอ':(S.videos||[]).map(v=>Object.assign({id:mem.uid+'|'+v.id,...base,วันที่:v.d,เวลา:v.tm,หัวข้อ:v.title,'ความยาว (นาที)':Math.round(v.dur/6)/10,ลิงก์วิดีโอ:v.url||'',ข้อความถอดเสียง:v.tr||'',ขอสรุป:v.ai?'ใช่':'ไม่',สถานะ:({local:'เก็บในเครื่อง',uploading:'กำลังอัปโหลด',uploaded:'อัปโหลดแล้ว',summarizing:'กำลังสรุป',summarized:'สรุปแล้ว'})[v.status]||v.status},v.sum?{ชื่อบทความ:v.sum.title||'',บทความสรุป:v.sum.article||'',ประเด็นสำคัญ:(v.sum.points||[]).join('\n'),อารมณ์โดยรวม:v.sum.mood||'',สิ่งที่ควรติดตาม:(v.sum.followups||[]).join('\n'),ถอดความ:v.sum.transcript||''}:{})),
+   'การ์ดอารมณ์':(S.rec.cards||[]).map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,เวลา:c.tm||'',สีของใจ:c.color,การ์ด:(byCard(c.card)||[,c.card])[1],หมวดการ์ด:ECAT[(byCard(c.card)||[,,''])[2]]||'',ความแรง:c.lv??'',ทำไมเลือก:c.why,การ์ดบอกว่า:c.msg})),
    'กงล้ออารมณ์':(S.rec.emo||[]).map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,อารมณ์หลัก:c.core,อารมณ์:c.sub,ความแรง:c.lv,ร่างกาย:c.body.join(', '),เกิดจาก:c.why,ความต้องการ:c.need})),
    'EXP':S.xpLog.map(x=>({id:mem.uid+'|'+x.t,...base,วันที่:x.d,เวลา:new Date(x.t).toLocaleString('th-TH'),EXP:x.a,เหตุผล:x.why,ที่มา:x.src==='staff'?'เจ้าหน้าที่':'ระบบ'})),
    'ความอยากสารเสพติด':S.rec.crave.map(c=>({id:mem.uid+'|'+c.t,...base,วันที่:c.d,ระดับความอยาก:c.lv,สิ่งกระตุ้น:c.trig.concat(c.other?[c.other]:[]).join(', '),วิธีรับมือ:c.cope.join(', '),ความคิด:c.th,ผลลัพธ์:c.out==='ok'?'ผ่านไปได้':'พลาดไปใช้'})),
@@ -1030,7 +1144,7 @@ async function postSheet(sheets){const body=JSON.stringify({key:M.sheet.key,shee
 async function syncNow(all){if(!M.sheet.url){shMsg('ยังไม่ได้ใส่ URL ของ Apps Script');return}shMsg('กำลังส่งข้อมูล…');
   try{let n=0,unk=false;const list=all?M.list:[ME];
     for(const mem of list){let S2;if(mem.id===ME.id)S2=S;else{try{S2=JSON.parse(localStorage.getItem('reborn-m-'+mem.id))}catch(e){}}if(!S2)continue;
-      S2.rec=S2.rec||{start:'',plan:{},crave:[],thought:[]};S2.rec.emo=S2.rec.emo||[];S2.videos=S2.videos||[];S2.smk=S2.smk||{quit:'',days:{}};S2.xpLog=S2.xpLog||[];S2.titles=S2.titles||{};S2.custom=S2.custom||[];
+      S2.rec=S2.rec||{start:'',plan:{},crave:[],thought:[]};S2.rec.emo=S2.rec.emo||[];S2.rec.cards=S2.rec.cards||[];S2.videos=S2.videos||[];S2.smk=S2.smk||{quit:'',days:{}};S2.xpLog=S2.xpLog||[];S2.titles=S2.titles||{};S2.custom=S2.custom||[];
       const r=await postSheet(payloadFor(S2,mem));if(r===null)unk=true;else n+=r}
     M.sheet.last=Date.now();saveM();shMsg(unk?'ส่งแล้ว (เบราว์เซอร์ยืนยันผลไม่ได้ ให้ตรวจในชีต)':`ส่งข้อมูลแล้ว ${n} แถว · ${new Date().toLocaleTimeString('th-TH')}`)}
   catch(e){shMsg('ส่งไม่สำเร็จ: '+(e.message||'ตรวจอินเทอร์เน็ตและ URL'))}}
